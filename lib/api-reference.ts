@@ -15,6 +15,17 @@
 
 export const API_BASE = "https://api.openathar.org";
 
+/*
+ * Arabic in the Qur'an samples, written as escapes on purpose: Tanzil's text may not be changed, and an
+ * editor or tool that normalises Unicode would silently reorder the marks (shadda before fatha) of
+ * typed Arabic. Copied code point for code point from the API's bundled Tanzil text.
+ */
+const FATIHA_NAME = "\u0627\u0644\u0641\u0627\u062a\u062d\u0629";
+const FATIHA_1 =
+  "\u0628\u0650\u0633\u0652\u0645\u0650 \u0671\u0644\u0644\u0651\u064e\u0647\u0650 \u0671\u0644\u0631\u0651\u064e\u062d\u0652\u0645\u064e\u0670\u0646\u0650 \u0671\u0644\u0631\u0651\u064e\u062d\u0650\u064a\u0645\u0650";
+const IKHLAS_1 =
+  "\u0628\u0650\u0633\u0652\u0645\u0650 \u0671\u0644\u0644\u0651\u064e\u0647\u0650 \u0671\u0644\u0631\u0651\u064e\u062d\u0652\u0645\u064e\u0670\u0646\u0650 \u0671\u0644\u0631\u0651\u064e\u062d\u0650\u064a\u0645\u0650 \u0642\u064f\u0644\u0652 \u0647\u064f\u0648\u064e \u0671\u0644\u0644\u0651\u064e\u0647\u064f \u0623\u064e\u062d\u064e\u062f\u064c";
+
 export type Param = {
   name: string;
   type: "number" | "string" | "date" | "enum";
@@ -312,6 +323,93 @@ END:VCALENDAR`,
     },
   },
   {
+    id: "ramadan",
+    method: "GET",
+    path: "/v1/ramadan",
+    title: "Ramadan timetable",
+    summary: "Suhur end and iftar for every day of one Ramadan.",
+    description:
+      "Every day of one Ramadan with the end of suhur (Fajr), iftar (Maghrib) and Isha as local HH:mm strings — exactly what /v1/prayer-times returns for each of those days, so a fasting calendar costs one request. The month is the Umm al-Qura month 9; adjust shifts it by one day either way where the local moon sighting differs — start, Eid and every date move together, the length stays. Without year it is the Ramadan running today (in the location's local date) or, if none is, the next one; on Eid day that is already next year's. Where Fajr, Maghrib or Isha does not occur (polar day or night) the field is null. With year the response is cached forever, otherwise for an hour.",
+    auth: "optional",
+    params: [
+      { name: "lat", type: "number", required: true, example: "52.52", notes: "Latitude in decimal degrees, −90 to 90." },
+      { name: "lon", type: "number", required: true, example: "13.405", notes: "Longitude in decimal degrees, −180 to 180." },
+      { name: "method", type: "enum", required: false, default: "MWL", example: "MWL", notes: "Calculation method. See /v1/methods.", values: ["MWL", "ISNA", "EGYPT", "MAKKAH", "KARACHI", "TEHRAN", "JAFARI", "FRANCE", "RUSSIA", "MALAYSIA", "SINGAPORE"] },
+      { name: "utcOffset", type: "number", required: false, default: "0", example: "1", notes: "Hours offset applied to render local times, −12 to 14." },
+      { name: "year", type: "number", required: false, default: "current or next", example: "1448", notes: "Hijri year, 1300 to 1600." },
+      { name: "adjust", type: "enum", required: false, default: "0", example: "0", notes: "Shift the calculated month by a day for a local moon sighting.", values: ["-1", "0", "1"] },
+    ],
+    response: {
+      fields: [
+        { name: "hijriYear", type: "number", notes: "Hijri year of this Ramadan." },
+        { name: "method / lat / lon / utcOffset / adjust", type: "string | number", notes: "The inputs actually used, echoed back." },
+        { name: "start", type: "string", notes: "Gregorian date of 1 Ramadan, after adjust." },
+        { name: "eidAlFitr", type: "string", notes: "Gregorian date of Eid al-Fitr (1 Shawwal), after adjust." },
+        { name: "days[].day / date / weekday", type: "number | string", notes: "Day of Ramadan, Gregorian date, English weekday (upper case)." },
+        { name: "days[].suhurEnds / iftar / isha", type: "string | null", notes: "HH:mm local time of Fajr, Maghrib and Isha; null where the event does not occur." },
+      ],
+      sample: `{
+  "hijriYear": 1448,
+  "method": "MWL",
+  "lat": 52.52,
+  "lon": 13.405,
+  "utcOffset": 1.0,
+  "adjust": 0,
+  "start": "2027-02-08",
+  "eidAlFitr": "2027-03-09",
+  "days": [
+    { "day": 1, "date": "2027-02-08", "weekday": "MONDAY", "suhurEnds": "05:40", "iftar": "17:06", "isha": "18:55" },
+    { "day": 2, "date": "2027-02-09", "weekday": "TUESDAY", "suhurEnds": "05:39", "iftar": "17:08", "isha": "18:57" },
+    "…"
+  ]
+}`,
+    },
+  },
+  {
+    id: "ramadan-ics",
+    method: "GET",
+    path: "/v1/ramadan.ics",
+    title: "Ramadan calendar feed",
+    summary: "Suhur and iftar as a subscribable calendar.",
+    description:
+      "An iCalendar feed (text/calendar) with two short events for every day of one Ramadan: the end of suhur (Fajr) and iftar (Maghrib). Apple Calendar, Google Calendar and Outlook subscribe to it by URL. Event times are in UTC, so no utcOffset is needed. year and adjust work as on /v1/ramadan; without year it is the current or next Ramadan by today's UTC date. A day without Fajr or Maghrib (polar day or night) has no event for it. With year the feed is cached forever, otherwise for an hour.",
+    auth: "optional",
+    params: [
+      { name: "lat", type: "number", required: true, example: "52.52", notes: "Latitude in decimal degrees." },
+      { name: "lon", type: "number", required: true, example: "13.405", notes: "Longitude in decimal degrees." },
+      { name: "method", type: "enum", required: false, default: "MWL", example: "MWL", notes: "Calculation method. See /v1/methods.", values: ["MWL", "ISNA", "EGYPT", "MAKKAH", "KARACHI", "TEHRAN", "JAFARI", "FRANCE", "RUSSIA", "MALAYSIA", "SINGAPORE"] },
+      { name: "year", type: "number", required: false, default: "current or next", example: "1448", notes: "Hijri year, 1300 to 1600." },
+      { name: "adjust", type: "enum", required: false, default: "0", example: "0", notes: "Shift the calculated month by a day for a local moon sighting.", values: ["-1", "0", "1"] },
+      { name: "lang", type: "enum", required: false, default: "en", example: "en", notes: "Language of the event names.", values: ["en", "de", "ar"] },
+    ],
+    response: {
+      fields: [
+        { name: "(body)", type: "text/calendar", notes: "A VCALENDAR named \"Ramadan <year>\" with two VEVENTs per day, \"Suhur ends\" and \"Iftar\" plus the day of Ramadan, DTSTART in UTC, ten minutes long, marked as free time." },
+      ],
+      sample: `BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Athar//Ramadan//EN
+X-WR-CALNAME:Ramadan 1448
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+BEGIN:VEVENT
+UID:suhur-2027-02-08-52.52,13.405-MWL-0@openathar.org
+DTSTART:20270208T044000Z
+DTEND:20270208T045000Z
+SUMMARY:Suhur ends · Ramadan 1
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:iftar-2027-02-08-52.52,13.405-MWL-0@openathar.org
+DTSTART:20270208T160600Z
+DTEND:20270208T161600Z
+SUMMARY:Iftar · Ramadan 1
+TRANSP:TRANSPARENT
+END:VEVENT
+…
+END:VCALENDAR`,
+    },
+  },
+  {
     id: "moon",
     method: "GET",
     path: "/v1/moon",
@@ -538,6 +636,190 @@ END:VCALENDAR`,
     },
   },
   {
+    id: "quran-surahs",
+    method: "GET",
+    path: "/v1/quran",
+    title: "Qur'an: surahs",
+    summary: "The 114 surahs with names, verse counts and revelation.",
+    description:
+      "All 114 surahs in mushaf order with their Arabic, transliterated and English names, Meccan or Medinan, the order of revelation and the number of verses. Data: Tanzil Quran Metadata (CC BY 3.0), credited in source. Cached for a day.",
+    auth: "optional",
+    params: [],
+    response: {
+      fields: [
+        { name: "surahs[].number / name / transliteration / englishName", type: "number | string", notes: "Mushaf number, Arabic name, transliteration, English name." },
+        { name: "surahs[].revelationType / revelationOrder", type: "string | number", notes: "Meccan or Medinan, and the position in the order of revelation." },
+        { name: "surahs[].ayahs / rukus", type: "number", notes: "Number of verses and of rukus." },
+        { name: "source", type: "object", notes: "name, credit, url, licence and copyright of the metadata." },
+      ],
+      sample: `{
+  "surahs": [
+    {
+      "number": 1,
+      "name": "${FATIHA_NAME}",
+      "transliteration": "Al-Faatiha",
+      "englishName": "The Opening",
+      "revelationType": "Meccan",
+      "revelationOrder": 5,
+      "ayahs": 7,
+      "rukus": 1
+    },
+    "…"
+  ],
+  "source": {
+    "name": "Tanzil Quran Metadata (ver 1.0)",
+    "credit": "Tanzil Project",
+    "url": "https://tanzil.net/docs/quran_metadata",
+    "licence": "Creative Commons Attribution 3.0",
+    "copyright": "Copyright (C) 2008-2009 Tanzil.info"
+  }
+}`,
+    },
+  },
+  {
+    id: "quran-translations",
+    method: "GET",
+    path: "/v1/quran/translations",
+    title: "Qur'an: translations",
+    summary: "The translations you can request next to the Arabic.",
+    description:
+      "The editions that can be added to a surah or verse with translation=<key>: English (Saheeh International), German (Bubenheim & Elyas) and the Arabic tafsir al-Muyassar, all from QuranEnc.com. Each entry carries the credit, version and source URL that QuranEnc's terms require wherever the text is shown, and the terms themselves — they apply to your app as well. Cached for a day.",
+    auth: "optional",
+    params: [],
+    response: {
+      fields: [
+        { name: "translations[].key", type: "string", notes: "Pass as translation." },
+        { name: "translations[].language / type", type: "string", notes: "ISO 639-1 language; translation or tafsir." },
+        { name: "translations[].title / credit", type: "string", notes: "Edition title and the publisher/translator to credit." },
+        { name: "translations[].version / lastUpdate", type: "string", notes: "QuranEnc version and its date — show the version with the text." },
+        { name: "translations[].source / url / terms", type: "string", notes: "QuranEnc.com, the edition page, and its republishing terms." },
+      ],
+      sample: `{
+  "translations": [
+    {
+      "key": "english_saheeh",
+      "language": "en",
+      "type": "translation",
+      "title": "English Translation - Noor International Center",
+      "credit": "Saheeh International · Noor International Center",
+      "version": "1.1.2",
+      "lastUpdate": "2025-06-24",
+      "source": "QuranEnc.com",
+      "url": "https://quranenc.com/en/browse/english_saheeh",
+      "terms": "Republished verbatim from QuranEnc.com. Its terms: no modification, addition or deletion of the content (footnotes included); …"
+    },
+    "…"
+  ]
+}`,
+    },
+  },
+  {
+    id: "quran-surah",
+    method: "GET",
+    path: "/v1/quran/{surah}",
+    title: "Qur'an: a surah",
+    summary: "Every verse of a surah, Arabic verbatim, with translations.",
+    description:
+      "Every verse of a surah: the Arabic text exactly as the Tanzil Project publishes it (Uthmani script, version 1.1) — its licence allows verbatim copies only, so nothing is normalised, and the basmala Tanzil places at the start of the first verse of every surah except 1 and 9 stays where it is. Each verse also has its juz, its page in the 604-page Medina Mushaf and a sajda mark on verses of prostration. translation adds QuranEnc.com editions, text and footnotes exactly as published. sources carries the credit, licence, version, URL and terms of everything in the response — show them where you show the text. A surah outside 1–114 or an unknown translation returns 400. Cached for a day.",
+    auth: "optional",
+    params: [
+      { name: "surah", type: "number", required: true, example: "1", notes: "Path segment: surah number, 1 to 114." },
+      { name: "translation", type: "string", required: false, default: "none", example: "english_saheeh", notes: "Edition key(s) from /v1/quran/translations, comma-separated or repeated. Without it: Arabic only." },
+    ],
+    response: {
+      fields: [
+        { name: "surah", type: "object", notes: "The surah's metadata, as in /v1/quran." },
+        { name: "from / to", type: "number", notes: "First and last verse returned." },
+        { name: "verses[].key / surah / ayah", type: "string | number", notes: "e.g. 1:1." },
+        { name: "verses[].arabic", type: "string", notes: "Tanzil Uthmani text, verbatim." },
+        { name: "verses[].juz / page", type: "number", notes: "Juz (1–30) and Medina Mushaf page (1–604)." },
+        { name: "verses[].sajda", type: "string | null", notes: "recommended or obligatory on a verse of prostration, else null." },
+        { name: "verses[].translations.<key>", type: "object", notes: "text (with footnote markers) and footnotes (null when none), as QuranEnc publishes them." },
+        { name: "sources.arabic / metadata", type: "object", notes: "Tanzil credit, url, licence and the copyright notice that must stay with the text." },
+        { name: "sources.translations[]", type: "object[]", notes: "Each requested edition with credit, version, source, url and terms." },
+      ],
+      sample: `{
+  "surah": { "number": 1, "name": "${FATIHA_NAME}", "transliteration": "Al-Faatiha", "englishName": "The Opening", "revelationType": "Meccan", "revelationOrder": 5, "ayahs": 7, "rukus": 1 },
+  "from": 1,
+  "to": 7,
+  "verses": [
+    {
+      "key": "1:1",
+      "surah": 1,
+      "ayah": 1,
+      "arabic": "${FATIHA_1}",
+      "juz": 1,
+      "page": 1,
+      "sajda": null,
+      "translations": {
+        "english_saheeh": {
+          "text": "In the name of Allāh,[2] the Entirely Merciful, the Especially Merciful.[3]",
+          "footnotes": "[2] Allāh is a proper name belonging only to the one Almighty God, …"
+        }
+      }
+    },
+    "…"
+  ],
+  "sources": {
+    "arabic": {
+      "name": "Tanzil Quran Text (Uthmani, Version 1.1)",
+      "credit": "Tanzil Project",
+      "url": "https://tanzil.net",
+      "licence": "Creative Commons Attribution 3.0, verbatim copies only — changing the text is not allowed: https://tanzil.net/docs/text_license",
+      "copyright": "# PLEASE DO NOT REMOVE OR CHANGE THIS COPYRIGHT BLOCK\\n…"
+    },
+    "metadata": { "name": "Tanzil Quran Metadata (ver 1.0)", "credit": "Tanzil Project", "…": "…" },
+    "translations": [
+      { "key": "english_saheeh", "credit": "Saheeh International · Noor International Center", "version": "1.1.2", "source": "QuranEnc.com", "url": "https://quranenc.com/en/browse/english_saheeh", "…": "…" }
+    ]
+  }
+}`,
+    },
+  },
+  {
+    id: "quran-verses",
+    method: "GET",
+    path: "/v1/quran/{surah}/{ayah}",
+    title: "Qur'an: verses",
+    summary: "One verse or a range, with translations.",
+    description:
+      "The same as /v1/quran/{surah}, limited to one verse (255) or an inclusive range (1-7). A malformed verse or range returns 400; a verse past the end of the surah returns 404. The Arabic is verbatim — in the example, 112:1 starts with the basmala, as in Tanzil's text. Cached for a day.",
+    auth: "optional",
+    params: [
+      { name: "surah", type: "number", required: true, example: "112", notes: "Path segment: surah number, 1 to 114." },
+      { name: "ayah", type: "string", required: true, example: "1", notes: "Path segment: a verse number, or a range like 1-4." },
+      { name: "translation", type: "string", required: false, default: "none", example: "english_saheeh", notes: "Edition key(s) from /v1/quran/translations, comma-separated or repeated." },
+    ],
+    response: {
+      fields: [
+        { name: "(same as a surah)", type: "object", notes: "surah, from, to, verses[] and sources, for the requested verses only." },
+      ],
+      sample: `{
+  "surah": { "number": 112, "transliteration": "Al-Ikhlaas", "englishName": "Sincerity", "ayahs": 4, "…": "…" },
+  "from": 1,
+  "to": 1,
+  "verses": [
+    {
+      "key": "112:1",
+      "surah": 112,
+      "ayah": 1,
+      "arabic": "${IKHLAS_1}",
+      "juz": 30,
+      "page": 604,
+      "sajda": null,
+      "translations": {
+        "english_saheeh": {
+          "text": "Say, \\"He is Allāh, [who is] One,[2011]",
+          "footnotes": "[2011] Alone, without another, indivisible with absolute and permanent unity and distinct from all else. The one and only true deity, unique in His essence, attributes and deeds."
+        }
+      }
+    }
+  ],
+  "sources": { "arabic": { "credit": "Tanzil Project", "…": "…" }, "metadata": { "…": "…" }, "translations": [ { "key": "english_saheeh", "version": "1.1.2", "…": "…" } ] }
+}`,
+    },
+  },
+  {
     id: "api-keys",
     method: "POST",
     path: "/v1/api-keys",
@@ -595,8 +877,8 @@ END:VCALENDAR`,
  * ------------------------------------------------------------------ */
 
 export const errorCodes: { status: string; meaning: string; fix: string }[] = [
-  { status: "400", meaning: "Bad request", fix: "A required parameter is missing or does not parse, a value is out of range (latitude, longitude, utcOffset, a Hijri date outside 1882–2174), the method is unknown, the JSON body is malformed, or a key label exceeds 64 characters. The message says which." },
-  { status: "404", meaning: "Not found", fix: "Unknown path — or, on the usage endpoint, a key that does not exist (\"unknown API key\")." },
+  { status: "400", meaning: "Bad request", fix: "A required parameter is missing or does not parse, a value is out of range (latitude, longitude, utcOffset, a Hijri date outside 1882–2174, adjust other than −1/0/1, a surah outside 1–114), the method or Qur'an translation is unknown, the JSON body is malformed, or a key label exceeds 64 characters. The message says which." },
+  { status: "404", meaning: "Not found", fix: "Unknown path — or, on the usage endpoint, a key that does not exist (\"unknown API key\"), or a Qur'an verse past the end of its surah." },
   { status: "405", meaning: "Method not allowed", fix: "Wrong HTTP method for the path. The Allow header lists the right one." },
   { status: "415", meaning: "Unsupported media type", fix: "POST bodies must be sent as Content-Type: application/json. A bare curl -d sends form data and lands here." },
   { status: "429", meaning: "Rate limited", fix: "You crossed the window limit. Wait for the seconds given in the Retry-After header, or send an API key for the higher ceiling. Watch X-RateLimit-Remaining on normal answers to see it coming." },
@@ -628,9 +910,9 @@ export type Proposal = {
 export const roadmap: Proposal[] = [
   {
     method: "GET",
-    path: "/v1/quran/verse",
-    title: "Quran & Adhkar content",
-    why: "The largest expansion, and the one that turns a calculation API into a platform API. Needs a licence-clean text source and careful versioning before it can be promised.",
+    path: "/v1/adhkar",
+    title: "Adhkar content",
+    why: "The Qur'an text is live; morning and evening adhkar and du'as are the remaining content. They need the same care before they can be promised: Arabic cut from the classical hadith collections with their references, and meanings written and reviewed for Athar, since no free translation exists in every language.",
     status: "exploring",
   },
 ];

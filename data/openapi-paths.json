@@ -12,6 +12,12 @@
   "GET /v1/prayer-times/next",
   "GET /v1/prayer-times/range",
   "GET /v1/qibla",
+  "GET /v1/quran",
+  "GET /v1/quran/translations",
+  "GET /v1/quran/{surah}",
+  "GET /v1/quran/{surah}/{ayah}",
+  "GET /v1/ramadan",
+  "GET /v1/ramadan.ics",
   "POST /v1/api-keys",
   "POST /v1/prayer-times/batch"
 ]
