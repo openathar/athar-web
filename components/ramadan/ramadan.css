@@ -1,0 +1,107 @@
+/*
+ * /ramadan — Imsakiyya im Look der Startseite (.lp-v2: dunkel, ein Gold).
+ * Nur logische Eigenschaften (RTL). Druck: eine A4-Seite, nur die Tabelle.
+ */
+
+/* ---------- Kopf: Hilal ueber dem Baum ---------- */
+.rmd-hero { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr); gap: 2rem 3rem; align-items: center; padding-block: clamp(2rem, 5vw, 4rem) clamp(1.5rem, 4vw, 3rem); }
+.rmd-hero .title-xl { margin-bottom: 2rem; }
+.rmd-art { position: relative; width: 100%; max-width: 24rem; justify-self: center; }
+.rmd-hilal { position: absolute; z-index: 2; inset-block-start: 0; inset-inline-end: 6%; width: 18%; color: var(--lp-accent); filter: drop-shadow(0 0 1.25rem rgb(212 169 95 / 0.45)); }
+.rmd-tree { margin-block-start: 16%; }
+@media (max-width: 860px) { .rmd-hero { grid-template-columns: 1fr; } .rmd-art { max-width: 15rem; } }
+
+/* ---------- Steuerung ---------- */
+.rmd-controls { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 1.75rem 3rem; border-top: 1px solid var(--lp-rule); padding-block: 2rem; }
+.rmd-place { grid-row: span 2; }
+.rmd-field { min-width: 0; margin: 0; padding: 0; border: 0; }
+.rmd-label { display: block; margin: 0 0 0.6rem; padding: 0; color: var(--lp-accent); text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.75rem; font-weight: 400; }
+html[lang="ar"] .rmd-label { text-transform: none; letter-spacing: 0; font-size: 0.95rem; }
+.rmd-search { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.rmd-search input, .rmd-select { flex: 1 1 14rem; min-width: 0; width: 100%; background: transparent; color: var(--lp-ink); border: 1px solid var(--lp-rule); border-radius: 999px; padding: 0.7rem 1.1rem; font: inherit; }
+.rmd-search input { width: auto; }
+.rmd-search input::placeholder { color: var(--lp-mute); }
+.rmd-search input:focus-visible { outline: 2px solid var(--lp-accent); outline-offset: 2px; }
+.rmd-select { appearance: none; padding-inline-end: 2.5rem; background-image: linear-gradient(45deg, transparent 50%, var(--lp-accent) 50%), linear-gradient(135deg, var(--lp-accent) 50%, transparent 50%); background-size: 6px 6px; background-repeat: no-repeat; background-position: calc(100% - 1.4rem) 50%, calc(100% - 1.4rem + 6px) 50%; }
+[dir="rtl"] .rmd-select { background-position: 1.4rem 50%, calc(1.4rem + 6px) 50%; }
+.rmd-select option { background: var(--lp-bg); color: var(--lp-ink); }
+.rmd-locate { display: inline-flex; align-items: center; gap: 0.4rem; border: 1px solid color-mix(in srgb, var(--lp-accent) 55%, transparent); color: var(--lp-accent); background: transparent; border-radius: 999px; padding: 0.7rem 1.1rem; font-size: 0.8rem; cursor: pointer; }
+.rmd-locate:hover { background: color-mix(in srgb, var(--lp-accent) 12%, transparent); }
+.rmd-status, .rmd-hint, .rmd-source { margin: 0.6rem 0 0; color: var(--lp-mute); font-size: 0.875rem; max-width: 40rem; }
+.rmd-source { font-size: 0.75rem; }
+.rmd-hits { list-style: none; margin: 0.75rem 0 0; padding: 0; border-top: 1px solid var(--lp-rule); }
+.rmd-hits button { display: flex; width: 100%; justify-content: space-between; gap: 1rem; padding: 0.65rem 0.25rem; border: 0; border-bottom: 1px solid var(--lp-rule); background: transparent; color: var(--lp-ink); font: inherit; text-align: start; cursor: pointer; }
+.rmd-hits button:hover { color: var(--lp-accent); }
+.rmd-hit-detail { color: var(--lp-mute); font-size: 0.875rem; }
+
+.rmd-seg { display: flex; flex-wrap: wrap; gap: 0.25rem; padding: 0.25rem; border: 1px solid var(--lp-rule); border-radius: 999px; width: fit-content; max-width: 100%; }
+.rmd-seg label { position: relative; cursor: pointer; }
+.rmd-seg input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.rmd-seg span { display: block; padding: 0.45rem 0.9rem; border-radius: 999px; color: var(--lp-mute); font-size: 0.875rem; }
+.rmd-seg input:checked + span { background: var(--lp-accent); color: var(--lp-on-accent); }
+.rmd-seg input:focus-visible + span { outline: 2px solid var(--lp-accent); outline-offset: 2px; }
+.rmd-seg label:hover input:not(:checked) + span { color: var(--lp-ink); }
+@media (max-width: 760px) { .rmd-controls { grid-template-columns: 1fr; } .rmd-place { grid-row: auto; } }
+
+/* ---------- Eckdaten ---------- */
+.rmd-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 1.25rem 2rem; margin: 0 0 2.5rem; padding-block: 1.5rem; border-block: 1px solid var(--lp-rule); }
+.rmd-facts dt { font-family: var(--font-mono); font-size: 0.72rem; color: var(--lp-mute); text-transform: uppercase; letter-spacing: 0.06em; }
+html[lang="ar"] .rmd-facts dt { font-family: var(--font-ar-body); text-transform: none; letter-spacing: 0; font-size: 0.9rem; }
+.rmd-facts dd { margin: 0.25rem 0 0; font-size: 1.25rem; font-weight: 300; color: var(--lp-accent); }
+
+/* ---------- Tabelle ---------- */
+.rmd-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.rmd-table caption { text-align: start; caption-side: top; padding-block-end: 1.25rem; }
+.rmd-caption-title { display: block; font-size: clamp(1.4rem, 3vw, 2rem); font-weight: 300; letter-spacing: -0.02em; }
+html[lang="ar"] .rmd-caption-title { font-family: var(--font-ar-display); letter-spacing: 0; }
+.rmd-caption-meta { display: block; margin-block-start: 0.35rem; color: var(--lp-mute); font-size: 0.9rem; }
+.rmd-table th, .rmd-table td { padding: 0.55rem 0.75rem; text-align: start; border-bottom: 1px solid var(--lp-rule); white-space: nowrap; }
+.rmd-table thead th { color: var(--lp-mute); font-weight: 400; font-size: 0.8rem; border-bottom-color: var(--lp-ink); vertical-align: bottom; white-space: normal; }
+.rmd-table tbody th { color: var(--lp-accent); font-weight: 400; width: 3.5rem; }
+.rmd-time { font-size: 1.1rem; }
+html[lang="ar"] .rmd-time { font-family: var(--font-ar-body); }
+.rmd-iftar { color: var(--lp-accent); }
+.rmd-table tr.is-today { background: color-mix(in srgb, var(--lp-accent) 14%, transparent); }
+.rmd-table tr.is-today th, .rmd-table tr.is-today td { border-bottom-color: var(--lp-accent); font-weight: 600; }
+.rmd-today { margin-inline-start: 0.6rem; padding: 0.1rem 0.5rem; border-radius: 999px; background: var(--lp-accent); color: var(--lp-on-accent); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.06em; vertical-align: middle; }
+html[lang="ar"] .rmd-today { text-transform: none; letter-spacing: 0; font-size: 0.8rem; }
+.rmd-table tbody tr:hover { background: color-mix(in srgb, var(--lp-ink) 5%, transparent); }
+@media (max-width: 560px) {
+  .rmd-table th, .rmd-table td { padding: 0.5rem 0.35rem; }
+  .rmd-time { font-size: 1rem; }
+  .rmd-table thead th { font-size: 0.72rem; }
+  .rmd-today { display: none; }
+}
+
+/* ---------- Kalender, Drucken, Hinweise ---------- */
+.rmd-actions { margin-block-start: 3rem; padding-block-start: 2rem; border-top: 1px solid var(--lp-rule); }
+.rmd-actions .lp-actions { margin-block: 0.5rem 0.25rem; }
+.rmd-print { background: transparent; border-inline: 0; border-block-start: 0; color: inherit; font: inherit; font-weight: 600; cursor: pointer; }
+.rmd-notes { margin: 2.5rem 0 0; padding-inline-start: 1.1rem; color: var(--lp-mute); font-size: 0.9rem; max-width: 46rem; display: grid; gap: 0.5rem; }
+
+@media (prefers-reduced-motion: reduce) { .rmd .lp-btn { transition: none; } }
+
+/* ---------- Druck: eine A4-Seite, schwarz auf weiss ---------- */
+@page { size: A4; margin: 12mm 14mm; }
+@media print {
+  html, body { background: #fff !important; }
+  .lp.lp-v2 { --lp-bg: #fff; --lp-ink: #111; --lp-mute: #555; --lp-rule: #ccc; --lp-accent: #7a5a1c; --lp-on-accent: #fff; min-height: 0; font-size: 10pt; }
+  .lp > .skip-link, .lp-header, .lp > footer, .rmd-hero, .rmd-controls, .rmd-actions { display: none !important; }
+  .rmd { max-width: none; padding: 0; }
+  .rmd-facts { display: flex; gap: 0 2rem; margin: 0 0 3mm; padding-block: 0 2mm; border-block-start: 0; }
+  .rmd-facts > div { display: flex; gap: 0.4rem; align-items: baseline; }
+  .rmd-facts dt { font-size: 8pt; }
+  .rmd-facts dd { margin: 0; font-size: 9pt; font-weight: 400; }
+  .rmd-table caption { padding-block-end: 2mm; }
+  .rmd-caption-title { font-size: 15pt; }
+  .rmd-caption-meta { font-size: 8.5pt; margin-block-start: 0.5mm; }
+  .rmd-table { font-size: 9.5pt; line-height: 1.2; }
+  .rmd-table th, .rmd-table td { padding: 0.9mm 2mm; }
+  .rmd-table thead th { font-size: 8pt; }
+  .rmd-time { font-size: 10pt; }
+  .rmd-table tr { break-inside: avoid; }
+  .rmd-table tr.is-today { background: none; }
+  .rmd-table tr.is-today th, .rmd-table tr.is-today td { font-weight: 400; border-bottom-color: var(--lp-rule); }
+  .rmd-today { display: none; }
+  .rmd-notes { margin-block-start: 3mm; font-size: 7.5pt; line-height: 1.35; gap: 0.5mm; max-width: none; }
+}

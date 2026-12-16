@@ -5,6 +5,9 @@ import { dictionaries } from "~/lib/dictionaries";
 import { landingCopy } from "~/lib/landing-copy";
 import { lpCopy } from "~/lib/lp-copy";
 import { upcomingIslamicDates } from "~/lib/islamic-dates";
+import { defaultRamadanYear } from "~/lib/ramadan";
+import { fill, ramadanCopy } from "~/lib/ramadan-copy";
+import { toArabicDigits } from "~/lib/prayer-times";
 import { getVerse } from "~/lib/quran";
 import { API_BASE_URL } from "~/lib/api-config";
 import reflections from "~/data/reflections.json";
@@ -48,6 +51,8 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   const p = lpCopy[l];
   const ch = p.v2.chapters;
   const dates = upcomingIslamicDates(l, 4);
+  const ramadanYear = defaultRamadanYear(new Date().toISOString().slice(0, 10));
+  const ramadanLink = fill(ramadanCopy[l].teaser, { year: l === "ar" ? toArabicDigits(ramadanYear) : String(ramadanYear) });
   const fmt = new Intl.DateTimeFormat(l === "de" ? "de-DE" : l === "ar" ? "ar-JO" : "en-GB", {
     weekday: "short", day: "numeric", month: "long", year: "numeric", timeZone: "UTC",
   });
@@ -207,6 +212,11 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                   </li>
                 ))}
               </ol>
+              <p className="lp-dates-more">
+                <Link href={`/${l}/ramadan`} className="lp-link">
+                  {ramadanLink} <span aria-hidden className="lp-app-arrow">→</span>
+                </Link>
+              </p>
             </Reveal>
             <Reveal>
               <p className="lp-eyebrow mono">{t.signs.label}</p>

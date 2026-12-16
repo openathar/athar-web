@@ -134,6 +134,7 @@ html[lang="ar"] .lp-facts dt { font-family: var(--font-ar-body); text-transform:
 html[lang="ar"] .lp-dates h3 { font-weight: 700; letter-spacing: 0; }
 .lp-dates p { margin: 0; color: var(--lp-mute); }
 .lp-dates-when { color: var(--lp-accent) !important; }
+.lp-dates-more { margin: 1.75rem 0 0; }
 @media (max-width: 760px) { .lp-dates li { grid-template-columns: 1fr; } }
 
 /* ---------- V3: Wort ---------- */
