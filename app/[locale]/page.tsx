@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { locales, isRtl, type Locale } from "~/lib/i18n";
+import { locales, isRtl, dateTag, type Locale } from "~/lib/i18n";
 import { dictionaries } from "~/lib/dictionaries";
 import { landingCopy } from "~/lib/landing-copy";
 import { lpCopy } from "~/lib/lp-copy";
@@ -24,6 +24,8 @@ import { DuaNow } from "~/components/lp/dua-now";
 import { NameOfDay } from "~/components/lp/name-of-day";
 import { YourMoon } from "~/components/lp/your-moon";
 import { PrayerCountdown } from "~/components/lp/prayer-countdown";
+import { RamadanSoon } from "~/components/lp/ramadan-soon";
+import { ramadanMoment } from "~/lib/ramadan-soon";
 import { EmotionTree } from "~/components/lp/emotion-tree";
 import { ForceDark } from "~/components/force-dark";
 import { appCopy } from "~/lib/app-copy";
@@ -51,9 +53,12 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   const p = lpCopy[l];
   const ch = p.v2.chapters;
   const dates = upcomingIslamicDates(l, 4);
-  const ramadanYear = defaultRamadanYear(new Date().toISOString().slice(0, 10));
+  const todayUtc = new Date().toISOString().slice(0, 10);
+  const ramadanYear = defaultRamadanYear(todayUtc);
   const ramadanLink = fill(ramadanCopy[l].teaser, { year: l === "ar" ? toArabicDigits(ramadanYear) : String(ramadanYear) });
-  const fmt = new Intl.DateTimeFormat(l === "de" ? "de-DE" : l === "ar" ? "ar-JO" : "en-GB", {
+  // Server-Stand (UTC); der Client rechnet nach dem Mount mit seinem Ortsdatum nach.
+  const moment = ramadanMoment(todayUtc);
+  const fmt = new Intl.DateTimeFormat(dateTag(l), {
     weekday: "short", day: "numeric", month: "long", year: "numeric", timeZone: "UTC",
   });
   const dayIndex = Math.floor(Date.now() / 86_400_000) % reflections.entries.length;
@@ -97,6 +102,12 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
               {p.common.github} →
             </a>
           </p>
+          <RamadanSoon
+            locale={l}
+            copy={ramadanCopy[l].soon}
+            eyebrow={ramadanCopy[l].eyebrow}
+            initial={moment}
+          />
           <p className="lp-count-wrap mono">
             <PrayerCountdown locale={l} />
           </p>

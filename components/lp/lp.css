@@ -398,6 +398,19 @@ html[lang=ar] .lp-mymoon-label { text-transform: none; letter-spacing: 0; font-s
 /* ---------- Countdown + Teilen ---------- */
 .lp-count-wrap { margin: 1.25rem 0 0; color: var(--lp-mute); font-size: .9rem; }
 .lp-count { color: var(--lp-accent); }
+
+/* ---------- Ramadan kommt (Hero) ---------- */
+.lp-rsoon { display: flex; gap: 1rem; align-items: flex-start; margin: 2rem 0 0; padding: 1rem 1.25rem; max-width: 34rem; border: 1px solid color-mix(in srgb, var(--lp-accent) 40%, transparent); border-radius: 1rem; background: color-mix(in srgb, var(--lp-accent) 6%, transparent); }
+p.lp-rsoon { display: block; }
+.lp-rsoon-hilal { flex: none; width: 2.25rem; height: 2.25rem; color: var(--lp-accent); filter: drop-shadow(0 0 0.6rem rgb(212 169 95 / 0.45)); }
+.lp-rsoon-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 0.75rem; margin: 0 0 0.4rem; font-size: clamp(1.15rem, 1.8vw, 1.35rem); color: var(--lp-ink); }
+.lp-rsoon-eyebrow { color: var(--lp-accent); text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.75rem; }
+html[lang="ar"] .lp-rsoon-eyebrow { text-transform: none; letter-spacing: 0; font-size: 0.9rem; }
+.lp-rsoon-count { color: var(--lp-accent); }
+.lp-rsoon-dates { list-style: none; margin: 0 0 0.75rem; padding: 0; color: var(--lp-mute); font-size: 0.9rem; line-height: 1.55; }
+.lp-rsoon-dates li + li { margin-block-start: 0.2rem; }
+html[lang="ar"] .lp-rsoon-dates { line-height: 1.9; }
+.lp-rsoon .lp-link { font-size: 0.95rem; }
 .lp-dua-share { margin: 1.25rem 0 0; }
 .lp-share { all: unset; cursor: pointer; font-weight: 600; border-bottom: 1px solid var(--lp-accent); padding-bottom: 2px; color: inherit; }
 .lp-share:hover { color: var(--lp-accent); }
