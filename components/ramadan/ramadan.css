@@ -79,6 +79,45 @@ html[lang="ar"] .rmd-today { text-transform: none; letter-spacing: 0; font-size:
 .rmd-print { background: transparent; border-inline: 0; border-block-start: 0; color: inherit; font: inherit; font-weight: 600; cursor: pointer; }
 .rmd-notes { margin: 2.5rem 0 0; padding-inline-start: 1.1rem; color: var(--lp-mute); font-size: 0.9rem; max-width: 46rem; display: grid; gap: 0.5rem; }
 
+/* ---------- Hilal-Karte ---------- */
+.cv { margin-block-start: clamp(3rem, 7vw, 5rem); padding-block: 2.5rem clamp(2rem, 5vw, 4rem); border-top: 1px solid var(--lp-rule); }
+.cv .title-l { margin: 0 0 1rem; }
+.cv-lead { max-width: 44rem; color: var(--lp-mute); }
+.cv-bar { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1rem 2rem; margin-block: 1.5rem 1.25rem; }
+.cv-conj { margin: 0; color: var(--lp-mute); font-size: 0.8rem; }
+.cv .rmd-seg { border-radius: 1.4rem; }
+html[lang="ar"] .cv-conj { font-family: var(--font-ar-body); font-size: 0.95rem; }
+.cv-figure { margin: 0; }
+/* Erdkarte 360° x 126° (66° N bis 60° S); Bild 360° x 180°, oben 24° abgeschnitten. */
+.cv-map { position: relative; aspect-ratio: 360 / 126; overflow: hidden; border-radius: 0.75rem; border: 1px solid var(--lp-rule); background: #05070b; cursor: crosshair; }
+.cv-earth { position: absolute; inset-inline: 0; inset-block-start: -19.048%; width: 100%; height: 142.857%; max-width: none; filter: grayscale(1) brightness(0.62) contrast(1.15); user-select: none; pointer-events: none; }
+.cv-layer { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: auto; pointer-events: none; }
+.cv-busy { position: absolute; inset: 0; display: grid; place-items: center; color: var(--lp-mute); font-size: 0.85rem; background: rgb(5 7 11 / 0.35); }
+.cv-pin { position: absolute; width: 0.75rem; height: 0.75rem; translate: -50% -50%; border-radius: 50%; border: 2px solid var(--lp-ink); background: var(--lp-bg); box-shadow: 0 0 0 3px rgb(0 0 0 / 0.45); pointer-events: none; }
+.cv-pin--picked { border-color: var(--lp-accent); background: transparent; }
+.cv-legend { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin: 1rem 0 0; padding: 0; font-size: 0.875rem; color: var(--lp-ink); }
+.cv-legend li { display: inline-flex; align-items: center; gap: 0.5rem; }
+.cv-swatch { display: inline-block; flex: none; width: 0.9rem; height: 0.9rem; border-radius: 0.2rem; border: 1px solid var(--lp-rule); }
+/* Swatches = map colour over the dimmed earth; "not visible" is the bare map. */
+.cv-swatch--naked-eye { background: rgb(244 208 128 / 0.75); }
+.cv-swatch--optics-maybe-naked { background: rgb(212 169 95 / 0.55); }
+.cv-swatch--optics { background: rgb(170 130 70 / 0.4); }
+.cv-swatch--not-visible { background: #4b4f56; }
+.cv-swatch--impossible { background: #16191f; border-color: #4a505a; }
+.cv-hint { margin: 0.75rem 0 0; color: var(--lp-mute); font-size: 0.8rem; }
+.cv-credit { opacity: 0.8; }
+.cv-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 1.25rem; margin-block-start: 2rem; }
+.cv-card { padding: 1.25rem 1.4rem; border: 1px solid var(--lp-rule); border-radius: 0.75rem; }
+.cv-card-title { margin: 0; font-size: 1.25rem; font-weight: 400; }
+.cv-card-sub { margin: 0.2rem 0 0.9rem; color: var(--lp-mute); font-size: 0.75rem; text-align: start; }
+.cv-verdict { display: flex; gap: 0.6rem; align-items: baseline; margin: 0 0 1rem; color: var(--lp-accent); font-size: 1.05rem; }
+.cv-verdict .cv-swatch { transform: translateY(0.1rem); }
+.cv-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem 1.25rem; margin: 0; }
+.cv-facts dt { font-size: 0.75rem; color: var(--lp-mute); }
+.cv-facts dd { margin: 0.1rem 0 0; font-variant-numeric: tabular-nums; }
+.cv-card-zone { margin: 1rem 0 0; color: var(--lp-mute); font-size: 0.75rem; }
+@media (max-width: 560px) { .cv-map { border-radius: 0.5rem; } .cv-pin { width: 0.6rem; height: 0.6rem; } }
+
 @media (prefers-reduced-motion: reduce) { .rmd .lp-btn { transition: none; } }
 
 /* ---------- Druck: eine A4-Seite, schwarz auf weiss ---------- */
@@ -86,7 +125,7 @@ html[lang="ar"] .rmd-today { text-transform: none; letter-spacing: 0; font-size:
 @media print {
   html, body { background: #fff !important; }
   .lp.lp-v2 { --lp-bg: #fff; --lp-ink: #111; --lp-mute: #555; --lp-rule: #ccc; --lp-accent: #7a5a1c; --lp-on-accent: #fff; min-height: 0; font-size: 10pt; }
-  .lp > .skip-link, .lp-header, .lp > footer, .rmd-hero, .rmd-controls, .rmd-actions { display: none !important; }
+  .lp > .skip-link, .lp-header, .lp > footer, .rmd-hero, .rmd-controls, .rmd-actions, .cv { display: none !important; }
   .rmd { max-width: none; padding: 0; }
   .rmd-facts { display: flex; gap: 0 2rem; margin: 0 0 3mm; padding-block: 0 2mm; border-block-start: 0; }
   .rmd-facts > div { display: flex; gap: 0.4rem; align-items: baseline; }

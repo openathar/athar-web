@@ -2,8 +2,7 @@
 
 import { useEffect, useId, useMemo, useState } from "react";
 import { API_BASE_URL } from "~/lib/api-config";
-import { CITIES, ZONE_HINTS } from "~/lib/cities";
-import type { Locale } from "~/lib/i18n";
+import { dateTag, type Locale } from "~/lib/i18n";
 import { toArabicDigits } from "~/lib/prayer-times";
 import {
   METHOD_IDS,
@@ -17,15 +16,15 @@ import {
   type MethodId,
 } from "~/lib/ramadan";
 import { fill, type RamadanCopy } from "~/lib/ramadan-copy";
+import type { Place } from "~/components/ramadan/ramadan-tools";
 
 /**
- * Imsakiyya: Ort waehlen (Staedtesuche ueber /v1/places oder — erst nach
+ * Imsakiyya: Ort waehlen (der Ort gehoert ramadan-tools.tsx, die Hilal-Karte
+ * nutzt ihn mit; Staedtesuche ueber /v1/places oder — erst nach
  * ausdruecklichem Tippen — Browser-Standort), Methode, ±1 Tag Sichtung.
  * Gerechnet wird ganz im Browser (lib/ramadan). Nichts wird gespeichert;
  * ins Netz geht nur der getippte Suchtext.
  */
-
-type Place = { label: string; detail?: string; lat: number; lon: number; zone: string };
 
 type PlaceHit = { name: string; country: string; latitude: number; longitude: number; timezone: string };
 
@@ -37,23 +36,23 @@ type Search =
 
 const ADJUSTS: Adjust[] = [-1, 0, 1];
 
-const dateTag = (l: Locale) => (l === "de" ? "de-DE" : l === "ar" ? "ar-JO" : "en-GB");
-
 export function Imsakiyya({
   locale,
   copy: c,
   initialYear,
+  place,
+  onPlace: setPlace,
 }: {
   locale: Locale;
   copy: RamadanCopy;
   /** Vom Server (UTC) — der Client rechnet mit dem Datum des gewaehlten Ortes nach. */
   initialYear: number;
+  place: Place;
+  onPlace: (p: Place) => void;
 }) {
   const ids = useId();
   const num = (v: string | number) => (locale === "ar" ? toArabicDigits(v) : String(v));
 
-  const mecca = CITIES.mecca;
-  const [place, setPlace] = useState<Place>({ label: mecca.name[locale], lat: mecca.lat, lon: mecca.lon, zone: mecca.zone });
   const [method, setMethod] = useState<MethodId>("MWL");
   const [adjust, setAdjust] = useState<Adjust>(0);
   const [today, setToday] = useState<string | null>(null);
@@ -62,16 +61,6 @@ export function Imsakiyya({
   const [search, setSearch] = useState<Search>({ state: "idle" });
   const [locating, setLocating] = useState(false);
   const [denied, setDenied] = useState(false);
-
-  // Startort ohne Standortabfrage: die Stadt, die zur Browser-Zeitzone passt.
-  useEffect(() => {
-    const zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
-    const hint = ZONE_HINTS.find(([re]) => re.test(zone))?.[1];
-    if (hint) {
-      const city = CITIES[hint];
-      setPlace({ label: city.name[locale], lat: city.lat, lon: city.lon, zone: city.zone });
-    }
-  }, [locale]);
 
   // "Heute" am gewaehlten Ort — erst im Browser, damit Server und Client gleich rendern.
   useEffect(() => {

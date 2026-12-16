@@ -1,5 +1,6 @@
 import type { Locale } from "~/lib/i18n";
 import type { MethodId } from "~/lib/ramadan";
+import type { Visibility, YallopClass } from "~/lib/crescent";
 
 /**
  * Seite /[locale]/ramadan — Imsakiyya. Handgeschrieben pro Sprache.
@@ -12,8 +13,15 @@ import type { MethodId } from "~/lib/ramadan";
  *
  * Methodennamen wie in der App (`../mobile/src/lib/i18n.ts`); Jafari, das die
  * App nicht anbietet, ergaenzt. Arabisch: Entwurf, braucht noch einen
- * muttersprachlichen Proofread (wie lib/app-copy.ts).
+ * muttersprachlichen Proofread (wie lib/app-copy.ts) — das gilt auch fuer
+ * `soon` (Startseite) und `crescent` (Hilal-Karte).
+ *
+ * Hilal-Karte: immer "Vorhersage", nie "Sichtung"; der Monatsbeginn folgt
+ * der tatsaechlichen Sichtung bzw. der Behoerde, Umm al-Qura kann abweichen.
  */
+
+/** Pluralformen nach Intl.PluralRules; `other` ist Pflicht. */
+export type Plural = Partial<Record<Intl.LDMLPluralRule, string>> & { other: string };
 
 export type RamadanCopy = {
   metaTitle: string;
@@ -47,6 +55,52 @@ export type RamadanCopy = {
   /** Link von der Startseite ("{year}" = Hijri-Jahr). */
   teaser: string;
   methods: Record<MethodId, string>;
+  /** Startseite: Ramadan kommt / Ramadan Mubarak / Eid. "{n}", "{date}", "{day}", "{days}". */
+  soon: {
+    tomorrow: string;
+    daysUntil: Plural;
+    sighting: string;
+    start: string;
+    link: string;
+    mubarak: string;
+    dayOf: string;
+    todayLink: string;
+    eid: string;
+  };
+  /** Hilal-Karte auf /ramadan. */
+  crescent: {
+    eyebrow: string;
+    title: string;
+    lead: string;
+    evening: string;
+    conjunction: string;
+    legend: Record<Visibility, string>;
+    computing: string;
+    mapLabel: string;
+    mapHint: string;
+    pickedPlace: string;
+    compass: { n: string; s: string; e: string; w: string };
+    timesIn: string;
+    rows: {
+      sunset: string;
+      moonset: string;
+      lag: string;
+      best: string;
+      age: string;
+      altitude: string;
+      elongation: string;
+      width: string;
+      odeh: string;
+      yallop: string;
+    };
+    setsFirst: string;
+    beforeConjunction: string;
+    noSunset: string;
+    yallopClasses: Record<YallopClass, string>;
+    units: { h: string; min: string };
+    notes: string[];
+    credit: string;
+  };
 };
 
 export const ramadanCopy: Record<Locale, RamadanCopy> = {
@@ -110,6 +164,67 @@ export const ramadanCopy: Record<Locale, RamadanCopy> = {
       MALAYSIA: "JAKIM, Malaysia",
       SINGAPORE: "MUIS, Singapore",
     },
+    soon: {
+      tomorrow: "begins tomorrow",
+      daysUntil: { one: "in {n} day", other: "in {n} days" },
+      sighting: "The crescent is sought on the evening of {date} (29 Sha'ban)",
+      start: "First fast by calculation (Umm al-Qura): {date}",
+      link: "Where can the crescent be seen? Map and timetable",
+      mubarak: "Ramadan Mubarak",
+      dayOf: "Day {day} of {days}",
+      todayLink: "Suhur and iftar for your city",
+      eid: "Eid Mubarak",
+    },
+    crescent: {
+      eyebrow: "Crescent map",
+      title: "Where can the new crescent be seen?",
+      lead: "A prediction for the evening after sunset, everywhere between 60° south and 66° north: from the positions of the sun and the moon, rated with Odeh's criterion. Calculated in your browser.",
+      evening: "Evening",
+      conjunction: "New moon (conjunction): {date}, {time} UTC",
+      legend: {
+        "naked-eye": "Easily visible to the naked eye",
+        "optics-maybe-naked": "With binoculars; naked eye possible in perfect conditions",
+        optics: "Only with binoculars or a telescope",
+        "not-visible": "Not visible, even with optical aid",
+        impossible: "Moon sets before the sun, or the new moon is after sunset",
+      },
+      computing: "Calculating…",
+      mapLabel: "World map of the predicted crescent visibility on the evening of {date}",
+      mapHint: "Tap the map for the result at any place.",
+      pickedPlace: "Selected point",
+      compass: { n: "N", s: "S", e: "E", w: "W" },
+      timesIn: "Times in {zone}",
+      rows: {
+        sunset: "Sunset",
+        moonset: "Moonset",
+        lag: "Moon stays after sunset",
+        best: "Best time to look",
+        age: "Age of the moon",
+        altitude: "Moon's altitude",
+        elongation: "Distance sun–moon",
+        width: "Crescent width",
+        odeh: "Odeh (2006)",
+        yallop: "Yallop (1997)",
+      },
+      setsFirst: "The moon sets before the sun — no crescent this evening.",
+      beforeConjunction: "At sunset the new moon has not happened yet here — no crescent this evening.",
+      noSunset: "The sun does not set here on this day.",
+      yallopClasses: {
+        A: "easily visible",
+        B: "visible in perfect conditions",
+        C: "may need optical aid to find",
+        D: "needs optical aid",
+        E: "not visible with a telescope",
+        F: "not visible (below the Danjon limit)",
+      },
+      units: { h: "h", min: "min" },
+      notes: [
+        "This is a prediction from astronomy, not a sighting. The month begins with the actual sighting of the crescent, or with the decision of the authority you follow.",
+        "Calendars that are calculated, such as Umm al-Qura (used in the timetable above), follow their own rule and can differ from this map.",
+        "Rated at the best time to look (sunset plus 4/9 of the time the moon stays up), at sea level, under a clear sky. Criteria: M. Sh. Odeh, Experimental Astronomy 18 (2004); B. D. Yallop, NAO Technical Note 69 (1997). Sun and moon: J. Meeus, Astronomical Algorithms.",
+      ],
+      credit: "Map: Solar System Scope (CC BY 4.0), based on NASA data",
+    },
   },
   de: {
     metaTitle: "Ramadan {year} — Suhur und Iftar für deine Stadt · Athar",
@@ -171,6 +286,67 @@ export const ramadanCopy: Record<Locale, RamadanCopy> = {
       MALAYSIA: "JAKIM, Malaysia",
       SINGAPORE: "MUIS, Singapur",
     },
+    soon: {
+      tomorrow: "beginnt morgen",
+      daysUntil: { one: "in {n} Tag", other: "in {n} Tagen" },
+      sighting: "Hilal-Sichtung: {date}, am Abend (29. Scha'ban)",
+      start: "Erster Fastentag laut Berechnung (Umm al-Qura): {date}",
+      link: "Wo ist der Hilal zu sehen? Karte und Zeitplan",
+      mubarak: "Ramadan Mubarak",
+      dayOf: "Tag {day} von {days}",
+      todayLink: "Suhur und Iftar für deine Stadt",
+      eid: "Eid Mubarak",
+    },
+    crescent: {
+      eyebrow: "Hilal-Karte",
+      title: "Wo ist die neue Mondsichel zu sehen?",
+      lead: "Eine Vorhersage für den Abend nach Sonnenuntergang, überall zwischen 60° Süd und 66° Nord: aus den Positionen von Sonne und Mond, bewertet nach dem Kriterium von Odeh. In deinem Browser berechnet.",
+      evening: "Abend",
+      conjunction: "Neumond (Konjunktion): {date}, {time} UTC",
+      legend: {
+        "naked-eye": "Mit bloßem Auge gut sichtbar",
+        "optics-maybe-naked": "Mit Fernglas; bei perfekten Bedingungen auch mit bloßem Auge",
+        optics: "Nur mit Fernglas oder Teleskop",
+        "not-visible": "Nicht sichtbar, auch nicht mit Optik",
+        impossible: "Mond geht vor der Sonne unter, oder Neumond erst nach Sonnenuntergang",
+      },
+      computing: "Wird berechnet…",
+      mapLabel: "Weltkarte der vorhergesagten Sichtbarkeit des Hilal, {date}, am Abend",
+      mapHint: "Tippe auf die Karte für das Ergebnis an einem beliebigen Ort.",
+      pickedPlace: "Gewählter Punkt",
+      compass: { n: "N", s: "S", e: "O", w: "W" },
+      timesIn: "Zeiten in {zone}",
+      rows: {
+        sunset: "Sonnenuntergang",
+        moonset: "Monduntergang",
+        lag: "Mond nach Sonnenuntergang noch",
+        best: "Beste Zeit zum Schauen",
+        age: "Alter des Mondes",
+        altitude: "Höhe des Mondes",
+        elongation: "Abstand Sonne–Mond",
+        width: "Breite der Sichel",
+        odeh: "Odeh (2006)",
+        yallop: "Yallop (1997)",
+      },
+      setsFirst: "Der Mond geht vor der Sonne unter — an diesem Abend keine Sichel.",
+      beforeConjunction: "Bei Sonnenuntergang ist hier noch kein Neumond — an diesem Abend keine Sichel.",
+      noSunset: "Die Sonne geht hier an diesem Tag nicht unter.",
+      yallopClasses: {
+        A: "gut sichtbar",
+        B: "bei perfekten Bedingungen sichtbar",
+        C: "evtl. Optik zum Auffinden nötig",
+        D: "Optik nötig",
+        E: "mit Teleskop nicht sichtbar",
+        F: "nicht sichtbar (unter der Danjon-Grenze)",
+      },
+      units: { h: "Std.", min: "Min." },
+      notes: [
+        "Das ist eine astronomische Vorhersage, keine Sichtung. Der Monat beginnt mit der tatsächlichen Sichtung des Hilal oder mit der Entscheidung der Stelle, der du folgst.",
+        "Berechnete Kalender wie Umm al-Qura (den der Zeitplan oben nutzt) folgen ihrer eigenen Regel und können von dieser Karte abweichen.",
+        "Bewertet zur besten Zeit (Sonnenuntergang plus 4/9 der Zeit, die der Mond noch am Himmel steht), auf Meereshöhe, bei klarem Himmel. Kriterien: M. Sh. Odeh, Experimental Astronomy 18 (2004); B. D. Yallop, NAO Technical Note 69 (1997). Sonne und Mond: J. Meeus, Astronomical Algorithms.",
+      ],
+      credit: "Karte: Solar System Scope (CC BY 4.0), auf Basis von NASA-Daten",
+    },
   },
   ar: {
     metaTitle: "إمساكية رمضان {year} — السحور والإفطار لمدينتك · أثر",
@@ -231,6 +407,72 @@ export const ramadanCopy: Record<Locale, RamadanCopy> = {
       RUSSIA: "الإدارة الدينية لمسلمي روسيا",
       MALAYSIA: "جاكيم، ماليزيا",
       SINGAPORE: "مجلس الشؤون الإسلامية، سنغافورة",
+    },
+    soon: {
+      tomorrow: "يبدأ غدًا",
+      daysUntil: {
+        two: "بعد يومين",
+        few: "بعد {n} أيام",
+        many: "بعد {n} يومًا",
+        other: "بعد {n} يوم",
+      },
+      sighting: "يُتحرّى الهلال مساء {date} (٢٩ شعبان)",
+      start: "أول أيام الصيام حسابًا (أم القرى): {date}",
+      link: "أين يُرى الهلال؟ الخريطة والإمساكية",
+      mubarak: "رمضان مبارك",
+      dayOf: "اليوم {day} من {days}",
+      todayLink: "السحور والإفطار لمدينتك",
+      eid: "عيد مبارك",
+    },
+    crescent: {
+      eyebrow: "خريطة الهلال",
+      title: "أين يمكن رؤية الهلال الجديد؟",
+      lead: "توقّع لمساء اليوم بعد غروب الشمس، في كل مكان بين خط عرض ٦٠ جنوبًا و٦٦ شمالًا: من موقعي الشمس والقمر، مقيّمًا بمعيار عودة. يُحسب في متصفحك.",
+      evening: "المساء",
+      conjunction: "المحاق (الاقتران): {date}، الساعة {time} بالتوقيت العالمي",
+      legend: {
+        "naked-eye": "يُرى بسهولة بالعين المجردة",
+        "optics-maybe-naked": "بالمنظار، وقد يُرى بالعين المجردة في ظروف مثالية",
+        optics: "بالمنظار أو التلسكوب فقط",
+        "not-visible": "لا يُرى حتى بالأجهزة البصرية",
+        impossible: "يغرب القمر قبل الشمس، أو يقع الاقتران بعد الغروب",
+      },
+      computing: "جارٍ الحساب…",
+      mapLabel: "خريطة العالم لإمكانية رؤية الهلال المتوقعة مساء {date}",
+      mapHint: "انقر على الخريطة لترى النتيجة في أي مكان.",
+      pickedPlace: "النقطة المختارة",
+      compass: { n: "ش", s: "ج", e: "ق", w: "غ" },
+      timesIn: "الأوقات بتوقيت {zone}",
+      rows: {
+        sunset: "غروب الشمس",
+        moonset: "غروب القمر",
+        lag: "مكث القمر بعد الغروب",
+        best: "أفضل وقت للتحرّي",
+        age: "عمر القمر",
+        altitude: "ارتفاع القمر",
+        elongation: "البعد بين الشمس والقمر",
+        width: "عرض الهلال",
+        odeh: "عودة (٢٠٠٦)",
+        yallop: "يالوب (١٩٩٧)",
+      },
+      setsFirst: "يغرب القمر قبل الشمس — لا هلال في هذا المساء.",
+      beforeConjunction: "عند الغروب لم يقع الاقتران بعدُ هنا — لا هلال في هذا المساء.",
+      noSunset: "لا تغرب الشمس هنا في هذا اليوم.",
+      yallopClasses: {
+        A: "يُرى بسهولة",
+        B: "يُرى في ظروف مثالية",
+        C: "قد يحتاج إلى أداة بصرية لإيجاده",
+        D: "يحتاج إلى أداة بصرية",
+        E: "لا يُرى بالتلسكوب",
+        F: "لا يُرى (دون حدّ دانجون)",
+      },
+      units: { h: "ساعة", min: "دقيقة" },
+      notes: [
+        "هذا توقّع فلكي وليس رؤية. يبدأ الشهر برؤية الهلال فعلًا، أو بقرار الجهة التي تتبعها.",
+        "التقاويم المحسوبة مثل أم القرى (وهو ما تستخدمه الإمساكية أعلاه) تتبع قاعدتها الخاصة، وقد تختلف عن هذه الخريطة.",
+        "التقييم في أفضل وقت للتحرّي (الغروب مضافًا إليه ٤/٩ من مدة مكث القمر)، عند مستوى سطح البحر، في سماء صافية. المعايير: محمد شوكت عودة، Experimental Astronomy 18 (2004)؛ ب. د. يالوب، NAO Technical Note 69 (1997). الشمس والقمر: ج. ميوس، Astronomical Algorithms.",
+      ],
+      credit: "الخريطة: Solar System Scope (CC BY 4.0)، بالاستناد إلى بيانات ناسا",
     },
   },
 };

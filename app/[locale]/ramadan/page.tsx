@@ -8,7 +8,7 @@ import { toArabicDigits } from "~/lib/prayer-times";
 import { LpShell } from "~/components/lp/shell";
 import { OliveTree } from "~/components/lp/olive-tree";
 import { ForceDark } from "~/components/force-dark";
-import { Imsakiyya } from "~/components/ramadan/imsakiyya";
+import { RamadanTools } from "~/components/ramadan/ramadan-tools";
 import "~/components/ramadan/ramadan.css";
 
 // Jahr und "heute" ruecken stuendlich nach (der Client rechnet mit dem Ortsdatum nach).
@@ -38,7 +38,10 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   };
 }
 
-/** Imsakiyya: Suhur-Ende und Iftar fuer jeden Ramadan-Tag. Text: lib/ramadan-copy.ts, Logik: lib/ramadan.ts. */
+/**
+ * Imsakiyya (Suhur-Ende und Iftar fuer jeden Ramadan-Tag) und Hilal-Karte.
+ * Text: lib/ramadan-copy.ts, Logik: lib/ramadan.ts und lib/crescent.ts.
+ */
 export default async function RamadanPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   if (!locales.includes(locale as Locale)) notFound();
@@ -77,7 +80,7 @@ export default async function RamadanPage({ params }: { params: Promise<{ locale
         </div>
       </section>
 
-      <Imsakiyya locale={l} copy={c} initialYear={year} />
+      <RamadanTools locale={l} copy={c} initialYear={year} />
     </LpShell>
   );
 }
