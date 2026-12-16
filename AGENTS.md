@@ -33,6 +33,12 @@ runner, no extra dependency). Hijri conversion is computed locally in JS
 (`lib/hijri.ts`). Both mirror the Java core; no external prayer-time API is
 called anywhere.
 
+The crescent map on `/[locale]/ramadan` is computed locally too:
+`lib/crescent.ts` (Meeus sun/moon, Yallop q-test, Odeh criterion; runs in a
+Web Worker, `lib/crescent-worker.ts`), tested against Yallop's NAO TN 69
+Table 4 and Meeus' worked examples. It is a prediction — copy must never
+call it a sighting.
+
 ## Start page and developer portal
 
 The start page `/` (formerly the Beit Athar / COMPUTE prototype, which now
