@@ -74,7 +74,8 @@ export async function loadTanzil() {
 export async function loadMeta() {
   const list = (await get("https://quranenc.com/api/v1/translations/list")).translations;
   const byKey = new Map(list.map((t) => [t.key, t]));
-  // arabic_moyassar fehlt in der Liste — dann die Übersichtsseite lesen.
+  // arabic_moyassar fehlt in der Liste — dann die Übersichtsseite lesen. Sie bettet seit 2026-12 jede
+  // Ausgabe als JSON ein: {"key":…,"title":…,"desc":…,"version":"Vx.y.z","date":"dd/mm/yyyy",…}.
   let home;
   const meta = {};
   for (const [lang, { key, credit }] of Object.entries(EDITIONS)) {
@@ -84,12 +85,12 @@ export async function loadMeta() {
       continue;
     }
     home ??= await get("https://quranenc.com/en/home", "text");
-    const at = home.indexOf(`href="https://quranenc.com/en/browse/${key}"`);
-    const before = at < 0 ? "" : home.slice(Math.max(0, at - 4000), at);
-    const d = [...before.matchAll(/(\d\d)\/(\d\d)\/(\d{4}) - V([\d.]+)/g)].at(-1);
-    if (!d) throw new Error(`QuranEnc: keine Version für ${key}`);
-    const title = before.slice(d.index).replace(/<[^>]+>/g, "\n").split("\n").map((l) => l.trim()).filter(Boolean)[1];
-    meta[lang] = { key, credit, version: d[4], lastUpdate: `${d[3]}-${d[2]}-${d[1]}`, title };
+    const raw = new RegExp(`\\{"key":"${key}",[^{}]*\\}`).exec(home)?.[0];
+    const e = raw ? JSON.parse(raw) : {};
+    const v = /^V(\d+\.\d+\.\d+)$/.exec(e.version ?? "");
+    const d = /^(\d\d)\/(\d\d)\/(\d{4})$/.exec(e.date ?? "");
+    if (!v || !d || !e.title) throw new Error(`QuranEnc: keine Version für ${key}`);
+    meta[lang] = { key, credit, version: v[1], lastUpdate: `${d[3]}-${d[2]}-${d[1]}`, title: e.title };
   }
   return meta;
 }
