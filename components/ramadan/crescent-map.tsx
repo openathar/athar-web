@@ -38,7 +38,7 @@ const FILL: Record<Visibility, [number, number, number, number]> = {
   "optics-maybe-naked": [212, 169, 95, 120],
   optics: [170, 130, 70, 80],
   "not-visible": [0, 0, 0, 0],
-  impossible: [4, 6, 12, 175],
+  impossible: [4, 6, 12, 110],
 };
 const LEGEND: Visibility[] = ["naked-eye", "optics-maybe-naked", "optics", "not-visible", "impossible"];
 
