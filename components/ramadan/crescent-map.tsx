@@ -72,7 +72,8 @@ export function CrescentMap({
   }, [hijriYear, locale]);
 
   const [evening, setEvening] = useState<string | null>(null);
-  const date = evening ?? evenings[0]?.iso ?? null;
+  // Start auf dem Abend des 30. Scha'ban: am 29. ist der Hilal meist noch nirgends zu sehen.
+  const date = evening ?? evenings.at(-1)?.iso ?? null;
   const [grids, setGrids] = useState<Record<string, { fields: Float32Array; conjunctionMs: number }>>({});
   const [points, setPoints] = useState<Record<string, CrescentEvening | null>>({});
   const [picked, setPicked] = useState<Point | null>(null);
