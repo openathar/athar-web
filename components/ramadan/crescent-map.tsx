@@ -182,7 +182,7 @@ export function CrescentMap({
           aria-busy={!grid}
           onClick={pick}
         >
-          <img src="/textures/2k_earth_daymap.jpg" alt="" width={2048} height={1024} loading="lazy" decoding="async" className="cv-earth" />
+          <img src="/textures/2k_earth_daymap.jpg" alt="" width={2048} height={1024} decoding="async" className="cv-earth" />
           <canvas ref={canvas} width={W} height={H} className="cv-layer" />
           <Pin p={place} kind="place" />
           {picked && <Pin p={picked} kind="picked" />}
