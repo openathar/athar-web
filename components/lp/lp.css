@@ -402,7 +402,45 @@ html[lang=ar] .lp-mymoon-label { text-transform: none; letter-spacing: 0; font-s
 /* ---------- Ramadan kommt (Hero) ---------- */
 .lp-rsoon { display: flex; gap: 1rem; align-items: flex-start; margin: 2rem 0 0; padding: 1rem 1.25rem; max-width: 34rem; border: 1px solid color-mix(in srgb, var(--lp-accent) 40%, transparent); border-radius: 1rem; background: color-mix(in srgb, var(--lp-accent) 6%, transparent); }
 p.lp-rsoon { display: block; }
-.lp-rsoon-hilal { flex: none; width: 2.25rem; height: 2.25rem; color: var(--lp-accent); filter: drop-shadow(0 0 0.6rem rgb(212 169 95 / 0.45)); }
+/* Laterne (Fanous): gleiche Breite wie die fruehere Sichel, hoeher; Glitzer und Schein sind
+   absolut positioniert und verschieben nichts. Nur transform/opacity werden animiert. */
+.lp-rsoon-fanous { flex: none; position: relative; width: 2.25rem; height: 3.75rem; }
+.lp-rsoon-sway { position: absolute; inset: 0; transform-origin: 50% 1.6%; animation: lp-rsoon-sway 3.6s ease-in-out infinite alternate; }
+.lp-rsoon-sway svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.lp-rsoon-glow { position: absolute; inset-block-start: calc(58% - 2rem); inset-inline-start: calc(50% - 2rem); width: 4rem; height: 4rem; border-radius: 50%; background: radial-gradient(closest-side, rgb(255 222 150 / 0.5), color-mix(in srgb, var(--lp-accent) 22%, transparent) 55%, transparent); animation: lp-rsoon-glow 2.7s ease-in-out infinite; }
+.lp-rsoon-m-dark { stop-color: color-mix(in srgb, var(--lp-accent) 50%, #000); }
+.lp-rsoon-m-light { stop-color: color-mix(in srgb, var(--lp-accent) 60%, #fff); }
+.lp-rsoon-m-mid { stop-color: var(--lp-accent); }
+.lp-rsoon-ring { stroke: var(--lp-accent); }
+.lp-rsoon-edge { stroke: color-mix(in srgb, var(--lp-accent) 45%, #000); }
+.lp-rsoon-light { animation: lp-rsoon-light 2.1s ease-in-out infinite; }
+.lp-rsoon-flame { transform-box: fill-box; transform-origin: 50% 100%; animation: lp-rsoon-flame 1.3s ease-in-out infinite; }
+.lp-rsoon-glitter { position: absolute; inset: 0; pointer-events: none; --dir: 1; }
+[dir="rtl"] .lp-rsoon-glitter { --dir: -1; }
+.lp-rsoon-glitter i { position: absolute; opacity: 0; background: #ffe3a3; clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%); animation: lp-rsoon-fall 3s linear infinite; }
+.lp-rsoon-glitter i.lp-rsoon-dot { clip-path: none; border-radius: 50%; background: #ffe7b0; box-shadow: 0 0 3px 1px color-mix(in srgb, var(--lp-accent) 70%, transparent); }
+.lp-rsoon-glitter i.lp-rsoon-glint { animation: lp-rsoon-glint 2.4s ease-in-out infinite; }
+@keyframes lp-rsoon-sway { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
+@keyframes lp-rsoon-glow { 0%, 100% { opacity: 0.85; transform: scale(1); } 30% { opacity: 1; transform: scale(1.06); } 55% { opacity: 0.7; transform: scale(0.97); } 80% { opacity: 0.95; transform: scale(1.03); } }
+@keyframes lp-rsoon-light { 0%, 100% { opacity: 0.75; } 25% { opacity: 1; } 45% { opacity: 0.6; } 70% { opacity: 0.95; } }
+@keyframes lp-rsoon-flame {
+  0%, 100% { transform: scale(1, 1); opacity: 1; }
+  20% { transform: scale(0.9, 1.1); }
+  38% { transform: scale(1.06, 0.9); opacity: 0.85; }
+  57% { transform: scale(0.95, 1.06); }
+  78% { transform: scale(1.04, 0.94); opacity: 0.95; }
+}
+@keyframes lp-rsoon-fall {
+  0% { opacity: 0; transform: translate(0, 0) scale(0.3) rotate(0deg); animation-timing-function: ease-out; }
+  12% { opacity: 1; transform: translate(calc(var(--dx) * var(--dir) * 0.2), calc(var(--dy) * 0.04)) scale(1) rotate(45deg); animation-timing-function: cubic-bezier(0.45, 0, 0.85, 0.6); }
+  65% { opacity: 0.85; }
+  100% { opacity: 0; transform: translate(calc(var(--dx) * var(--dir)), var(--dy)) scale(0.45) rotate(220deg); }
+}
+@keyframes lp-rsoon-glint { 0%, 100% { opacity: 0; transform: scale(0.2) rotate(0deg); } 45% { opacity: 0.9; transform: scale(1) rotate(45deg); } 70% { opacity: 0; transform: scale(0.3) rotate(90deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .lp-rsoon-sway, .lp-rsoon-glow, .lp-rsoon-light, .lp-rsoon-flame { animation: none; }
+  .lp-rsoon-glitter { display: none; }
+}
 .lp-rsoon-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 0.75rem; margin: 0 0 0.4rem; font-size: clamp(1.15rem, 1.8vw, 1.35rem); color: var(--lp-ink); }
 .lp-rsoon-eyebrow { color: var(--lp-accent); text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.75rem; }
 html[lang="ar"] .lp-rsoon-eyebrow { text-transform: none; letter-spacing: 0; font-size: 0.9rem; }
