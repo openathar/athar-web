@@ -402,12 +402,14 @@ html[lang=ar] .lp-mymoon-label { text-transform: none; letter-spacing: 0; font-s
 /* ---------- Ramadan kommt (Hero) ---------- */
 .lp-rsoon { display: flex; gap: 1rem; align-items: flex-start; margin: 2rem 0 0; padding: 1rem 1.25rem; max-width: 34rem; border: 1px solid color-mix(in srgb, var(--lp-accent) 40%, transparent); border-radius: 1rem; background: color-mix(in srgb, var(--lp-accent) 6%, transparent); }
 p.lp-rsoon { display: block; }
-/* Laterne (Fanous): gleiche Breite wie die fruehere Sichel, hoeher; Glitzer und Schein sind
-   absolut positioniert und verschieben nichts. Nur transform/opacity werden animiert. */
-.lp-rsoon-fanous { flex: none; position: relative; width: 2.25rem; height: 3.75rem; }
+/* Laterne (Fanous): haengt oben an der Aussenkante der Mondspalte; `--u` ist eine Einheit der
+   36×60-Zeichnung. Glitzer und Schein sind absolut positioniert; nur transform/opacity werden animiert. */
+.lp-hero2-moon { position: relative; }
+.lp-rsoon-fanous { --u: 3px; position: absolute; z-index: 1; inset-block-start: -1.5rem; inset-inline-end: -1.5rem; width: calc(36 * var(--u)); height: calc(60 * var(--u)); pointer-events: none; }
+@media (max-width: 900px) { .lp-rsoon-fanous { --u: 2.2px; inset-block-start: -0.5rem; inset-inline-end: 0; } }
 .lp-rsoon-sway { position: absolute; inset: 0; transform-origin: 50% 1.6%; animation: lp-rsoon-sway 3.6s ease-in-out infinite alternate; }
 .lp-rsoon-sway svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.lp-rsoon-glow { position: absolute; inset-block-start: calc(58% - 2rem); inset-inline-start: calc(50% - 2rem); width: 4rem; height: 4rem; border-radius: 50%; background: radial-gradient(closest-side, rgb(255 222 150 / 0.5), color-mix(in srgb, var(--lp-accent) 22%, transparent) 55%, transparent); animation: lp-rsoon-glow 2.7s ease-in-out infinite; }
+.lp-rsoon-glow { position: absolute; inset-block-start: calc(58% - 32 * var(--u)); inset-inline-start: calc(50% - 32 * var(--u)); width: calc(64 * var(--u)); height: calc(64 * var(--u)); border-radius: 50%; background: radial-gradient(closest-side, rgb(255 222 150 / 0.5), color-mix(in srgb, var(--lp-accent) 22%, transparent) 55%, transparent); animation: lp-rsoon-glow 2.7s ease-in-out infinite; }
 .lp-rsoon-m-dark { stop-color: color-mix(in srgb, var(--lp-accent) 50%, #000); }
 .lp-rsoon-m-light { stop-color: color-mix(in srgb, var(--lp-accent) 60%, #fff); }
 .lp-rsoon-m-mid { stop-color: var(--lp-accent); }

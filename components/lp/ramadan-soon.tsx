@@ -72,7 +72,6 @@ export function RamadanSoon({
 
   return (
     <div className="lp-rsoon">
-      <Fanous />
       <div>
         <p className="lp-rsoon-head">
           <span className="mono lp-rsoon-eyebrow">{fill(eyebrow, { year: num(moment.hijriYear) })}</span>
@@ -91,8 +90,21 @@ export function RamadanSoon({
   );
 }
 
+/**
+ * Die grosse Laterne oben am Mond (page.tsx, .lp-hero2-moon): vor und im Ramadan, sonst nichts.
+ * Gleicher Stand wie RamadanSoon: erst der des Servers, nach dem Mount der des Besuchers.
+ */
+export function RamadanFanous({ initial }: { initial: RamadanMoment | null }) {
+  const [moment, setMoment] = useState(initial);
+  useEffect(() => {
+    setMoment(ramadanMoment(todayIsoInZone(Intl.DateTimeFormat().resolvedOptions().timeZone)));
+  }, []);
+  if (!moment || moment.state === "eid") return null;
+  return <Fanous />;
+}
+
 /*
- * Glitzer, der aus der Laterne rieselt: Startpunkt (x, y in px der 36×60-Box), Weg (dx, dy),
+ * Glitzer, der aus der Laterne rieselt: Startpunkt (x, y in Einheiten `--u` der 36×60-Box), Weg (dx, dy),
  * Dauer, Versatz (negativ: beim Laden schon unterwegs), Groesse; `dot` = runder Funke statt Stern.
  * Feste Werte, damit Server- und Client-Render gleich sind.
  */
@@ -108,6 +120,9 @@ const GLITTER: { x: number; y: number; dx: number; dy: number; dur: number; dela
   { x: 14, y: 48, dx: -9, dy: 48, dur: 3.3, delay: -2.9, size: 4 },
   { x: 24, y: 40, dx: 15, dy: 30, dur: 2.7, delay: -2.3, size: 2, dot: true },
 ];
+
+/** Laengen der 36×60-Box; die CSS-Variable `--u` (lp.css) bestimmt die Groesse der Laterne. */
+const u = (n: number) => `calc(${n} * var(--u))`;
 
 /* Funkeln an Ort und Stelle rund um die Laterne. */
 const GLINTS: { x: number; y: number; size: number; delay: number }[] = [
@@ -198,14 +213,14 @@ function Fanous() {
             className={g.dot ? "lp-rsoon-dot" : undefined}
             style={
               {
-                insetInlineStart: g.x,
-                insetBlockStart: g.y,
-                width: g.size,
-                height: g.size,
-                marginInlineStart: -g.size / 2,
-                marginBlockStart: -g.size / 2,
-                "--dx": `${g.dx}px`,
-                "--dy": `${g.dy}px`,
+                insetInlineStart: u(g.x),
+                insetBlockStart: u(g.y),
+                width: u(g.size),
+                height: u(g.size),
+                marginInlineStart: u(-g.size / 2),
+                marginBlockStart: u(-g.size / 2),
+                "--dx": u(g.dx),
+                "--dy": u(g.dy),
                 animationDuration: `${g.dur}s`,
                 animationDelay: `${g.delay}s`,
               } as CSSProperties
@@ -217,12 +232,12 @@ function Fanous() {
             key={`g${i}`}
             className="lp-rsoon-glint"
             style={{
-              insetInlineStart: g.x,
-              insetBlockStart: g.y,
-              width: g.size,
-              height: g.size,
-              marginInlineStart: -g.size / 2,
-              marginBlockStart: -g.size / 2,
+              insetInlineStart: u(g.x),
+              insetBlockStart: u(g.y),
+              width: u(g.size),
+              height: u(g.size),
+              marginInlineStart: u(-g.size / 2),
+              marginBlockStart: u(-g.size / 2),
               animationDelay: `${g.delay}s`,
             }}
           />
