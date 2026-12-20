@@ -24,7 +24,7 @@ import { DuaNow } from "~/components/lp/dua-now";
 import { NameOfDay } from "~/components/lp/name-of-day";
 import { YourMoon } from "~/components/lp/your-moon";
 import { PrayerCountdown } from "~/components/lp/prayer-countdown";
-import { RamadanFanous, RamadanSoon } from "~/components/lp/ramadan-soon";
+import { RamadanSoon } from "~/components/lp/ramadan-soon";
 import { ramadanMoment } from "~/lib/ramadan-soon";
 import { EmotionTree } from "~/components/lp/emotion-tree";
 import { ForceDark } from "~/components/force-dark";
@@ -113,7 +113,6 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           </p>
         </div>
         <div className="lp-hero2-moon">
-          <RamadanFanous initial={moment} />
           <div className="lp-scene">
             <MoonStage part="canvas" locale={l} initialIso={iso} labels={moonLabels} phaseNames={t.earth.phaseNames} />
           </div>

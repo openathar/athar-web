@@ -1,7 +1,7 @@
 /**
  * Start-page Ramadan moment (lib/ramadan-soon.ts). Run with `npm test`.
- * Ramadan 1448 by Umm al-Qura: 29 Sha'ban = 6 Feb 2027, 1 Ramadan = 8 Feb,
- * 29 days, Eid al-Fitr = 9 Mar.
+ * Ramadan 1448 by Umm al-Qura: 1 Sha'ban = 9 Jan 2027, 29 Sha'ban = 6 Feb,
+ * 1 Ramadan = 8 Feb, 29 days, Eid al-Fitr = 9 Mar.
  */
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
@@ -15,8 +15,20 @@ describe("Ramadan moment", () => {
       daysUntil: 54,
       start: "2027-02-08",
       sightingEvening: "2027-02-06",
+      progress: 0,
     });
     assert.equal(ramadanMoment("2027-02-07")?.state, "soon");
+  });
+
+  it("kindles the lantern through Sha'ban", () => {
+    const progress = (iso: string) => {
+      const m = ramadanMoment(iso);
+      return m?.state === "soon" ? m.progress : undefined;
+    };
+    assert.equal(progress("2027-01-08"), 0); // still Rajab
+    assert.equal(progress("2027-01-09"), 0); // 1 Sha'ban
+    assert.equal(progress("2027-01-24"), 0.5); // 15 of 30 days
+    assert.equal(progress("2027-02-07"), 29 / 30); // the last day before Ramadan
   });
 
   it(`is hidden more than ${SOON_WINDOW_DAYS} days ahead`, () => {

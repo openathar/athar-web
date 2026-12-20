@@ -6,7 +6,9 @@ import { ramadanBounds } from "./ramadan.ts";
  * (the same calendar as /ramadan, adjust 0).
  *
  * - `soon`: up to SOON_WINDOW_DAYS before 1 Ramadan — days until, the evening
- *   of 29 Sha'ban (when the crescent is sought) and the calculated first day.
+ *   of 29 Sha'ban (when the crescent is sought), the calculated first day and
+ *   how far Sha'ban has gone (`progress`, 0 until 1 Sha'ban, then up to 1 Ramadan;
+ *   the lantern is kindled by it, as in the app).
  * - `ramadan`: during the month — day N of 29/30.
  * - `eid`: on 1 Shawwal. The day after, the moment is gone (`null`).
  *
@@ -18,7 +20,7 @@ import { ramadanBounds } from "./ramadan.ts";
 export const SOON_WINDOW_DAYS = 60;
 
 export type RamadanMoment =
-  | { state: "soon"; hijriYear: number; daysUntil: number; start: string; sightingEvening: string }
+  | { state: "soon"; hijriYear: number; daysUntil: number; start: string; sightingEvening: string; progress: number }
   | { state: "ramadan"; hijriYear: number; day: number; days: number }
   | { state: "eid"; hijriYear: number };
 
@@ -36,8 +38,10 @@ export function ramadanMoment(todayIso: string): RamadanMoment | null {
       const daysUntil = Math.round((b.start.getTime() - t) / DAY_MS);
       if (daysUntil > SOON_WINDOW_DAYS) return null;
       const evening = hijriToGregorian(hijriYear, 8, 29);
-      if (!evening) return null;
-      return { state: "soon", hijriYear, daysUntil, start: iso(b.start), sightingEvening: iso(evening) };
+      const shaban = hijriToGregorian(hijriYear, 8, 1);
+      if (!evening || !shaban) return null;
+      const progress = Math.min(1, Math.max(0, (t - shaban.getTime()) / (b.start.getTime() - shaban.getTime())));
+      return { state: "soon", hijriYear, daysUntil, start: iso(b.start), sightingEvening: iso(evening), progress };
     }
     if (t < b.eidAlFitr.getTime()) {
       return { state: "ramadan", hijriYear, day: Math.round((t - b.start.getTime()) / DAY_MS) + 1, days: b.days };
