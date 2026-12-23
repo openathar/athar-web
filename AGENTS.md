@@ -54,11 +54,16 @@ chapter names plain — no poetic metaphors). Server constants (locales,
 `isRtl`) must never live in a `"use client"` file. Session notes:
 `docs/memory-beit-athar.md`.
 
-- **The lights** (`components/light/`): one swarm (one WebGL 2 canvas per
-  page) goes from the Ramadan lantern to the moon, grows into the olive tree
-  and gathers into the chapters' pictures. The forms are pure geometry in
-  `lib/light-forms.ts`; after changing them run
+- **The lights** (`components/light/`): one WebGL 2 canvas per page. The swarm
+  gathers to the Ramadan lantern, goes on to the moon, grows into the olive
+  tree, gathers into the chapters' pictures and the eight-fold pattern, and
+  ends as the tree at the waterline. The forms are pure geometry
+  (`lib/light-kit.ts`, `light-forms.ts`, `light-lantern.ts`, `light-water.ts`),
+  grown in `forms-worker.ts`; after changing them run
   `node scripts/render-light.mjs` (stills for reduced motion, no WebGL, no JS).
+  In the same context: `lantern-pass.ts` (the solid lantern) and
+  `backdrop-pass.ts` (the pattern it throws, the water of the feelings). The
+  web's lantern is its own; the app's lives in `mobile/`.
   Where it gathers is marked with `data-light` in the markup. Limits:
   no letterforms, no figures; text blocks are quiet zones, and Qur'an, du'a
   and the names of Allah (`DARK` in `swarm-home.ts`) stay free of lights.
@@ -71,8 +76,12 @@ chapter names plain — no poetic metaphors). Server constants (locales,
   panel, code samples and (for GET endpoints) the playground tab follow
   (`components/api-playground.tsx`). When the API (`../api`) changes, update
   the spec in the same change.
-- Emotion map: `lib/emotion-map.ts` (data, handwritten names) +
-  `components/lp/emotion-tree.tsx`.
+- **Feelings:** `lib/emotion-map.ts` (names, order, sides after Amin Sabry; a
+  motion family per feeling, which is our own reading and labelled as such),
+  `components/lp/feelings.tsx`, `components/light/feeling-motion.ts` (what
+  light and water do per family). After changing the lists:
+  `node scripts/place-feelings.mjs`. `DEEPER_URL` stays `null` until the
+  "Emotionen" site is online; then the link under the tree appears.
 
 ## Languages
 

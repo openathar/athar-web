@@ -1,158 +1,177 @@
+import places from "../data/feeling-places.json" with { type: "json" };
+
 /**
- * Daten und Layout der Gefuehls-Karte nach der "Karte des Gefuehlsbaums" von
- * Amin Sabry (135 Gefuehle und Sensoren: 81 in der Brust, 54 im Bauch).
- * Die Reihenfolge folgt der Karte von links (rechte Koerperseite, staerker)
- * nach rechts (linke Koerperseite, schwaecher). Namen von Hand je Sprache;
- * nicht jedes der 135 Woerter ist uebernommen — nur die, die sich sauber
- * uebersetzen lassen.
+ * Gefuehle nach der "Karte des Gefuehlsbaums" von Amin Sabry (135 Gefuehle und
+ * Sensoren: 81 in der Brust, 54 im Bauch). Die Reihenfolge folgt der Karte von
+ * links (rechte Koerperseite, staerker) nach rechts (linke Koerperseite,
+ * schwaecher). Namen von Hand je Sprache; nicht jedes der 135 Woerter ist
+ * uebernommen — nur die, die sich sauber uebersetzen lassen.
  *
- * Tupel: [id, arabisch, englisch, deutsch]
+ * Auf der Startseite steht der Baum an einer Wasserlinie: die Brust sind die
+ * Aeste darueber, der Bauch die Wurzeln darunter, das Herz die Blume dazwischen.
+ *
+ * Tupel: [id, arabisch, englisch, deutsch, Bewegung]
  */
-export type Feeling = { id: string; ar: string; en: string; de: string };
-type Row = [string, string, string, string];
+
+/**
+ * Wie sich Lichter und Wasser verhalten, wenn ein Gefuehl gewaehlt ist: zwoelf Familien statt 133 Effekte. Die
+ * Zuordnung ist eine gestalterische Lesart der Woerter, nicht Teil des Modells von Amin Sabry. Zahlen je Familie:
+ * components/light/feeling-motion.ts, die Saetze dazu: lib/lp-copy.ts.
+ */
+export type Motion =
+  | "still" // Spiegel
+  | "hold" // alles bleibt an seinem Platz
+  | "rise" // ein Licht steigt
+  | "open" // es wird weit
+  | "circle" // zwei Stroeme umkreisen sich
+  | "flow" // von den Wurzeln in die Aeste
+  | "shake" // zieht sich zusammen und zittert
+  | "surge" // Brandung
+  | "sink" // sinkt langsam
+  | "close" // zieht sich zurueck
+  | "tower" // reckt sich nach oben
+  | "turn"; // wendet sich ab
+
+type Row = [id: string, ar: string, en: string, de: string, motion: Motion];
 
 const chestRows: Row[] = [
-  ["sidq", "الصدق والبراءة", "Truthfulness and innocence", "Wahrhaftigkeit und Unschuld"],
-  ["aman", "أمان", "Safety", "Geborgenheit"],
-  ["itminan", "اطمئنان", "Peace of mind", "Seelenruhe"],
-  ["faith", "إيمان", "Faith", "Glaube"],
-  ["shukr", "شكر", "Gratitude", "Dankbarkeit"],
-  ["iqrar", "الاعتراف", "Acknowledgement", "Anerkennung"],
-  ["thiqa", "الثقة", "Trust", "Vertrauen"],
-  ["love", "حب", "Love", "Liebe"],
-  ["shaghaf", "شغف", "Passion", "Leidenschaft"],
-  ["ulfa", "ألفة", "Familiarity", "Vertrautheit"],
-  ["hadhar", "الحذر", "Caution", "Vorsicht"],
-  ["hirs", "الحرص", "Diligence", "Sorgfalt"],
-  ["faza", "فزع", "Alarm", "Schreck"],
-  ["fear", "خوف", "Fear", "Angst"],
-  ["ishfaq", "إشفاق", "Concern", "Besorgnis"],
-  ["khashya", "خشية", "Reverent fear", "Ehrfürchtige Scheu"],
-  ["khushu", "خشوع", "Humility in prayer", "Demut im Gebet"],
-  ["rahab", "رهب", "Dread", "Beklommenheit"],
-  ["raghab", "رغب", "Longing", "Verlangen"],
-  ["raja", "رجاء", "Hope", "Hoffnung"],
-  ["asa", "أسى", "Grief", "Gram"],
-  ["hasra", "حسرة", "Bitter regret", "Bitteres Bedauern"],
-  ["ghadab", "غضب", "Anger", "Wut"],
-  ["hamiyya", "الحمية", "Hot-headed zeal", "Hitzigkeit"],
-  ["rida", "رضى", "Contentment", "Zufriedenheit"],
-  ["ghill", "غِلّ", "Resentment", "Groll"],
-  ["ghamm", "غمّ", "Gloom", "Bedrücktheit"],
-  ["ghurur", "غرور", "Vanity", "Eitelkeit"],
-  ["ghurba", "غربة", "Alienation", "Fremdheit"],
-  ["surur", "السرور", "Delight", "Frohsinn"],
-  ["nadam", "ندم", "Remorse", "Reue"],
-  ["najwa", "نجوى", "Private conversation", "Vertrauliches Gespräch"],
-  ["israr", "الإسرار", "Keeping a secret", "Verschwiegenheit"],
-  ["aql", "العقل والتعقل", "Reason", "Vernunft"],
-  ["uluw", "العلو والتعالي", "Haughtiness", "Hochmut"],
-  ["tafakhur", "تفاخر", "Boasting", "Prahlerei"],
-  ["karama", "الكرامة", "Dignity", "Würde"],
-  ["hawn", "الهون", "Meekness", "Sanftmut"],
-  ["iba", "الإباء", "Unbending pride", "Unbeugsamkeit"],
-  ["istikbar", "استكبار", "Arrogance", "Überheblichkeit"],
-  ["kibr", "كبر", "Pride", "Stolz"],
-  ["istisghar", "استصغار", "Belittling", "Geringschätzung"],
-  ["ishmiz", "الاشمئزاز", "Disgust and scorn", "Ekel und Verachtung"],
-  ["ana", "الأنا والهوية", "Ego and identity", "Ego und Identität"],
-  ["gheera", "الغيرة", "Jealousy", "Eifersucht"],
-  ["dhull", "ذلّ", "Humiliation", "Erniedrigung"],
-  ["izza", "عزّة", "Honour", "Ehre"],
-  ["istiqlal", "الاستقلالية", "Independence", "Unabhängigkeit"],
-  ["riya", "رياء", "Pious show", "Scheinfrömmigkeit"],
-  ["yas", "يأس", "Despair", "Verzweiflung"],
-  ["taa", "الطاعة", "Obedience", "Gehorsam"],
-  ["wahda", "وحدة", "Being alone", "Alleinsein"],
-  ["lawm", "اللوم", "Blame", "Vorwurf"],
-  ["musaraa", "مسارعة", "Hastening to do good", "Eifer zum Guten"],
-  ["ajala", "عجلة", "Haste", "Hast"],
-  ["sabr", "صبر", "Patience", "Geduld"],
-  ["amal", "أمل", "Expectation", "Erwartung"],
-  ["azm", "العزم والإصرار", "Resolve", "Entschlossenheit"],
-  ["liyuna", "ليونة ومرونة", "Flexibility", "Biegsamkeit"],
-  ["rafa", "رأفة", "Tenderness", "Milde"],
-  ["qaswa", "القسوة", "Harshness", "Härte"],
-  ["kazm", "الكظم والغيظ", "Swallowed rage", "Verhaltener Zorn"],
-  ["hurriya", "الحرية", "Freedom", "Freiheit"],
-  ["hudud", "الحدود", "Boundaries", "Grenzen"],
-  ["istibshar", "الاستبشار", "Glad anticipation", "Frohe Erwartung"],
-  ["intilaq", "الانطلاق", "Unfettered ease", "Ungezwungenheit"],
-  ["inqibad", "الانقباض", "Tightness", "Beklemmung"],
-  ["inbisat", "الانبساط", "Openness", "Weite"],
-  ["fadl", "الفضل والوفرة", "Abundance", "Fülle"],
-  ["raha", "الراحة", "Rest", "Ruhe"],
-  ["saraah", "السراح", "Liberation", "Befreiung"],
-  ["hajr", "الهجر", "Abandonment", "Verlassenwerden"],
-  ["iradh", "الإعراض", "Turning away", "Abwendung"],
-  ["khudhlan", "الخذلان", "Being let down", "Im Stich gelassen"],
-  ["khizy", "الخزي", "Disgrace", "Schande"],
-  ["safh", "الصفح", "Overlooking a fault", "Nachsicht"],
-  ["afw", "العفو", "Pardon", "Verzeihen"],
-  ["istinkaf", "الاستنكاف", "Disdain", "Verschmähung"],
-  ["ihsan", "إحسان واستحسان", "Goodness and approval", "Güte und Anerkennung"],
-  ["ziyada", "الزيادة والأفضلية", "Superiority", "Überlegenheit"],
+  ["sidq", "الصدق والبراءة", "Truthfulness and innocence", "Wahrhaftigkeit und Unschuld", "still"],
+  ["aman", "أمان", "Safety", "Geborgenheit", "hold"],
+  ["itminan", "اطمئنان", "Peace of mind", "Seelenruhe", "still"],
+  ["faith", "إيمان", "Faith", "Glaube", "hold"],
+  ["shukr", "شكر", "Gratitude", "Dankbarkeit", "flow"],
+  ["iqrar", "الاعتراف", "Acknowledgement", "Anerkennung", "flow"],
+  ["thiqa", "الثقة", "Trust", "Vertrauen", "hold"],
+  ["love", "حب", "Love", "Liebe", "circle"],
+  ["shaghaf", "شغف", "Passion", "Leidenschaft", "circle"],
+  ["ulfa", "ألفة", "Familiarity", "Vertrautheit", "circle"],
+  ["hadhar", "الحذر", "Caution", "Vorsicht", "close"],
+  ["hirs", "الحرص", "Diligence", "Sorgfalt", "hold"],
+  ["faza", "فزع", "Alarm", "Schreck", "shake"],
+  ["fear", "خوف", "Fear", "Angst", "shake"],
+  ["ishfaq", "إشفاق", "Concern", "Besorgnis", "shake"],
+  ["khashya", "خشية", "Reverent fear", "Ehrfürchtige Scheu", "still"],
+  ["khushu", "خشوع", "Humility in prayer", "Demut im Gebet", "still"],
+  ["rahab", "رهب", "Dread", "Beklommenheit", "shake"],
+  ["raghab", "رغب", "Longing", "Verlangen", "rise"],
+  ["raja", "رجاء", "Hope", "Hoffnung", "rise"],
+  ["asa", "أسى", "Grief", "Gram", "sink"],
+  ["hasra", "حسرة", "Bitter regret", "Bitteres Bedauern", "sink"],
+  ["ghadab", "غضب", "Anger", "Wut", "surge"],
+  ["hamiyya", "الحمية", "Hot-headed zeal", "Hitzigkeit", "surge"],
+  ["rida", "رضى", "Contentment", "Zufriedenheit", "still"],
+  ["ghill", "غِلّ", "Resentment", "Groll", "close"],
+  ["ghamm", "غمّ", "Gloom", "Bedrücktheit", "close"],
+  ["ghurur", "غرور", "Vanity", "Eitelkeit", "tower"],
+  ["ghurba", "غربة", "Alienation", "Fremdheit", "close"],
+  ["surur", "السرور", "Delight", "Frohsinn", "open"],
+  ["nadam", "ندم", "Remorse", "Reue", "sink"],
+  ["najwa", "نجوى", "Private conversation", "Vertrauliches Gespräch", "circle"],
+  ["israr", "الإسرار", "Keeping a secret", "Verschwiegenheit", "close"],
+  ["aql", "العقل والتعقل", "Reason", "Vernunft", "hold"],
+  ["uluw", "العلو والتعالي", "Haughtiness", "Hochmut", "tower"],
+  ["tafakhur", "تفاخر", "Boasting", "Prahlerei", "tower"],
+  ["karama", "الكرامة", "Dignity", "Würde", "hold"],
+  ["hawn", "الهون", "Meekness", "Sanftmut", "still"],
+  ["iba", "الإباء", "Unbending pride", "Unbeugsamkeit", "tower"],
+  ["istikbar", "استكبار", "Arrogance", "Überheblichkeit", "tower"],
+  ["kibr", "كبر", "Pride", "Stolz", "tower"],
+  ["istisghar", "استصغار", "Belittling", "Geringschätzung", "turn"],
+  ["ishmiz", "الاشمئزاز", "Disgust and scorn", "Ekel und Verachtung", "turn"],
+  ["ana", "الأنا والهوية", "Ego and identity", "Ego und Identität", "hold"],
+  ["gheera", "الغيرة", "Jealousy", "Eifersucht", "surge"],
+  ["dhull", "ذلّ", "Humiliation", "Erniedrigung", "sink"],
+  ["izza", "عزّة", "Honour", "Ehre", "hold"],
+  ["istiqlal", "الاستقلالية", "Independence", "Unabhängigkeit", "open"],
+  ["riya", "رياء", "Pious show", "Scheinfrömmigkeit", "tower"],
+  ["yas", "يأس", "Despair", "Verzweiflung", "sink"],
+  ["taa", "الطاعة", "Obedience", "Gehorsam", "flow"],
+  ["wahda", "وحدة", "Being alone", "Alleinsein", "close"],
+  ["lawm", "اللوم", "Blame", "Vorwurf", "turn"],
+  ["musaraa", "مسارعة", "Hastening to do good", "Eifer zum Guten", "flow"],
+  ["ajala", "عجلة", "Haste", "Hast", "surge"],
+  ["sabr", "صبر", "Patience", "Geduld", "hold"],
+  ["amal", "أمل", "Expectation", "Erwartung", "rise"],
+  ["azm", "العزم والإصرار", "Resolve", "Entschlossenheit", "hold"],
+  ["liyuna", "ليونة ومرونة", "Flexibility", "Biegsamkeit", "flow"],
+  ["rafa", "رأفة", "Tenderness", "Milde", "flow"],
+  ["qaswa", "القسوة", "Harshness", "Härte", "turn"],
+  ["kazm", "الكظم والغيظ", "Swallowed rage", "Verhaltener Zorn", "shake"],
+  ["hurriya", "الحرية", "Freedom", "Freiheit", "open"],
+  ["hudud", "الحدود", "Boundaries", "Grenzen", "hold"],
+  ["istibshar", "الاستبشار", "Glad anticipation", "Frohe Erwartung", "rise"],
+  ["intilaq", "الانطلاق", "Unfettered ease", "Ungezwungenheit", "open"],
+  ["inqibad", "الانقباض", "Tightness", "Beklemmung", "close"],
+  ["inbisat", "الانبساط", "Openness", "Weite", "open"],
+  ["fadl", "الفضل والوفرة", "Abundance", "Fülle", "flow"],
+  ["raha", "الراحة", "Rest", "Ruhe", "still"],
+  ["saraah", "السراح", "Liberation", "Befreiung", "open"],
+  ["hajr", "الهجر", "Abandonment", "Verlassenwerden", "turn"],
+  ["iradh", "الإعراض", "Turning away", "Abwendung", "turn"],
+  ["khudhlan", "الخذلان", "Being let down", "Im Stich gelassen", "sink"],
+  ["khizy", "الخزي", "Disgrace", "Schande", "close"],
+  ["safh", "الصفح", "Overlooking a fault", "Nachsicht", "flow"],
+  ["afw", "العفو", "Pardon", "Verzeihen", "flow"],
+  ["istinkaf", "الاستنكاف", "Disdain", "Verschmähung", "turn"],
+  ["ihsan", "إحسان واستحسان", "Goodness and approval", "Güte und Anerkennung", "flow"],
+  ["ziyada", "الزيادة والأفضلية", "Superiority", "Überlegenheit", "tower"],
 ];
 
 const bellyRows: Row[] = [
-  ["ikhlas", "الإخلاص", "Sincerity", "Aufrichtigkeit"],
-  ["istikhlas", "الاستخلاص", "Distilling", "Läuterung"],
-  ["maghfira", "المغفرة", "Forgiveness", "Vergebung"],
-  ["juhd", "الجهد والكسل", "Effort and laziness", "Mühe und Trägheit"],
-  ["hate", "الكراهية", "Hatred", "Hass"],
-  ["nufur", "النفور", "Aversion", "Abneigung"],
-  ["istinfar", "الاستنفار", "Alert mobilisation", "Alarmbereitschaft"],
-  ["jabr", "الجبر والإجبار", "Compulsion", "Zwang"],
-  ["rafd", "الرفض والعصيان", "Refusal and defiance", "Verweigerung und Trotz"],
-  ["utuw", "العُتُوّ", "Insolence", "Aufsässigkeit"],
-  ["ataa", "العطاء", "Giving", "Geben"],
-  ["man", "المنع", "Withholding", "Zurückhalten"],
-  ["daaf", "الضعف", "Weakness", "Schwäche"],
-  ["istidaaf", "الاستضعاف", "Oppression", "Unterdrückung"],
-  ["wahn", "الوهن", "Frailty", "Kraftlosigkeit"],
-  ["quwwa", "القوة", "Strength", "Kraft"],
-  ["khasara", "الخسارة والفقد", "Loss", "Verlust"],
-  ["mal", "المال والملك", "Wealth and ownership", "Besitz"],
-  ["ghina", "الغنى والفقر", "Riches and poverty", "Reichtum und Armut"],
-  ["sakan", "السكن والمسكنة", "Shelter and lowliness", "Obdach und Bedürftigkeit"],
-  ["istiqrar", "الاستقرار", "Stability", "Beständigkeit"],
-  ["qunut2", "القنوط", "Hopelessness", "Hoffnungslosigkeit"],
-  ["qunut", "القنوت", "Devout obedience", "Ergebenheit"],
-  ["iltizam", "الالتزام والمسؤوليات", "Commitment", "Verbindlichkeit"],
-  ["irtibat", "الارتباط والروابط", "Bonds", "Bindungen"],
-  ["takathur", "تكاثر", "Accumulating", "Anhäufen"],
-  ["tawasul", "التواصل والقرب", "Closeness", "Nähe"],
-  ["adha", "الأذى", "Harm", "Schaden"],
-  ["suu", "السوء", "Wrongdoing", "Böses"],
-  ["alaq", "العلق والتعلق", "Attachment", "Anhänglichkeit"],
-  ["mann", "المنّ", "Reproach for favours", "Vorhalten von Wohltaten"],
-  ["tamanni", "التمني", "Wishing", "Wünschen"],
-  ["fujur", "الفجور", "Licentiousness", "Zügellosigkeit"],
-  ["shanaan", "الشنآن", "Hostile hatred", "Feindseligkeit"],
-  ["marah", "المرح", "Playfulness", "Ausgelassenheit"],
-  ["himma", "الهمة والحافز", "Drive", "Antrieb"],
-  ["mutaa", "المتعة والدفء", "Pleasure and warmth", "Genuss und Wärme"],
-  ["shahwa", "الشهوة", "Craving", "Begierde"],
-  ["uns", "الأنس", "Companionship", "Geselligkeit"],
-  ["batar", "البطر", "Smugness", "Übermut"],
-  ["shaqaa", "الشقاء", "Misery", "Elend"],
-  ["faragh", "الفراغ", "Emptiness", "Leere"],
-  ["asaf", "الأسف", "Sorrow", "Wehmut"],
-  ["sadness", "الحَزَن", "Sadness", "Trauer"],
-  ["huzn", "الحُزن", "Deep grief", "Tiefer Kummer"],
-  ["farah", "الفرح", "Joy", "Freude"],
-  ["tama", "الطمع", "Greed", "Gier"],
-  ["zulm", "الظلم وأكل الحقوق", "Injustice", "Unrecht"],
-  ["ijram", "الإجرام", "Crime", "Verbrechen"],
-  ["udwan", "العدوان", "Aggression", "Aggression"],
-  ["taslim", "الاستسلام والتسليم", "Submission", "Hingabe"],
-  ["peace", "السلام والإسلام", "Peace", "Frieden"],
-  ["qabul", "القبول والتقبل", "Acceptance", "Annahme"],
+  ["ikhlas", "الإخلاص", "Sincerity", "Aufrichtigkeit", "still"],
+  ["istikhlas", "الاستخلاص", "Distilling", "Läuterung", "rise"],
+  ["maghfira", "المغفرة", "Forgiveness", "Vergebung", "flow"],
+  ["juhd", "الجهد والكسل", "Effort and laziness", "Mühe und Trägheit", "hold"],
+  ["hate", "الكراهية", "Hatred", "Hass", "surge"],
+  ["nufur", "النفور", "Aversion", "Abneigung", "turn"],
+  ["istinfar", "الاستنفار", "Alert mobilisation", "Alarmbereitschaft", "shake"],
+  ["jabr", "الجبر والإجبار", "Compulsion", "Zwang", "close"],
+  ["rafd", "الرفض والعصيان", "Refusal and defiance", "Verweigerung und Trotz", "turn"],
+  ["utuw", "العُتُوّ", "Insolence", "Aufsässigkeit", "surge"],
+  ["ataa", "العطاء", "Giving", "Geben", "flow"],
+  ["man", "المنع", "Withholding", "Zurückhalten", "close"],
+  ["daaf", "الضعف", "Weakness", "Schwäche", "sink"],
+  ["istidaaf", "الاستضعاف", "Oppression", "Unterdrückung", "close"],
+  ["wahn", "الوهن", "Frailty", "Kraftlosigkeit", "sink"],
+  ["quwwa", "القوة", "Strength", "Kraft", "hold"],
+  ["khasara", "الخسارة والفقد", "Loss", "Verlust", "sink"],
+  ["mal", "المال والملك", "Wealth and ownership", "Besitz", "hold"],
+  ["ghina", "الغنى والفقر", "Riches and poverty", "Reichtum und Armut", "hold"],
+  ["sakan", "السكن والمسكنة", "Shelter and lowliness", "Obdach und Bedürftigkeit", "still"],
+  ["istiqrar", "الاستقرار", "Stability", "Beständigkeit", "hold"],
+  ["qunut2", "القنوط", "Hopelessness", "Hoffnungslosigkeit", "sink"],
+  ["qunut", "القنوت", "Devout obedience", "Ergebenheit", "still"],
+  ["iltizam", "الالتزام والمسؤوليات", "Commitment", "Verbindlichkeit", "hold"],
+  ["irtibat", "الارتباط والروابط", "Bonds", "Bindungen", "circle"],
+  ["takathur", "تكاثر", "Accumulating", "Anhäufen", "tower"],
+  ["tawasul", "التواصل والقرب", "Closeness", "Nähe", "circle"],
+  ["adha", "الأذى", "Harm", "Schaden", "surge"],
+  ["suu", "السوء", "Wrongdoing", "Böses", "turn"],
+  ["alaq", "العلق والتعلق", "Attachment", "Anhänglichkeit", "circle"],
+  ["mann", "المنّ", "Reproach for favours", "Vorhalten von Wohltaten", "turn"],
+  ["tamanni", "التمني", "Wishing", "Wünschen", "rise"],
+  ["fujur", "الفجور", "Licentiousness", "Zügellosigkeit", "surge"],
+  ["shanaan", "الشنآن", "Hostile hatred", "Feindseligkeit", "surge"],
+  ["marah", "المرح", "Playfulness", "Ausgelassenheit", "open"],
+  ["himma", "الهمة والحافز", "Drive", "Antrieb", "rise"],
+  ["mutaa", "المتعة والدفء", "Pleasure and warmth", "Genuss und Wärme", "open"],
+  ["shahwa", "الشهوة", "Craving", "Begierde", "surge"],
+  ["uns", "الأنس", "Companionship", "Geselligkeit", "circle"],
+  ["batar", "البطر", "Smugness", "Übermut", "tower"],
+  ["shaqaa", "الشقاء", "Misery", "Elend", "sink"],
+  ["faragh", "الفراغ", "Emptiness", "Leere", "close"],
+  ["asaf", "الأسف", "Sorrow", "Wehmut", "sink"],
+  ["sadness", "الحَزَن", "Sadness", "Trauer", "sink"],
+  ["huzn", "الحُزن", "Deep grief", "Tiefer Kummer", "sink"],
+  ["farah", "الفرح", "Joy", "Freude", "open"],
+  ["tama", "الطمع", "Greed", "Gier", "close"],
+  ["zulm", "الظلم وأكل الحقوق", "Injustice", "Unrecht", "surge"],
+  ["ijram", "الإجرام", "Crime", "Verbrechen", "turn"],
+  ["udwan", "العدوان", "Aggression", "Aggression", "surge"],
+  ["taslim", "الاستسلام والتسليم", "Submission", "Hingabe", "still"],
+  ["peace", "السلام والإسلام", "Peace", "Frieden", "still"],
+  ["qabul", "القبول والتقبل", "Acceptance", "Annahme", "still"],
 ];
-
-const toF = (r: Row): Feeling => ({ id: r[0], ar: r[1], en: r[2], de: r[3] });
-export const chest: Feeling[] = chestRows.map(toF);
-export const belly: Feeling[] = bellyRows.map(toF);
 
 /** Gegenstuecke: Brust <-> Bauch. */
 export const PAIRS: [string, string][] = [
@@ -169,124 +188,42 @@ export const counterpartOf = (id: string): string | null => {
   }
   return null;
 };
+/**
+ * "Emotionen" — Ahmads Reise vom Wasserspiegel in die Tiefe, nach demselben Baum. Die Seite ist noch nicht online:
+ * sobald hier ihre Adresse steht, erscheint unter dem Baum der Link hinab.
+ */
+export const DEEPER_URL: string | null = null;
 /** Die sechs Gefuehle mit eigenem Text (Reihenfolge wie in EmotionCopy.items). */
 export const TEXT_IDS = ["love", "hate", "fear", "sadness", "faith", "peace"] as const;
 
-/* ------------------------------ Layout ------------------------------ */
+/* ------------------------------ Plaetze ------------------------------ */
 
-export const MAP_W = 1000;
-export const MAP_H = 1130;
-export const HEART = { x: 500, y: 400 };
-export const NAVEL = { x: 500, y: 740 };
-
-type P = { x: number; y: number };
-export type Placed = Feeling & {
+/** Einheit: die Breite der Buehne; x = 0 ist der Stamm, y = 0 die Wasserlinie, y nach oben. */
+export type Place = { x: number; y: number };
+export type Feeling = {
+  id: string;
+  ar: string;
+  en: string;
+  de: string;
+  motion: Motion;
   zone: "chest" | "belly";
   side: "strong" | "weak" | "mid";
-  tip: P;
-  /** Pfad vom Gabelpunkt (oder Stamm) zur Spitze */
-  d: string;
-  cluster: number;
+  /** Platz auf der breiten und auf der hohen Buehne (Telefon). */
+  wide: Place;
+  tall: Place;
 };
-export type Cluster = { id: number; zone: "chest" | "belly"; stem: string; origin: P; members: number[] };
 
-function rng(seed: number) {
-  let a = seed >>> 0;
-  return () => {
-    a = (a + 0x6d2b79f5) >>> 0;
-    let t = a;
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
-const f = (n: number) => +n.toFixed(1);
-const lerp = (a: P, b: P, t: number): P => ({ x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t });
+/** Masse der beiden Buehnen: wie weit die Krone hinauf und die Wurzeln hinab reichen. */
+export const STAGE = { wide: { up: 0.4, down: 0.34 }, tall: { up: 1.13, down: 0.9 } } as const;
 
-function cubic(S: P, T: P, up: 1 | -1) {
-  const dx = T.x - S.x;
-  const dy = T.y - S.y;
-  const arch = 46 * up * Math.min(1, Math.abs(dx) / 260);
-  const c1: P = { x: S.x + dx * 0.08, y: S.y + dy * 0.55 - arch * 0.4 };
-  const c2: P = { x: S.x + dx * 0.55, y: T.y - dy * 0.1 - arch };
-  return [S, c1, c2, T] as const;
-}
-/** de Casteljau: linker Teil der Kurve bis t */
-function split(c: readonly [P, P, P, P], t: number) {
-  const a = lerp(c[0], c[1], t), b = lerp(c[1], c[2], t), cc = lerp(c[2], c[3], t);
-  const d = lerp(a, b, t), e = lerp(b, cc, t);
-  const m = lerp(d, e, t);
-  return { left: [c[0], a, d, m] as const, point: m };
-}
-const pathOf = (c: readonly [P, P, P, P]) =>
-  `M${f(c[0].x)} ${f(c[0].y)}C${f(c[1].x)} ${f(c[1].y)} ${f(c[2].x)} ${f(c[2].y)} ${f(c[3].x)} ${f(c[3].y)}`;
-
-function layoutZone(rows: Feeling[], zone: "chest" | "belly", seed: number) {
-  const r = rng(seed);
-  const up = zone === "chest" ? 1 : -1;
-  const N = rows.length;
-  const placed: Placed[] = [];
-  const clusters: Cluster[] = [];
-  const base = zone === "chest" ? HEART : NAVEL;
-  const spread = zone === "chest" ? 85 : 80;
-  const tips: P[] = [];
-  const starts: P[] = [];
-  rows.forEach((_, i) => {
-    const u = N === 1 ? 0.5 : i / (N - 1);
-    const th = ((u - 0.5) * 2 * spread * Math.PI) / 180;
-    const s = Math.sin(th);
-    const c = Math.cos(th);
-    const rr = 0.8 + 0.2 * r();
-    if (zone === "chest") {
-      tips.push({ x: 500 + s * 480 * rr, y: base.y - c * 390 * rr + 120 * s * s - 14 });
-      starts.push({ x: 500 + s * 8, y: base.y + 70 + Math.abs(s) * 100 });
-    } else {
-      tips.push({ x: 500 + s * 470 * rr, y: base.y + c * 340 * rr - 90 * s * s + 40 });
-      starts.push({ x: 500 + s * 8, y: base.y - 40 - Math.abs(s) * 60 });
-    }
+function place(rows: Row[], zone: "chest" | "belly"): Feeling[] {
+  // Vorab berechnet (scripts/place-feelings.mjs): Reihenfolge der Karte von links nach rechts, jedes Licht fuer sich zu treffen.
+  const from = zone === "chest" ? 0 : chestRows.length;
+  const at = ([x, y]: number[]): Place => ({ x, y });
+  return rows.map(([id, ar, en, de, motion], i) => {
+    const u = i / (rows.length - 1);
+    return { id, ar, en, de, motion, zone, side: Math.abs(u - 0.5) < 0.03 ? "mid" : u < 0.5 ? "strong" : "weak", wide: at(places.wide[from + i]), tall: at(places.tall[from + i]) };
   });
-  const sizes = [3, 2, 4, 3, 2, 3, 4, 2];
-  let i = 0;
-  let k = 0;
-  while (i < N) {
-    let n = Math.min(sizes[k % sizes.length], N - i);
-    if (N - i - n === 1) n += 1;
-    const idx = Array.from({ length: n }, (_, j) => i + j);
-    const mean = (arr: P[]): P => ({ x: arr.reduce((a, p) => a + p.x, 0) / arr.length, y: arr.reduce((a, p) => a + p.y, 0) / arr.length });
-    const S = mean(idx.map((j) => starts[j]));
-    const T = mean(idx.map((j) => tips[j]));
-    const cur = cubic(S, T, up);
-    const id = clusters.length;
-    if (n === 1) {
-      const j = idx[0];
-      placed[j] = mk(rows[j], zone, N, j, tips[j], pathOf(cubic(starts[j], tips[j], up)), id);
-      clusters.push({ id, zone, stem: "", origin: starts[j], members: [j] });
-    } else {
-      const { left, point } = split(cur, 0.58);
-      idx.forEach((j) => {
-        const T2 = tips[j];
-        const dx = T2.x - point.x;
-        const dy = T2.y - point.y;
-        const c1: P = { x: point.x + dx * 0.15, y: point.y + dy * 0.5 };
-        const c2: P = { x: point.x + dx * 0.6, y: T2.y - dy * 0.08 };
-        placed[j] = mk(rows[j], zone, N, j, T2, pathOf([point, c1, c2, T2] as const), id);
-      });
-      clusters.push({ id, zone, stem: pathOf(left), origin: S, members: idx });
-    }
-    i += n;
-    k += 1;
-  }
-  return { placed, clusters };
-}
-function mk(row: Feeling, zone: "chest" | "belly", N: number, i: number, tip: P, d: string, cluster: number): Placed {
-  const u = i / (N - 1);
-  return { ...row, zone, side: Math.abs(u - 0.5) < 0.03 ? "mid" : u < 0.5 ? "strong" : "weak", tip: { x: f(tip.x), y: f(tip.y) }, d, cluster };
 }
 
-const c = layoutZone(chest, "chest", 17);
-const b = layoutZone(belly, "belly", 5);
-export const placed: Placed[] = [...c.placed, ...b.placed];
-export const clusters: Cluster[] = [...c.clusters, ...b.clusters.map((k) => ({ ...k, id: k.id + c.clusters.length, members: k.members.map((m) => m + c.placed.length) }))];
-placed.forEach((p, i) => {
-  if (i >= c.placed.length) p.cluster += c.clusters.length;
-});
+export const FEELINGS: Feeling[] = [...place(chestRows, "chest"), ...place(bellyRows, "belly")];

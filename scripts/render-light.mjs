@@ -9,16 +9,19 @@
  */
 import { mkdirSync } from "node:fs";
 import sharp from "sharp";
+import { FEELINGS } from "../lib/emotion-map.ts";
 import { branches, rings, sphere, tree, twins } from "../lib/light-forms.ts";
+import { waterTree } from "../lib/light-water.ts";
 
 const dir = process.argv[2] ?? "public/light";
 mkdirSync(dir, { recursive: true });
 
 const INK = [0xe9, 0xe3, 0xd4].map((v) => v / 255);
 const GOLD = [0xd4, 0xa9, 0x5f].map((v) => v / 255);
+const GREEN = [0x3f, 0xa9, 0x62].map((v) => v / 255);
 
 /** `scale` = pixels per reference size, origin at (cx, cy); `dot` = radius of a size-1 light in pixels. */
-async function render(name, form, { w, h, scale, cx, cy, dot, level = 1.5 }) {
+async function render(name, form, { w, h, scale, cx, cy, dot, level = 1.5, skip }) {
   const rgb = new Float32Array(w * h * 3);
   for (let i = 0; i < form.n; i++) {
     const o = i * 4;
@@ -26,7 +29,8 @@ async function render(name, form, { w, h, scale, cx, cy, dot, level = 1.5 }) {
     const y = cy - form.a[o + 1] * scale;
     const look = form.b[o + 3];
     const size = Math.floor(look) / 32;
-    const tint = (look % 1) / 0.96;
+    const tint = (look % 1) / 0.48;
+    if (skip?.(form.a[o + 3])) continue;
     const d = [form.b[o], form.b[o + 1], form.b[o + 2]];
     const full = Math.hypot(...d) || 1;
     const flat = Math.hypot(d[0], d[1]) / full;
@@ -48,7 +52,7 @@ async function render(name, form, { w, h, scale, cx, cy, dot, level = 1.5 }) {
         if (q > 6.8) continue;
         const g = light * (Math.exp(-q * 1.6) * 0.8 + Math.exp(-q * 0.55) * 0.1);
         const at = (py * w + px) * 3;
-        for (let c = 0; c < 3; c++) rgb[at + c] += g * (INK[c] + (GOLD[c] - INK[c]) * tint);
+        for (let c = 0; c < 3; c++) rgb[at + c] += g * (tint < 1 ? INK[c] + (GOLD[c] - INK[c]) * tint : GOLD[c] + (GREEN[c] - GOLD[c]) * (tint - 1));
       }
     }
   }
@@ -68,3 +72,7 @@ await render("rings", rings(6000), { w: 1200, h: 694, scale: 1130, cx: 600, cy: 
 await render("branches", branches(6000), { w: 1200, h: 522, scale: 1160, cx: 600, cy: 262, dot: 1.15 });
 await render("sphere", sphere(6000), { w: 900, h: 900, scale: 880, cx: 450, cy: 450, dot: 1.1 });
 await render("twins", twins(7000), { w: 1200, h: 600, scale: 1120, cx: 600, cy: 372, dot: 1.05 });
+// Without the lights that only a chosen feeling brings: reflection and thread.
+const calm = (kind) => kind >= 6;
+await render("water", waterTree(16000, FEELINGS, false), { w: 1400, h: 1120, scale: 1400, cx: 700, cy: 602, dot: 1, skip: calm });
+await render("water-tall", waterTree(9000, FEELINGS, true), { w: 780, h: 1630, scale: 780, cx: 390, cy: 905, dot: 1.15, skip: calm });

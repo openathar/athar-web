@@ -25,6 +25,7 @@ export function HomeLight() {
       if (gone) return;
       stop?.();
       stop = startHomeSwarm(el, page, ramadanMoment(todayIsoInZone(Intl.DateTimeFormat().resolvedOptions().timeZone, visitorNow())), still.matches);
+      if (!stop) page.dataset.swarm = "off"; // no WebGL 2: the lantern's still image steps in
     };
     // Safari has no requestIdleCallback.
     const idle = window.requestIdleCallback ?? ((run: () => void) => window.setTimeout(run, 600));
@@ -47,5 +48,12 @@ export function HomeLight() {
     };
   }, []);
 
-  return <div ref={host} className="light-sky" aria-hidden />;
+  return (
+    <>
+      <div ref={host} className="light-sky" aria-hidden />
+      <noscript>
+        <style>{".lp-lamp img { display: block !important }"}</style>
+      </noscript>
+    </>
+  );
 }

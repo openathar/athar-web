@@ -1,11 +1,19 @@
-import { branches, girih, rings, sphere, tree, twins, GIRIH_CELL, type Form } from "~/lib/light-forms";
+import { STAGE, type Motion } from "~/lib/emotion-map";
+import { GIRIH_CELL } from "~/lib/light-forms";
+import { FLAME_Y, HOOK_Y } from "~/lib/light-lantern";
 import type { RamadanMoment } from "~/lib/ramadan-soon";
-import { LightEngine, Mode, type Group, type Target, type Zone } from "./light-engine";
+import type { Backdrop } from "./backdrop-pass";
+import { FEEL, REST, type Feel } from "./feeling-motion";
+import { Slot, type FormsReply, type FormsRequest } from "./forms-slots";
+import type { Lamp } from "./lantern-pass";
+import { LightEngine, Mode, type Group, type Scene, type Target, type Zone } from "./light-engine";
 
 /**
- * The start page's one swarm: from the lantern to the moon, down through the page as loose lights, into the
- * olive tree that grows with the chapters, from there into the picture of each chapter, and at the end into the
- * eight-fold pattern. Positions come from the page itself (`data-light` marks), so the layout stays in charge.
+ * The start page's one swarm. When the page opens it gathers to the Ramadan lantern; brass and glass close around
+ * it, the flame is lit, and out of it the lights go on: around the moon, down through the page, into the olive tree
+ * that grows with the chapters, into the picture of each chapter, into the eight-fold pattern, and at last into the
+ * tree at the waterline, where every feeling is one light. Positions come from the page itself (`data-light` marks),
+ * so the layout stays in charge.
  *
  * Desktop: two groups. The first stays with the tree at the side, the second visits the chapters' pictures.
  * Phone: one group; the tree has its own stage before the chapters (lp.css, `.lp-grow-side`).
@@ -14,17 +22,12 @@ import { LightEngine, Mode, type Group, type Target, type Zone } from "./light-e
  * shown by the still images.
  */
 
-const TREE = 0;
-const RINGS = 1;
-const BRANCHES = 2;
-const SPHERE = 3;
-const TWINS = 4;
-const GIRIH = 5;
-
 /** Text the lights dim behind; Qur'an, du'a and names of Allah, where they go out. */
 const DIM =
-  ".lp-header, .lp-hero2-text > :not(.lp-rsoon), .lp-rsoon > div, p.lp-rsoon, .lp-facts, .lp-chap, .lp-grow-body .reveal, .lp-grow-body .lp-sub-block, .lp-grow-names, .lp-grow-hint, .lp-mymoon-facts, .lp-mymoon-label, .lp-emo-intro, .lp-fm, .lp-emo-note, .lp-appband, .lp-closing2-text, .lp-footer";
-const DARK = ".lp-ayah, .lp-dua, .lp-name, .quran";
+  ".lp-header, .lp-hero2-text > *, .lp-facts, .lp-chap, .lp-grow-body .reveal, .lp-grow-body .lp-sub-block, .lp-grow-names, .lp-grow-hint, .lp-mymoon-facts, .lp-mymoon-label, .fl-head, .fl-panel, .fl-find, .fl-foot, .lp-appband, .lp-closing2-text, .lp-footer";
+/** The names standing in the tree. */
+const NAMES = ".fl-name:not(.is-back)";
+const DARK = ".lp-ayah, .lp-dua, .lp-name, .quran:not(.fl-ar)";
 
 type Stop = {
   el: Element;
@@ -45,34 +48,37 @@ export function startHomeSwarm(host: HTMLElement, page: HTMLElement, moment: Ram
   const moon = page.querySelector<HTMLElement>(".lp-hero2-moon .lp-scene");
   const pattern = mark("girih");
   const calm = page.querySelector(".lp-ayah-sec");
-  const after = page.querySelector(".lp-emo-sec");
+  const lake = mark("water");
+  const lampBox = mark("lamp");
+  const after = page.querySelector(".fl-foot");
   const slots = (["rings", "branches", "sphere", "twins"] as const).map(mark);
-  if (!treeBox || !grow || !body || !moon || !pattern || !calm || !after || slots.some((s) => !s)) return null;
+  if (!treeBox || !grow || !body || !moon || !pattern || !calm || !lake || !lampBox || !after || slots.some((s) => !s)) return null;
 
   const phone = window.matchMedia("(max-width: 860px)");
   const small = phone.matches;
   const canvas = document.createElement("canvas");
-  const count = small ? 4000 : 12000;
-  const engine = LightEngine.create(canvas, count, still ? 1 : 6);
+  const count = small ? 5000 : 14000;
+  const engine = LightEngine.create(canvas, count, still ? 1 : 8, true);
   if (!engine) return null;
-  const visitors = small ? 0 : 7200; // index of the first light that visits the pictures
+  const visitors = small ? 0 : 8400; // index of the first light that visits the pictures
   const rtl = document.documentElement.dir === "rtl";
   const cols = small ? 3 : 7;
 
-  // The forms are grown one per idle slot, so no single task blocks the page.
-  const jobs: [number, number, () => Form][] = [
-    [TREE, 0, () => tree(count)],
-    [RINGS, visitors, () => rings(count - visitors)],
-    [BRANCHES, visitors, () => branches(count - visitors)],
-    [SPHERE, visitors, () => sphere(count - visitors)],
-    [TWINS, visitors, () => twins(count - visitors)],
-    [GIRIH, 0, () => girih(count, cols, 3)],
-  ];
-  let timer = 0;
+  // Grown in a worker; the lantern arrives first and opens the scene.
+  let worker: Worker | undefined;
+  let grownUp = false;
   const work = () => {
-    const [slot, first, make] = jobs.shift()!;
-    engine.setForm(slot, make(), first);
-    timer = window.setTimeout(jobs.length ? work : begin, 30);
+    worker = new Worker(new URL("./forms-worker.ts", import.meta.url));
+    worker.onmessage = (e: MessageEvent<FormsReply>) => {
+      const { slot, first, form, last } = e.data;
+      engine.setForm(slot, form, first);
+      if (slot === Slot.Lamp) begin();
+      if (!last) return;
+      grownUp = true;
+      worker?.terminate();
+    };
+    const request: FormsRequest = { count, visitors, small, cols };
+    worker.postMessage(request);
   };
 
   let width = 1;
@@ -91,8 +97,10 @@ export function startHomeSwarm(host: HTMLElement, page: HTMLElement, moment: Ram
   const eid = moment?.state === "eid";
   const near = moment?.state === "soon" ? 1 - moment.daysUntil / 60 : 1;
   const season =
-    moment === null ? { level: 0.4, share: 0.16 } : moment.state === "soon" ? { level: 0.62 + 0.38 * near, share: 0.3 + 0.55 * near } : { level: 1, share: 0.95 };
-  const lantern = moment !== null && !eid;
+    moment === null ? { level: 0.5, share: 0.24 } : moment.state === "soon" ? { level: 0.72 + 0.28 * near, share: 0.4 + 0.45 * near } : { level: 1, share: 0.9 };
+  /** How strongly the lantern burns: a good flame from the first day it hangs here, full in Ramadan. */
+  const burns = moment === null ? 0 : moment.state === "soon" ? 0.74 + 0.26 * near : 1;
+  const lantern = moment !== null;
   const river: Target = { mode: Mode.River, x: 0, y: 0, scale: 1, ...season };
   const released: Target = { mode: Mode.Sky, x: 0, y: 0, scale: 1, level: 1, share: small ? 0.32 : 0.3 };
   const sky: Target = { mode: Mode.Sky, x: 0, y: 0, scale: 1, level: 0.5, share: 0.045 };
@@ -104,7 +112,7 @@ export function startHomeSwarm(host: HTMLElement, page: HTMLElement, moment: Ram
     const room = small ? width : (rtl ? width - text.right : text.left) - 12;
     const scale = Math.min(box.height, room / 0.98, 820);
     const x = small ? box.left + box.width / 2 : rtl ? width - Math.min(room - scale * 0.48, room / 2 + 40) : Math.min(room - scale * 0.48, room / 2 + 40);
-    return { mode: Mode.Tree, form: TREE, x, y: box.top + (box.height - scale) / 2 + scale * 0.79, scale, turn: 0.12 * Math.sin(time * 0.07) + turnBy, level: small ? 1 : clamp(scale / 560, 0.6, 1.25), share: 1 };
+    return { mode: Mode.Tree, form: Slot.Tree, x, y: box.top + (box.height - scale) / 2 + scale * 0.79, scale, turn: 0.12 * Math.sin(time * 0.07) + turnBy, level: small ? 1 : clamp(scale / 560, 0.6, 1.25), share: 1 };
   };
   const slotAt = (el: HTMLElement, form: number, level: number, turn: () => number) => (): Target => {
     const r = el.getBoundingClientRect();
@@ -116,26 +124,119 @@ export function startHomeSwarm(host: HTMLElement, page: HTMLElement, moment: Ram
     const r = pattern.getBoundingClientRect();
     // Same rule as the SVG below it: preserveAspectRatio "slice".
     const scale = Math.max(r.width / (cols * GIRIH_CELL), r.height / (3 * GIRIH_CELL));
-    return { mode: Mode.Form, form: GIRIH, x: r.left + r.width / 2, y: clamp(r.top + r.height / 2, -0.7 * height, 1.7 * height), scale, level: 0.8, share: 1 };
+    return { mode: Mode.Form, form: Slot.Girih, x: r.left + r.width / 2, y: clamp(r.top + r.height / 2, -0.7 * height, 1.7 * height), scale, level: 0.8, share: 1 };
   };
 
   const start = eid ? released : river;
+
+  /* ---------- The lantern ---------- */
+
+  /** Seconds since the lights began to gather. */
+  let opening = still || window.scrollY > window.innerHeight * 0.6 || !lantern ? 60 : 0;
+  // A heavy pendulum: swing across, swing toward the viewer, twist of the chain.
+  const swing = { side: 0.1, sideV: 0, near: 0, nearV: 0, twist: 0.5, twistV: 0 };
+  const turn = new Float32Array(9);
+  let lamp: Lamp | undefined;
+  const smooth = (a: number, b: number, v: number) => {
+    const t = clamp((v - a) / (b - a));
+    return t * t * (3 - 2 * t);
+  };
+  const hangLamp = (dt: number) => {
+    if (!lantern) return;
+    const w = 1.75; // slow, as a heavy body on a long chain
+    for (let k = 0; k < 2; k++) {
+      const h = dt / 2;
+      swing.sideV += (-w * w * swing.side - 0.2 * swing.sideV + 0.016 * Math.sin(time * 0.43) + 0.012 * Math.sin(time * 1.13)) * h;
+      swing.side += swing.sideV * h;
+      swing.nearV += (-w * w * swing.near - 0.24 * swing.nearV + 0.01 * Math.sin(time * 0.31 + 2)) * h;
+      swing.near += swing.nearV * h;
+      swing.twistV += (-0.5 * swing.twist - 0.22 * swing.twistV + 0.055 * Math.sin(time * 0.19)) * h;
+      swing.twist += swing.twistV * h;
+    }
+    const box = lampBox.getBoundingClientRect();
+    if (box.width === 0) return;
+    const scale = box.width / 0.82;
+    const y = box.top - top + (HOOK_Y - FLAME_Y) * scale;
+    const [cz, sz] = [Math.cos(swing.side), Math.sin(swing.side)];
+    const [cx, sx] = [Math.cos(swing.near + 0.05), Math.sin(swing.near + 0.05)];
+    const [cy, sy] = [Math.cos(swing.twist + 0.2), Math.sin(swing.twist + 0.2)];
+    // Rz · Rx · Ry, column by column.
+    turn.set([cz * cy - sz * sx * sy, sz * cy + cz * sx * sy, -cx * sy, -sz * cx, cz * cx, sx, cz * sy + sz * sx * cy, sz * sy - cz * sx * cy, cx * cy]);
+    const flicker = opening < 5 ? (Math.sin(opening * 47) > 0.2 || opening > 4.4 ? 1 : 0.25) : 1;
+    lamp = {
+      x: box.left + box.width / 2,
+      y,
+      scale,
+      pivot: Math.max(HOOK_Y - FLAME_Y + 0.1, (y - page.getBoundingClientRect().top + top) / scale),
+      turn,
+      solid: smooth(2.0, 4.0, opening),
+      lit: burns * (0.05 * smooth(2.4, 3.6, opening) + 0.95 * smooth(3.7, 4.9, opening) * flicker) * (1 + 0.035 * Math.sin(time * 7.3) * Math.sin(time * 3.1)),
+    };
+  };
+  /** The thrown pattern reaches down the page, but is gone before the verse. */
+  const thrown = (scroll: number): Backdrop | undefined => {
+    const level = (0.62 + 0.38 * near) * (1 - smooth(0.35, 1.05, scroll / height));
+    if (!lamp || level <= 0 || opening < 3.7) return undefined;
+    return { lamp: { at: lamp, open: clamp((opening - 3.9) / 3.2), level, moon: moonAt } };
+  };
+  let moonAt: { x: number; y: number; r: number } | undefined;
+  const atLamp = (): Target => ({ mode: Mode.Lamp, form: Slot.Lamp, x: 0, y: 0, scale: 1, level: 1.05 - 0.8 * smooth(2.6, 4.2, opening), share: 1 });
+  const scatter: Target = { mode: Mode.Sky, x: 0, y: 0, scale: 1, level: 0.85, share: 0.8 };
+
+  /* ---------- The water ---------- */
+
+  const stage = STAGE[small ? "tall" : "wide"];
+  const waterAt = (): Target => {
+    const r = lake.getBoundingClientRect();
+    return { mode: Mode.Water, form: Slot.Water, x: r.left + r.width / 2, y: clamp(r.top + (stage.up + 0.03) * r.width, -1.6 * height, 2.6 * height), scale: r.width, level: 1.15, share: 1 };
+  };
+  const feeling: NonNullable<Scene["feeling"]> = { feel: { ...REST }, phase: 0, at: [0, 0], to: [0, 0], centre: [0, 0.02], chosen: 0, thread: 0, hover: [9, 9] };
+  let told = "";
+  let goal: Feel = REST;
+  let hasPair = false;
+  const point = (v?: string): [number, number] => (v ? (v.split(",").map(Number) as [number, number]) : [9, 9]);
+  /** feelings.tsx writes the choice into the stage's data attributes. */
+  const listen = (dt: number) => {
+    const d = lake.dataset;
+    const now = `${d.motion}|${d.at}|${d.to}`;
+    if (now !== told) {
+      told = now;
+      goal = d.motion ? FEEL[d.motion as Motion] : REST;
+      if (d.at) feeling.at = point(d.at);
+      hasPair = !!d.to;
+      if (d.to) feeling.to = point(d.to);
+      feeling.thread = 0;
+    }
+    feeling.hover = point(d.hover);
+    const chosen = d.motion ? 1 : 0;
+    const k = 1 - Math.exp(-dt * 1.5);
+    for (const key of Object.keys(REST) as (keyof Feel)[]) feeling.feel[key] += (goal[key] - feeling.feel[key]) * k;
+    feeling.chosen += (chosen - feeling.chosen) * (1 - Math.exp(-dt * 3));
+    feeling.thread += ((hasPair ? 1 : 0) - feeling.thread) * (1 - Math.exp(-dt * 1.2));
+    const c = chosen ? feeling.at : [0, 0.02];
+    for (const i of [0, 1] as const) feeling.centre[i] += (c[i] - feeling.centre[i]) * (1 - Math.exp(-dt * 2.4));
+    feeling.phase += dt * (0.5 + 2.1 * feeling.feel.chop);
+  };
   const toSky: Stop = { el: calm, start: 0.9, end: 0.35, edge: "top", target: () => sky };
   const toTree: Stop = { el: grow, start: 0.95, end: 0.25, edge: "top", target: treeAt };
   const toGirih: Stop = { el: pattern, start: 1.0, end: 0.52, edge: "middle", target: girihAt };
-  const toEnd: Stop = { el: after, start: 0.7, end: 0.2, edge: "top", target: () => sky };
+  const toWater: Stop = { el: lake, start: small ? 0.95 : 1.0, end: 0.38, edge: "top", target: waterAt };
+  const toEnd: Stop = { el: after, start: 0.45, end: 0, edge: "top", target: () => sky };
   const pictures = ([
-    [RINGS, 1.25, () => 0.1 * Math.sin(time * 0.1)],
-    [BRANCHES, 1, () => 0.16 * Math.sin(time * 0.12)],
-    [SPHERE, 1, () => time * 0.05],
-    [TWINS, 1.5, () => 0.1 * Math.sin(time * 0.09)],
+    [Slot.Rings, 1.25, () => 0.1 * Math.sin(time * 0.1)],
+    [Slot.Branches, 1, () => 0.16 * Math.sin(time * 0.12)],
+    [Slot.Sphere, 1, () => time * 0.05],
+    [Slot.Twins, 1.5, () => 0.1 * Math.sin(time * 0.09)],
   ] as const).map(([form, level, turn], i): Stop => ({ el: slots[i]!, start: 1.12, end: 0.62, edge: "middle", target: slotAt(slots[i]!, form, level, turn) }));
-  const first: Stop = { el: calm, start: 0, end: 0, edge: "top", target: () => start };
-  const routes = small ? [[first, toSky, toTree, ...pictures, toGirih, toEnd]] : [[first, toSky, toTree, toGirih, toEnd], [first, toSky, toTree, ...pictures, toGirih, toEnd]];
+  const first: Stop = { el: calm, start: 0, end: 0, edge: "top", target: () => (opening < 6 ? atLamp() : start) };
+  const routes = small
+    ? [[first, toSky, toTree, ...pictures, toGirih, toWater, toEnd]]
+    : [[first, toSky, toTree, toGirih, toWater, toEnd], [first, toSky, toTree, ...pictures, toGirih, toWater, toEnd]];
   const place = routes.map(() => -1);
 
   /** Position along a route: 2.4 = 40 % of the way from stop 2 to stop 3. */
   const along = (stops: Stop[]) => {
+    if (!grownUp) return 0; // the forms are not all there yet
     for (let i = stops.length - 1; i > 0; i--) {
       const s = stops[i];
       const r = s.el.getBoundingClientRect();
@@ -160,19 +261,24 @@ export function startHomeSwarm(host: HTMLElement, page: HTMLElement, moment: Ram
 
   /* ---------- Quiet zones ---------- */
 
+  const onScreen = (el: Element) => {
+    const r = el.getBoundingClientRect();
+    return r.bottom > 0 && r.top < height;
+  };
   let dim: Element[] = [];
   let dark: Element[] = [];
+  let names: Element[] = [];
   const findText = () => {
     dim = [...page.querySelectorAll(DIM)];
     dark = [...page.querySelectorAll(DARK)];
   };
   const quiet = (): Zone[] => {
     const zones: Zone[] = [];
-    for (const [els, keep, pad, feather] of [[dark, 0, 18, 46], [dim, 0.14, 2, 26]] as const) {
+    for (const [els, keep, pad, feather] of [[dark, 0, 18, 46], [dim, 0.14, 2, 42], [names, 0.05, 1, 9]] as const) {
       for (const el of els) {
         const r = el.getBoundingClientRect();
         if (r.width === 0 || r.bottom - top < -60 || r.top - top > height + 60) continue;
-        zones.push({ x: r.left - pad, y: r.top - pad - top, w: r.width + pad * 2, h: r.height + pad * 2, keep, feather });
+        zones.push({ x: r.left - pad, y: r.top - pad - top, w: r.width + pad * 2, h: r.height + pad * 2, keep, feather, behind: keep === 0 ? 0 : els === names ? 1 : el.closest(".fl") ? 0.62 : 0.2 });
       }
     }
     return zones;
@@ -182,7 +288,32 @@ export function startHomeSwarm(host: HTMLElement, page: HTMLElement, moment: Ram
 
   const pointer = { x: 0, y: 0, strength: 0 };
   let pointerOn = 0;
+  let lastPointer: { x: number; y: number; at: number } | null = null;
+  /** Pointer or finger passing the lantern pushes it. */
+  const nudge = (e: PointerEvent) => {
+    const before = lastPointer;
+    lastPointer = { x: e.clientX, y: e.clientY, at: e.timeStamp };
+    if (!lamp || !before || e.timeStamp - before.at > 120) return;
+    const reach = lamp.scale * 0.75;
+    const near = Math.exp(-(((e.clientX - lamp.x) / reach) ** 2) - ((e.clientY - lamp.y) / (reach * 1.5)) ** 2);
+    if (near < 0.05) return;
+    const dx = clamp(e.clientX - before.x, -40, 40);
+    const dy = clamp(e.clientY - before.y, -40, 40);
+    swing.sideV = clamp(swing.sideV + dx * 0.0013 * near, -0.36, 0.36);
+    swing.nearV = clamp(swing.nearV - dy * 0.0009 * near, -0.24, 0.24);
+    swing.twistV += dx * 0.0035 * near * Math.sign(lamp.y - e.clientY || 1);
+    busyUntil = performance.now() + 6000;
+  };
+  /** A tap pushes it away from the finger. */
+  const tap = (e: PointerEvent) => {
+    lastPointer = null;
+    if (!lamp || Math.abs(e.clientX - lamp.x) > lamp.scale * 0.5 || Math.abs(e.clientY - lamp.y) > lamp.scale) return;
+    swing.sideV = clamp(swing.sideV + Math.sign(lamp.x - e.clientX || 1) * 0.16, -0.36, 0.36);
+    swing.twistV += 0.25 * Math.sign(lamp.x - e.clientX || 1);
+    busyUntil = performance.now() + 6000;
+  };
   const onPointer = (e: PointerEvent) => {
+    nudge(e);
     if (e.pointerType !== "mouse") return;
     pointer.x = e.clientX;
     pointer.y = e.clientY;
@@ -214,6 +345,12 @@ export function startHomeSwarm(host: HTMLElement, page: HTMLElement, moment: Ram
     intro = Math.min(1, intro + dt / 2.4);
     pointer.strength += (pointerOn - pointer.strength) * Math.min(1, dt * 3);
     if (round++ % 90 === 0) findText();
+    opening += dt;
+    if (opening < 9) busyUntil = now + 100;
+    if (lastScroll >= 0) swing.nearV += clamp((scroll - lastScroll) * 0.00022, -0.02, 0.02);
+    hangLamp(dt);
+    listen(dt);
+    names = onScreen(lake) ? [...lake.querySelectorAll(NAMES)] : [];
 
     // The scroll position leads; the lights follow in their own time.
     const want = grown();
@@ -234,23 +371,39 @@ export function startHomeSwarm(host: HTMLElement, page: HTMLElement, moment: Ram
       const mix = place[i] - leg;
       const from = stops[leg].target();
       const to = stops[leg + 1].target();
+      const part = { first: i === 0 ? 0 : visitors, count: i === 0 && !small ? visitors : count - (i === 0 ? 0 : visitors) };
+      // The opening: gather to the lantern, then leave it.
+      if (place[i] < 0.02 && opening < 8.5) {
+        return opening < 4.6 ? { ...part, from: scatter, to: atLamp(), mix: clamp(opening / 3.1) } : { ...part, from: atLamp(), to: start, mix: clamp((opening - 4.6) / 3.8) };
+      }
       return {
-        first: i === 0 ? 0 : visitors,
-        count: i === 0 && !small ? visitors : count - (i === 0 ? 0 : visitors),
+        ...part,
         from: { ...from, level: from.level * intro },
         to: { ...to, level: to.level * intro },
         mix,
       };
     });
 
-    paint(groups, scroll);
+    // The water is there as long as the first group stands in or near it.
+    const stops = routes[0];
+    const w = stops.length - 2;
+    const there = clamp(place[0] - w + 1) * (1 - clamp(place[0] - w) * 0.75);
+    if (there > 0) {
+      if (feeling.feel.shake > 0.1 || feeling.feel.wave > 1) busyUntil = now + 100;
+      const at = waterAt();
+      const f = feeling.feel;
+      paint(groups, scroll, { water: { x: at.x, y: at.y, scale: at.scale, depth: stage.down + 0.1, level: smooth(0, 1, there), wave: f.wave, phase: feeling.phase, mirror: f.mirror } });
+    } else paint(groups, scroll, thrown(scroll));
   };
 
-  const paint = (groups: Group[], scroll: number) => {
+  const paint = (groups: Group[], scroll: number, backdrop: Backdrop | undefined) => {
     const m = moon.getBoundingClientRect();
     // Looked up every time: the 3D moon replaces its placeholder once three.js has loaded.
     const disc = (moon.querySelector(".lp-moon")?.getBoundingClientRect().height || m.width * 0.88) / 2;
-    const lamp = page.querySelector(".lp-lantern")?.getBoundingClientRect();
+    moonAt = { x: m.left + m.width / 2, y: 0, r: disc * 0.823 };
+    const moonBox = moon.querySelector(".lp-moon")?.getBoundingClientRect();
+    if (moonBox) moonAt.x = moonBox.left + moonBox.width / 2;
+    moonAt.y = (moonBox?.top ?? m.top) + disc - top;
     engine.draw({
       time,
       groups,
@@ -258,18 +411,21 @@ export function startHomeSwarm(host: HTMLElement, page: HTMLElement, moment: Ram
       grow: growth,
       // The moon fills 82 % of its canvas (moon-stage.tsx: radius 1.5, distance 6.1, 34°); the lights pass just outside.
       river: {
-        lx: lamp ? lamp.left + lamp.width * 0.5 : m.left,
-        ly: (lamp ? lamp.top + lamp.height * 0.56 : m.bottom) - top,
-        mx: m.left + m.width / 2,
-        my: m.top + disc - top,
-        r: disc * 0.823 * 1.05,
-        lantern: lantern && !!lamp,
+        lx: lamp ? lamp.x + Math.sin(swing.side) * lamp.pivot * lamp.scale : m.left,
+        ly: lamp ? lamp.y : m.bottom,
+        mx: moonAt.x,
+        my: moonAt.y,
+        r: moonAt.r * 1.05,
+        lantern: !!lamp && !eid,
       },
       scroll,
       rise: eid ? 1 : 0,
       pointer,
       dot: small ? 0.72 : 0.86,
       kindle: 0,
+      backdrop,
+      lamp,
+      feeling,
     });
   };
 
@@ -277,16 +433,19 @@ export function startHomeSwarm(host: HTMLElement, page: HTMLElement, moment: Ram
     measure();
     top = canvas.getBoundingClientRect().top;
     findText();
-    paint([{ first: 0, count, from: start, to: start, mix: 0 }], 0);
+    hangLamp(0);
+    // Once for the moon's place, once with the pattern around it.
+    for (let k = 0; k < 2; k++) paint([{ first: 0, count, from: start, to: start, mix: 0 }], 0, thrown(0));
   };
   const sizes = new ResizeObserver(still ? paintStill : measure);
   const stop = () => {
     // dispose() loses the context itself; by then another swarm may be running.
     canvas.removeEventListener("webglcontextlost", stop);
-    clearTimeout(timer);
+    worker?.terminate();
     cancelAnimationFrame(raf);
     sizes.disconnect();
     window.removeEventListener("pointermove", onPointer);
+    window.removeEventListener("pointerdown", tap);
     document.documentElement.removeEventListener("pointerleave", onLeave);
     page.removeAttribute("data-swarm");
     host.classList.remove("is-still");
@@ -294,6 +453,7 @@ export function startHomeSwarm(host: HTMLElement, page: HTMLElement, moment: Ram
     engine.dispose();
   };
   const begin = () => {
+    measure();
     page.setAttribute("data-swarm", "on"); // hides the still images (light.css)
     raf = requestAnimationFrame(frame);
   };
@@ -308,6 +468,7 @@ export function startHomeSwarm(host: HTMLElement, page: HTMLElement, moment: Ram
   measure();
   sizes.observe(canvas);
   window.addEventListener("pointermove", onPointer, { passive: true });
+  window.addEventListener("pointerdown", tap, { passive: true });
   document.documentElement.addEventListener("pointerleave", onLeave);
   work();
   return stop;
