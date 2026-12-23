@@ -269,16 +269,6 @@ html[lang="ar"] .lp-aside-title { text-transform: none; letter-spacing: 0; font-
 
 .lp-nav-link { font-size: 0.9rem; color: var(--lp-mute); transition: color .15s; } .lp-nav-link:hover { color: var(--lp-ink); } html[lang="ar"] .lp-nav-link { font-size: 1rem; }
 
-/* ---------- Du'a des Tages ---------- */
-.lp-dua { margin: 0; text-align: center; }
-.lp-dua-label { color: var(--lp-accent); text-transform: uppercase; letter-spacing: .08em; font-size: .75rem; margin: 0 0 1rem; }
-html[lang=ar] .lp-dua-label { text-transform: none; letter-spacing: 0; font-size: .9rem; }
-.lp-dua-occ { color: var(--lp-mute); font-size: .95rem; margin: 0 0 1.5rem; }
-.lp-dua blockquote { margin: 0; }
-.lp-dua-ar { font-size: clamp(1.8rem, 4.5vw, 3.25rem); line-height: 1.6; margin: 0 0 1.25rem; }
-.lp-dua-tr { margin: 0 auto 1.5rem; max-width: 40rem; font-size: 1.15rem; color: var(--lp-mute); }
-.lp-dua-src { margin: 0; color: var(--lp-accent); font-size: .8rem; }
-
 /* ---------- Name des Tages ---------- */
 .lp-name { margin: 0; text-align: center; }
 .lp-name-label { color: var(--lp-accent); text-transform: uppercase; letter-spacing: .08em; font-size: .75rem; margin: 0 0 1rem; }
@@ -334,13 +324,10 @@ html[lang="ar"] .lp-rsoon-dates { line-height: 1.9; }
   .lp-hero2[data-lantern] .lp-scene .lp-moon { inset-block-start: 6%; inset-inline: auto -5%; width: 13rem; }
   .lp-lamp { inset-block-start: 0; inset-inline-start: 37%; width: 9.25rem; }
 }
-
-.lp-dua-share { margin: 1.25rem 0 0; }
 .lp-share { all: unset; cursor: pointer; font-weight: 600; border-bottom: 1px solid var(--lp-accent); padding-bottom: 2px; color: inherit; }
 .lp-share:hover { color: var(--lp-accent); }
 
 /* ---------- Schrift-Lampe: der Text selbst zündet (kein Hintergrund) ---------- */
-.reveal.is-visible .lp-dua-ar,
 .reveal.is-visible .lp-name-ar {
   animation: lp-lamp-text 2.8s ease-out forwards;
 }
@@ -360,44 +347,19 @@ html[lang="ar"] .lp-rsoon-dates { line-height: 1.9; }
 @keyframes lp-count-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.62; } }
 
 @media (prefers-reduced-motion: reduce) {
-  .reveal.is-visible .lp-dua-ar,
   .reveal.is-visible .lp-name-ar { animation: none; }
   .lp-count { animation: none; }
 }
 
 /* ---------- Du'a + Name nebeneinander, von oben nach unten, nacheinander ---------- */
 .lp-pair-sec { padding-block: clamp(3rem, 7vw, 5rem) 0; }
-.lp-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem clamp(2rem, 5vw, 5rem); align-items: stretch; }
-.lp-pair-b { border-inline-start: 1px solid var(--lp-rule); padding-inline-start: clamp(2rem, 5vw, 5rem); }
-.lp-pair .lp-dua-ar { font-size: clamp(1.5rem, 2.7vw, 2.4rem); }
-.lp-pair .lp-name-ar { font-size: clamp(2.4rem, 5vw, 4rem); }
-.lp-pair .lp-dua-tr, .lp-pair .lp-name-tr { font-size: 1.05rem; }
-.lp-pair .lp-dua-ar { text-wrap: balance; }
-.lp-pair .lp-dua-tr { text-wrap: balance; }
-@media (max-width: 760px) {
-  .lp-pair { grid-template-columns: 1fr; }
-  .lp-pair-b { border-inline-start: 0; padding-inline-start: 0; border-top: 1px solid var(--lp-rule); padding-top: 2.5rem; }
-}
 
 /* Aufdecken: ein Vorhang läuft von oben nach unten. Erst Du'a (links), dann der Name. */
-.lp-pair-a, .lp-pair-b { clip-path: inset(-2rem -2rem 100% -2rem); }
-.reveal.is-visible .lp-pair-a { animation: lp-wipe-down 1.6s cubic-bezier(.3,.6,.2,1) forwards; }
-.reveal.is-visible .lp-pair-b { animation: lp-wipe-down 1.6s cubic-bezier(.3,.6,.2,1) 1.7s forwards; }
 @keyframes lp-wipe-down {
   from { clip-path: inset(-2rem -2rem 100% -2rem); }
   to   { clip-path: inset(-2rem -2rem -2rem -2rem); }
 }
 /* Die Schrift zündet erst, wenn der Vorhang sie erreicht (Lampe-Effekt auf dem Text). */
-.reveal.is-visible .lp-pair-a .lp-dua-ar  { animation: lp-lamp-text 2.8s ease-out 0.5s both; }
-.reveal.is-visible .lp-pair-b .lp-name-ar { animation: lp-lamp-text 2.8s ease-out 2.2s both; }
-@media (max-width: 760px) {
-  /* Untereinander: der Name folgt nach dem Du'a, die Reihenfolge bleibt. */
-  .reveal.is-visible .lp-pair-b { animation-delay: 1.7s; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .lp-pair-a, .lp-pair-b { clip-path: none; animation: none !important; }
-  .reveal.is-visible .lp-pair-a .lp-dua-ar, .reveal.is-visible .lp-pair-b .lp-name-ar { animation: none; }
-}
 
 /* ---------- Datenschutz ---------- */
 .lp-privacy { padding-block: clamp(2.5rem, 6vw, 4.5rem) 0; max-width: 46rem; }
@@ -452,25 +414,11 @@ html[lang="ar"] .lp-store-text small { font-size: 0.8rem; }
 .lp-phone img { border-radius: 2.2rem; object-fit: cover; }
 
 /* ---------- App-Seite ---------- */
-.lp-app-hero { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr); gap: 3rem clamp(2rem, 6vw, 5rem); align-items: center; padding-block: clamp(2rem, 5vw, 4rem) clamp(3rem, 6vw, 4.5rem); }
-.lp-app-hero-text .title-xl { margin-bottom: 2rem; }
-.lp-app-hero-text .lp-lead { max-width: 36rem; margin-bottom: 2.25rem; }
-.lp-app-hero-phones { position: relative; display: flex; justify-content: center; padding-block: 1rem; }
-.lp-app-hero-phones .lp-phone-front { position: relative; width: min(17rem, 62%); z-index: 1; }
-.lp-app-hero-phones .lp-phone-back { position: absolute; width: min(15rem, 54%); inset-block-start: 3.5rem; inset-inline-start: 50%; translate: 18% 0; opacity: 0.55; }
-[dir="rtl"] .lp-app-hero-phones .lp-phone-back { translate: -18% 0; }
-.lp-app-hero-phones:has(.lp-phone-back) .lp-phone-front { translate: -22% 0; }
-[dir="rtl"] .lp-app-hero-phones:has(.lp-phone-back) .lp-phone-front { translate: 22% 0; }
 .lp-app-arrow { display: inline-block; transition: transform 0.18s ease; }
 .lp-link:hover .lp-app-arrow { transform: translateX(3px); }
 [dir="rtl"] .lp-app-arrow { transform: scaleX(-1); }
 [dir="rtl"] .lp-link:hover .lp-app-arrow { transform: scaleX(-1) translateX(3px); }
 .lp-app-note { margin: 1.25rem 0 0; color: var(--lp-mute); font-size: 0.9rem; max-width: 34rem; }
-@media (max-width: 860px) {
-  .lp-app-hero { grid-template-columns: 1fr; }
-  .lp-app-hero-phones .lp-phone-front { width: min(13rem, 48%); }
-  .lp-app-hero-phones .lp-phone-back { width: min(11.5rem, 42%); inset-block-start: 2.5rem; }
-}
 
 .lp-app-card { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 2rem clamp(2rem, 5vw, 4rem); align-items: center; border-top: 1px solid var(--lp-rule); padding-block: 2.5rem; }
 .lp-app-id { display: flex; flex-direction: column; gap: 0.9rem; max-width: 13rem; }
@@ -491,17 +439,6 @@ html[lang="ar"] .lp-app-name { font-weight: 600; letter-spacing: 0; }
 .lp-app-body .lp-chap .title-l { max-width: 18ch; }
 .lp-app-body .lp-list li:last-child { border-bottom: 0; }
 .lp-app-sources { margin: 1.5rem 0 0; padding-top: 1.25rem; border-top: 1px solid var(--lp-rule); color: var(--lp-mute); font-size: 0.85rem; }
-
-.lp-app-shots { list-style: none; margin: 0; padding: 0.25rem 0.25rem 1rem; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(1rem, 2.5vw, 2rem); }
-.lp-app-shots li { display: flex; flex-direction: column; gap: 1rem; }
-.lp-app-shots li:nth-child(even) { margin-top: 2.5rem; }
-.lp-app-shots p { margin: 0; font-size: 0.9rem; line-height: 1.5; }
-.lp-app-shots b { font-weight: 600; }
-@media (max-width: 860px) {
-  .lp-app-shots { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(11.5rem, 62vw); overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; margin-inline: calc(-1 * clamp(1.25rem, 4vw, 2.5rem)); padding-inline: clamp(1.25rem, 4vw, 2.5rem); scroll-padding-inline: clamp(1.25rem, 4vw, 2.5rem); }
-  .lp-app-shots li { scroll-snap-align: start; }
-  .lp-app-shots li:nth-child(even) { margin-top: 0; }
-}
 
 .lp-app-privacy { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 2rem clamp(2rem, 6vw, 5rem); align-items: start; }
 .lp-app-nodata-big { margin: 0; font-size: clamp(2rem, 4.5vw, 3.2rem); line-height: 1.05; font-weight: 300; letter-spacing: -0.02em; color: var(--lp-accent); }

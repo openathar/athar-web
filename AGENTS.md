@@ -82,6 +82,17 @@ chapter names plain — no poetic metaphors). Server constants (locales,
   light and water do per family). After changing the lists:
   `node scripts/place-feelings.mjs`. `DEEPER_URL` stays `null` until the
   "Emotionen" site is online; then the link under the tree appears.
+- **Du'as through the day** (`components/lp/day-duas/`): texts, times and the 73
+  drawn scenes come from the app and are never edited here. After a change in
+  `../mobile` run `node scripts/sync-day-duas.mjs`, then
+  `node scripts/day-duas-scenes.mjs check` and `… stills`. `?day=night` shows
+  another time (development builds only).
+- **App page** (`app/[locale]/app`, `components/app/`): one phone, five real
+  screenshots; what leaves the screen is drawn at its position in the
+  screenshot (`components/app/stage/screens.ts`). New screenshots:
+  `components/app/tools/shots.mjs`, then new positions and
+  `components/app/tools/stills.mjs`. When Apple releases a version, set
+  `APP_VERSION_LIVE` in `lib/app-copy.ts`; the "from version …" notes go away.
 
 ## Languages
 

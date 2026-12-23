@@ -27,7 +27,7 @@ const DIM =
   ".lp-header, .lp-hero2-text > *, .lp-facts, .lp-chap, .lp-grow-body .reveal, .lp-grow-body .lp-sub-block, .lp-grow-names, .lp-grow-hint, .lp-mymoon-facts, .lp-mymoon-label, .fl-head, .fl-panel, .fl-find, .fl-foot, .lp-appband, .lp-closing2-text, .lp-footer";
 /** The names standing in the tree. */
 const NAMES = ".fl-name:not(.is-back)";
-const DARK = ".lp-ayah, .lp-dua, .lp-name, .quran:not(.fl-ar)";
+const DARK = ".lp-ayah, .dd, .lp-name, .quran:not(.fl-ar)";
 
 type Stop = {
   el: Element;
