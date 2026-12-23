@@ -1,0 +1,86 @@
+/* Du'as through the day (day-stage.tsx). The canvas reaches above and below the picture: there its light falls on the page. */
+.dd { position: relative; margin-block-start: clamp(4rem, 9vw, 7rem); --dd-up: clamp(5rem, 12vw, 10rem); --dd-down: clamp(18rem, 34vw, 28rem); }
+.dd-head, .dd-line, .dd-words, .dd-note { position: relative; z-index: 1; }
+.dd-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.75rem 3rem; margin-block-end: clamp(0.5rem, 2vw, 1.5rem); }
+.dd-head .title-l { max-width: 20ch; }
+.dd-hour { margin: 0; color: var(--lp-mute); font-size: clamp(1.05rem, 1.4vw, 1.2rem); }
+.dd-hour b { font-weight: 600; color: var(--lp-ink); }
+.dd-hour b::after { content: " —"; color: var(--lp-mute); font-weight: 400; }
+
+/* touch-action: up and down stays with the page, sideways moves through the day. */
+.dd-move { touch-action: pan-y pinch-zoom; }
+.dd-picture { position: relative; height: min(60svh, 68vw, 46rem); min-height: 15rem; cursor: grab; }
+.dd-picture:active { cursor: grabbing; }
+.dd-canvas { position: absolute; inset-inline: 0; inset-block-start: calc(-1 * var(--dd-up)); width: 100%; height: calc(100% + var(--dd-up) + var(--dd-down)); pointer-events: none; }
+.dd-still { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; user-select: none; -webkit-user-select: none; -webkit-mask-image: linear-gradient(to bottom, transparent, #000 22%, #000 70%, transparent); mask-image: linear-gradient(to bottom, transparent, #000 22%, #000 70%, transparent); }
+
+/* ---------- The line of the day ---------- */
+.dd-line { margin-block-start: -1.75rem; }
+.dd-range { --thumb: 1.75rem; appearance: none; -webkit-appearance: none; display: block; width: 100%; height: 2.75rem; margin: 0; background: transparent; cursor: pointer; touch-action: none; }
+.dd-range::-webkit-slider-runnable-track { height: 3px; border-radius: 2px; background: var(--dd-day); }
+.dd-range::-moz-range-track { height: 3px; border-radius: 2px; background: var(--dd-day); }
+.dd-range::-webkit-slider-thumb { -webkit-appearance: none; width: var(--thumb); height: var(--thumb); margin-block-start: calc(1.5px - var(--thumb) / 2); border: 0; border-radius: 50%; background: radial-gradient(circle, #fff6e2 0 24%, rgb(255 226 170 / 0.55) 30%, rgb(255 206 130 / 0.18) 52%, transparent 70%); }
+.dd-range::-moz-range-thumb { width: var(--thumb); height: var(--thumb); border: 0; border-radius: 50%; background: radial-gradient(circle, #fff6e2 0 24%, rgb(255 226 170 / 0.55) 30%, rgb(255 206 130 / 0.18) 52%, transparent 70%); }
+/* The ring sits on the light itself, not around the whole line. */
+.lp .dd-range:focus-visible { outline: none; }
+.dd-range:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 2px var(--lp-accent); }
+.dd-range:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 2px var(--lp-accent); }
+
+.dd-times { list-style: none; margin: 0; padding: 0; display: flex; }
+.dd-times li { flex: 1 1 0; min-width: 0; }
+.dd-times button { all: unset; box-sizing: border-box; cursor: pointer; display: flex; flex-direction: column; gap: 0.1rem; width: 100%; min-height: 2.75rem; padding-block: 0.25rem 0.5rem; padding-inline: 0 0.75rem; color: var(--lp-mute); transition: color 0.25s ease; }
+.dd-times button:hover { color: var(--lp-ink); }
+.dd-times button[aria-current] { color: var(--lp-accent); }
+.dd-times button:focus-visible { outline: 2px solid var(--lp-accent); outline-offset: 2px; border-radius: 2px; }
+.dd-time-name { font-size: clamp(0.9rem, 1.4vw, 1rem); font-weight: 500; white-space: nowrap; }
+.dd-time-at { font-size: 0.85rem; font-variant-numeric: tabular-nums; }
+.dd-now { color: var(--lp-accent); font-weight: 600; margin-inline-start: 0.35rem; }
+
+/* ---------- The words ---------- */
+.dd-words { margin-block-start: clamp(1.75rem, 4vw, 3rem); }
+.dd-turn { display: grid; grid-template-columns: 3rem minmax(0, 1fr) 3rem; align-items: center; gap: 0.5rem; max-width: 60rem; margin-inline: auto; }
+.dd-turn button { all: unset; box-sizing: border-box; cursor: pointer; display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 50%; color: var(--lp-accent); transition: color 0.2s ease, opacity 0.2s ease; }
+.dd-turn button:hover { color: var(--lp-ink); }
+.dd-turn button:focus-visible { outline: 2px solid var(--lp-accent); outline-offset: 2px; }
+.dd-turn button:disabled { opacity: 0.25; cursor: default; }
+.dd-turn svg[data-back] { transform: scaleX(-1); }
+[dir="rtl"] .dd-turn svg { transform: scaleX(-1); }
+[dir="rtl"] .dd-turn svg[data-back] { transform: none; }
+.dd-occasion { margin: 0; text-align: center; text-wrap: balance; font-size: clamp(1.05rem, 1.5vw, 1.25rem); line-height: 1.5; color: var(--lp-ink); }
+
+.dd-room { min-height: 15rem; transition: height 0.6s cubic-bezier(0.3, 0.6, 0.2, 1); }
+.dd-dua { text-align: center; padding-block: clamp(0.75rem, 2vw, 1.5rem) 0.5rem; opacity: calc(1 - var(--pull, 0) * 1.4); transition: opacity 0.7s ease; }
+.dd-dua[data-leaving] { opacity: 0; transition-duration: 0.24s; }
+.dd-dua blockquote { margin: 0; }
+.dd-arabic { margin: 0 auto; max-width: 62rem; text-wrap: balance; line-height: 1.95; font-size: clamp(2rem, 4.4vw, 3.6rem); }
+.dd-dua[data-size="m"] .dd-arabic { font-size: clamp(1.75rem, 3.5vw, 2.9rem); }
+.dd-dua[data-size="l"] .dd-arabic { font-size: clamp(1.55rem, 2.7vw, 2.2rem); text-wrap: pretty; }
+.dd-dua[data-size="xl"] .dd-arabic { font-size: clamp(1.4rem, 2.1vw, 1.75rem); text-wrap: pretty; }
+.dd-meaning { margin: clamp(0.75rem, 1.5vw, 1.25rem) auto 0; max-width: 44rem; text-wrap: pretty; font-size: clamp(1.05rem, 1.35vw, 1.2rem); line-height: 1.65; color: #b6bcc9; }
+.dd-dua[data-size="s"] .dd-meaning { text-wrap: balance; }
+/* A page of text is read from its edge, not from its middle. */
+.dd-dua[data-size="xl"] .dd-meaning { text-align: start; max-width: 50rem; margin-block-start: 1.5rem; }
+.dd-verse { max-width: 44rem; margin: 0.9rem auto 0; color: var(--lp-mute); font-size: 0.85rem; line-height: 1.6; }
+.dd-verse p { margin: 0; }
+.dd-verse p + p { margin-block-start: 0.4rem; white-space: pre-line; }
+.dd-repeat { margin: 1.1rem 0 0; color: var(--lp-ink); font-size: 1rem; }
+.dd-source { margin: 1.1rem 0 0; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 0.4rem 1.5rem; color: var(--lp-accent); font-size: 0.95rem; }
+.dd-source cite { font-style: normal; }
+.dd-source .lp-share { color: var(--lp-ink); font-size: 0.95rem; }
+.dd-note { margin-block: 2.25rem 0; text-align: center; color: var(--lp-mute); font-size: 0.85rem; line-height: 1.6; }
+
+html[lang="ar"] .dd-occasion { font-size: clamp(1.15rem, 1.6vw, 1.35rem); line-height: 1.8; }
+html[lang="ar"] .dd-time-at { font-size: 0.95rem; }
+
+@media (max-width: 900px) {
+  /* Six names do not fit on one line here: two rows of three, in the order of the day. */
+  .dd-times { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 0.25rem 0.75rem; }
+  .dd-times button { padding-inline: 0; }
+}
+@media (max-width: 760px) {
+  .dd-turn { margin-inline: -0.75rem; }
+  .dd-room { min-height: 14rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dd-room, .dd-dua, .dd-dua[data-leaving], .dd-times button, .dd-turn button { transition: none; }
+}

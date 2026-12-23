@@ -19,7 +19,7 @@ import { MoonFaces } from "~/components/lp/moon-faces";
 import { NumberedList, pad } from "~/components/lp/parts";
 import { Reveal } from "~/components/reveal";
 import { DailySign } from "~/components/daily-sign";
-import { DuaNow } from "~/components/lp/dua-now";
+import { DayDuas } from "~/components/lp/day-duas/day-duas";
 import { NameOfDay } from "~/components/lp/name-of-day";
 import { YourMoon } from "~/components/lp/your-moon";
 import { PrayerCountdown } from "~/components/lp/prayer-countdown";
@@ -140,17 +140,13 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         </Reveal>
       </section>
 
-      {/* ---------- Du'a und Name des Tages: nebeneinander, nacheinander aufgedeckt ---------- */}
+      {/* ---------- Bittgebete durch den Tag ---------- */}
+      <DayDuas locale={l} />
+
+      {/* ---------- Name des Tages ---------- */}
       <section className="lp-wrap lp-pair-sec">
         <Reveal>
-          <div className="lp-pair">
-            <div className="lp-pair-a">
-              <DuaNow locale={l} />
-            </div>
-            <div className="lp-pair-b">
-              <NameOfDay locale={l} />
-            </div>
-          </div>
+          <NameOfDay locale={l} />
         </Reveal>
       </section>
 

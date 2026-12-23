@@ -1,0 +1,42 @@
+{
+  "about": "Fingerprints of what scripts/sync-day-duas.mjs read in the app and wrote here.",
+  "sources": {
+    "src/data/duas.ts": "129c2ef9dce04dd8",
+    "src/data/adhkar.ts": "ec8d00b53cd75212",
+    "src/data/quran-verses.json": "519490d7b22bacba",
+    "src/data/quran.ts": "80b232502550ebf8",
+    "src/lib/dua-day.ts": "34d7ecbeb2accb21",
+    "src/lib/dua-pick.ts": "58fd5781e370cb96",
+    "test/dua-day.test.ts": "33de10d578f7adde",
+    "test/dua-pick.test.ts": "1e918126b1ce940b",
+    "src/lib/i18n.ts": "ebb35dfda806291c",
+    "src/components/source-line.ts": "1de62d8d70595322",
+    "src/components/prophet-shaders.ts": "48032bf8bf123c48",
+    "src/components/duas/scenes-1.ts": "a316e916e21a5818",
+    "src/components/duas/scenes-2.ts": "21bd5b3a6850f6a0",
+    "src/components/duas/scenes-3.ts": "47521b88d95de765",
+    "src/components/duas/scenes-4.ts": "3671c58566630100",
+    "src/components/duas/scenes-5.ts": "de24a795dc76ab35",
+    "src/components/duas/scenes-6.ts": "d5055486443d6a32",
+    "src/components/duas/scenes-7.ts": "90cc6b8d6a8d4aeb",
+    "src/components/dua-shaders.ts": "4cdc93173b41fbde"
+  },
+  "files": {
+    "data/duas.ts": "1b835b0c4835582f",
+    "data/adhkar-verses.ts": "42dabbeb397d3cf1",
+    "data/adhkar.ts": "5fb68f115025ffa1",
+    "lib/dua-day.ts": "65c9ea299355e828",
+    "lib/dua-day-pick.ts": "f48991941c76619a",
+    "lib/dua-day.test.ts": "5fde0cb108be4a63",
+    "lib/dua-day-pick.test.ts": "d69352f7fcc8b6ac",
+    "components/lp/day-duas/app-strings.ts": "62b7b7d61e2a9f1c",
+    "components/lp/day-duas/scenes/prelude.ts": "78b6b3fb9c385776",
+    "components/lp/day-duas/scenes/wake.ts": "d68157d97071fd7c",
+    "components/lp/day-duas/scenes/morning.ts": "88b18a23111336b5",
+    "components/lp/day-duas/scenes/out.ts": "b46abde292c3b6bf",
+    "components/lp/day-duas/scenes/evening.ts": "1143003409812be1",
+    "components/lp/day-duas/scenes/sleep.ts": "eafcf25540916d91",
+    "components/lp/day-duas/scenes/night.ts": "999aa694ed122a34",
+    "components/lp/day-duas/scenes/moment.ts": "5719762d7fa7f84f"
+  }
+}
