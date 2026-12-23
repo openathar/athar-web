@@ -1,0 +1,146 @@
+/*
+ * The journey on the app page (components/app). Two layouts of the same content:
+ * - still (default): text and a prepared picture per stop. For reduced motion, without scripts, without WebGL 2,
+ *   and on screens too low for a stage (a phone held sideways).
+ * - live: one stage stays in view behind the texts while the page moves on (stage/engine.ts).
+ * Which one applies is decided here, before the first paint, so nothing jumps when the script arrives.
+ */
+.ap-journey {
+  --ap-glass: #3f9f7b; /* deep glass green, the edge of the phone's glass */
+  --ap-glass-light: #4fb58a;
+  position: relative;
+}
+.lp:has(.ap-journey) .lp-header { position: relative; z-index: 2; }
+
+/* ---------- Texts ---------- */
+.ap-text { max-width: 24rem; }
+.ap-text .title-l { font-size: clamp(2rem, 3.5vw, 3.1rem); line-height: 1.08; margin-block-end: 1.1rem; }
+.ap-text p { margin: 0; font-size: 1.08rem; line-height: 1.65; color: var(--lp-ink); }
+.ap-text .ap-fact { margin-block-start: 1.1rem; color: var(--lp-accent); }
+.ap-text .ap-since, .ap-since { margin-block-start: 0.9rem; font-size: 0.9rem; color: var(--lp-mute); }
+html[lang="ar"] .ap-text .title-l { font-size: clamp(1.9rem, 3.1vw, 2.8rem); line-height: 1.5; margin-block-end: 0.7rem; }
+html[lang="ar"] .ap-text p { line-height: 1.95; }
+.ap-hero-text .title-xl { font-size: clamp(2.6rem, 5.6vw, 5rem); margin-block-end: 1.6rem; }
+html[lang="ar"] .ap-hero-text .title-xl { font-size: clamp(2.2rem, 4.9vw, 4.3rem); }
+.ap-hero-text .lp-lead { max-width: 32rem; margin-block-end: 2rem; }
+.ap-after .lp-app-note + .lp-app-note { margin-block-start: 0.6rem; }
+.ap-after { padding-block-end: clamp(2.5rem, 5vw, 4rem); }
+.ap-list .ap-since { margin-block-start: 0.4rem; }
+@media (max-width: 760px) { .ap-list li > div { grid-column: 2; } }
+.ap-hero-text .lp-app-note { max-width: 32rem; }
+
+/* ---------- Drawings: sun path, prayers, compass ---------- */
+.ap-horizon { stroke: var(--lp-rule); stroke-width: 1; }
+.ap-path { fill: none; stroke: var(--lp-mute); stroke-width: 1.2; }
+.ap-path.is-gone, .ap-path.is-still { stroke: var(--lp-accent); stroke-width: 1.6; }
+.ap-name, .ap-time { font-size: 18px; fill: var(--lp-mute); transition: fill 0.5s ease; }
+.ap-name { font-family: var(--font-body); font-weight: 500; }
+html[lang="ar"] .ap-name { font-family: var(--font-ar-body); direction: rtl; }
+.ap-time { font-family: var(--font-mono); direction: ltr; }
+[data-over] .ap-time { text-anchor: end; }
+[data-over]:lang(ar) .ap-time { text-anchor: start; }
+.is-next { fill: var(--lp-accent); }
+.ap-name.is-next { font-weight: 600; }
+.is-ink { fill: var(--lp-ink); }
+.is-out .ap-name, .is-out .ap-time { fill: var(--lp-mute); }
+.is-passed .ap-name, .is-passed .ap-time { fill: var(--lp-ink); }
+[data-station] circle, .is-arc circle { fill: var(--lp-mute); }
+.is-passed circle { fill: var(--lp-accent); }
+
+.ap-dial-line { fill: none; stroke: var(--lp-rule); stroke-width: 1; }
+.ap-tick { stroke: var(--lp-mute); stroke-linecap: round; fill: none; }
+.ap-tick.is-ink { stroke: var(--lp-ink); }
+.ap-deg { font: 10px var(--font-mono); fill: var(--lp-mute); text-anchor: middle; }
+.ap-wind { font: 500 14px var(--font-body); fill: var(--lp-mute); text-anchor: middle; }
+html[lang="ar"] :is(.ap-deg, .ap-wind) { font-family: var(--font-ar-body); }
+.ap-wind.is-north { fill: var(--lp-accent); }
+.ap-needle, .ap-mark, .ap-line, .ap-arc, .ap-spark { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.ap-needle, .ap-line, .ap-arc { stroke: var(--lp-accent); } /* the mark goes from ink to gold in stage/engine.ts */
+.ap-line { stroke-width: 2; stroke-dasharray: 2 5; }
+.ap-arc { stroke-width: 1.5; stroke-opacity: 0.55; }
+.ap-spark { stroke: #ffe7b0; stroke-width: 2.4; }
+.ap-halo { fill: none; stroke: #ffe7b0; stroke-width: 1.1; }
+.ap-rim { fill: none; stroke: var(--ap-glass); stroke-opacity: 0.45; stroke-width: 1; }
+.ap-kaaba-ring { fill: none; stroke: var(--lp-accent); stroke-width: 1.2; }
+
+/* ---------- The phone ---------- */
+.ap-phone { position: absolute; width: calc(var(--u) * 460); height: calc(var(--u) * 976); transform-style: preserve-3d; }
+.ap-front, .ap-side { position: absolute; inset: 0; border-radius: calc(var(--u) * 72); }
+.ap-side { background: #1a222e; box-shadow: inset 0 0 0 1px #2c3745; }
+.ap-side:nth-of-type(5) { background: color-mix(in srgb, var(--ap-glass) 34%, #1a222e); box-shadow: none; }
+.ap-front { background: #04060a; }
+.ap-front::after { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px; background: linear-gradient(var(--ap-turn, 100deg), #8d97a6, #39424f 26%, #2a323d 62%, #6d7887); mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); pointer-events: none; }
+.ap-screen { position: absolute; inset: calc(var(--u) * 10); border-radius: calc(var(--u) * 62); overflow: hidden; background: var(--lp-bg); }
+.ap-layer { position: absolute; inset: 0; }
+.ap-tab { opacity: 0; background: var(--lp-bg); }
+.ap-slice, .ap-slice > div, .ap-gap, .ap-island { position: absolute; }
+.ap-slice { overflow: hidden; }
+.ap-screen :is(picture, img) { display: block; width: 100%; height: 100%; }
+.ap-gap { background: var(--lp-bg); }
+.ap-gap[data-gap] { opacity: 0; }
+.ap-gap svg { display: block; width: 100%; height: 100%; }
+.ap-gap.is-beads { background: none; fill: none; stroke: var(--lp-bg); }
+.ap-gap .is-thread { stroke: var(--lp-rule); stroke-width: 1; }
+.ap-island { background: #000; }
+.ap-dim { background: var(--lp-bg); opacity: 0; }
+
+/* ---------- Still ---------- */
+.ap-stage { display: none; }
+.ap-stop { padding-block: clamp(2.5rem, 6vw, 5rem); }
+.ap-stop .lp-wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 2rem clamp(2rem, 5vw, 4rem); align-items: center; }
+.ap-stop.is-times .lp-wrap { grid-template-columns: 1fr; }
+.ap-still { margin: 0; }
+.ap-still img, .ap-still svg { display: block; width: 100%; height: auto; }
+.ap-still:is(.is-dua, .is-tasbih) img { mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent), linear-gradient(transparent, #000 12%); mask-composite: intersect; }
+@media (max-width: 860px) {
+  .ap-stop .lp-wrap { grid-template-columns: 1fr; }
+  .ap-still.is-arc { overflow-x: auto; }
+  .ap-still.is-arc svg { min-width: 40rem; }
+}
+
+/* ---------- Live ---------- */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (min-height: 500px) {
+  .ap-journey:not([data-still]) {
+    --u: calc(min(80vh, 56rem) / 976);
+    display: grid;
+    margin-block-start: -7.5rem; /* the stage begins at the top of the page, behind the header */
+
+    & > .ap-stage, & > .ap-stops { grid-area: 1 / 1; min-width: 0; }
+    & .ap-stage { display: block; position: sticky; inset-block-start: 0; align-self: start; height: 100vh; overflow: clip; contain: layout style; }
+    & .ap-stops { position: relative; z-index: 1; pointer-events: none; }
+    & .ap-text, & .ap-hero-text { pointer-events: auto; }
+    & .ap-still { display: none; }
+    & .ap-drawing { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+    /* Placed by transforms alone: stage/engine.ts takes over from here without a layout shift. */
+    & .ap-phone { inset-block-start: 0; inset-inline-start: 0; translate: calc(50vw + min(100vw, 1240px) * 0.21 - 50%) calc(55vh - 50%); transform: perspective(1600px) rotateX(7deg) rotateY(-18deg); }
+
+    & .ap-stop { padding-block: 0; }
+    & .ap-stop .lp-wrap { display: block; height: 100%; }
+    & .ap-stop.is-hero { min-height: 145vh; }
+    & .ap-stop.is-times { height: 270vh; }
+    & .ap-stop.is-dua { height: 215vh; }
+    & .ap-stop.is-qibla { height: 260vh; }
+    & .ap-stop.is-tasbih { height: 290vh; }
+    & .ap-hero-text { max-width: 33rem; padding-block-start: max(9.5rem, 18vh); }
+    & .ap-text { position: sticky; inset-block-start: 30vh; max-width: min(24rem, 34vw); }
+    & .is-times .ap-text { inset-block-start: 13vh; }
+    & .is-times .ap-text { max-width: min(28rem, 42vw); }
+    & .is-dua .ap-text { inset-block-start: 53vh; }
+    & .is-tasbih .ap-text { inset-block-start: 12vh; min-height: 88vh; } /* leaves together with the stage */
+  }
+  [dir="rtl"] .ap-journey:not([data-still]) .ap-phone { translate: calc(50vw - min(100vw, 1240px) * 0.21 - 50%) calc(55vh - 50%); transform: perspective(1600px) rotateX(7deg) rotateY(18deg); }
+
+  @media (max-width: 860px) {
+    .ap-journey:not([data-still]) {
+      --u: calc(min(60vh, 36rem, 130vw) / 976);
+      & .ap-phone { translate: calc(50vw - 50%) 41rem; transform: perspective(1600px) rotateX(6deg) rotateY(-14deg); }
+      & .ap-hero-text { max-width: none; padding-block-start: 8.25rem; }
+      & .ap-text, & :is(.is-times, .is-dua, .is-tasbih) .ap-text { inset-block-start: 5.5rem; max-width: none; }
+      & .is-tasbih .ap-text { min-height: calc(100vh - 5.5rem); }
+      & .ap-stop.is-hero { min-height: 190vh; }
+      & .ap-text .title-l { font-size: 1.9rem; }
+      & .ap-text p { font-size: 1rem; line-height: 1.55; }
+    }
+    [dir="rtl"] .ap-journey:not([data-still]) .ap-phone { translate: calc(50vw - 50%) 41rem; transform: perspective(1600px) rotateX(6deg) rotateY(14deg); }
+  }
+}

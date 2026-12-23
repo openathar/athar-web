@@ -2,11 +2,12 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { locales, type Locale } from "~/lib/i18n";
-import { appCopy, APP_STORE_ID, APP_STORE_URL, PLAY_LIVE, PLAY_STORE_URL } from "~/lib/app-copy";
+import { appCopy, APP_STORE_ID, APP_STORE_URL, APP_VERSION_LIVE, APP_VERSION_SHOWN, isLive, PLAY_LIVE, PLAY_STORE_URL, versionLabel } from "~/lib/app-copy";
 import { StoreQr } from "~/components/lp/store-qr";
 import { LpShell } from "~/components/lp/shell";
-import { NumberedList, pad } from "~/components/lp/parts";
-import { NoDataBadge, Phone, StoreButtons, screenshotsFor } from "~/components/lp/app-store";
+import { pad } from "~/components/lp/parts";
+import { StoreButtons } from "~/components/lp/app-store";
+import { Journey, Since } from "~/components/app/journey";
 import { ForceDark } from "~/components/force-dark";
 
 export function generateStaticParams() {
@@ -37,36 +38,20 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   };
 }
 
-/** Die App: Download, Bildschirme, Funktionen, Datenschutz. Text: lib/app-copy.ts. */
+/** Die App: eine Reise durch einen Tag mit ihr, dann Funktionen, Datenschutz, Download. Text: lib/app-copy.ts. */
 export default async function AppPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   if (!locales.includes(locale as Locale)) notFound();
   const l = locale as Locale;
   const c = appCopy[l];
-  const shots = screenshotsFor(l);
-  const heroShot = shots.find((s) => s.key === "today") ?? shots[0];
-  const backShot = shots.find((s) => s.key === "qibla");
 
-  // Kapitel werden fortlaufend nummeriert; ohne Screenshots faellt "Bildschirme" weg.
-  const chapters = ([...(shots.length ? ["screens"] : []), "features", "privacy"] as const).map(
-    (k, i) => ({ k, n: pad(i + 1, l) }),
-  );
-  const n = (k: (typeof chapters)[number]["k"]) => chapters.find((x) => x.k === k)!.n;
-
-  const Head = ({ k }: { k: keyof typeof c.chapters }) => (
+  const Head = ({ k, n }: { k: keyof typeof c.chapters; n: number }) => (
     <header className="lp-chap">
       <p className="lp-chap-n mono">
-        {n(k)} · {c.chapters[k].name}
+        {pad(n, l)} · {c.chapters[k].name}
       </p>
       <h2 className="title-l">{c.chapters[k].title}</h2>
     </header>
-  );
-
-  /** Pfeil "weiter" — in RTL gespiegelt, damit er in Leserichtung zeigt. */
-  const Arrow = () => (
-    <span aria-hidden className="lp-app-arrow">
-      →
-    </span>
   );
 
   /** Both stores as QR codes, for someone reading this page on a computer. */
@@ -82,36 +67,29 @@ export default async function AppPage({ params }: { params: Promise<{ locale: st
   return (
     <LpShell locale={l} variant="2" home path="/app" current="app">
       <ForceDark />
+      <script dangerouslySetInnerHTML={{ __html: 'document.documentElement.setAttribute("data-theme","dark")' }} />
 
-      {/* ---------- Kopf: Name, Download, zwei Telefone ---------- */}
-      <section className="lp-wrap lp-app-hero">
-        <div className="lp-app-hero-text">
-          <p className="lp-eyebrow mono">{c.eyebrow}</p>
-          <h1 className="title-xl">
-            {c.title[0]}
-            <br />
-            <span className="lp-dim">{c.title[1]}</span>
-          </h1>
-          <p className="lp-lead">{c.lead}</p>
-          <StoreButtons locale={l} />
-          <NoDataBadge locale={l} />
-          <p className="lp-app-note">{c.note}</p>
-        </div>
-
-        {heroShot && (
-          // Dekoration: dieselben Bilder stehen beschrieben unter "Bildschirme".
-          <div className="lp-app-hero-phones" aria-hidden>
-            {backShot && <Phone shot={backShot} alt="" className="lp-phone-back" />}
-            <Phone shot={heroShot} alt="" priority className="lp-phone-front" />
-          </div>
-        )}
-      </section>
+      <Journey
+        locale={l}
+        hero={
+          <>
+            <p className="lp-eyebrow mono">{c.eyebrow}</p>
+            <h1 className="title-xl">
+              {c.title[0]}
+              <br />
+              <span className="lp-dim">{c.title[1]}</span>
+            </h1>
+            <p className="lp-lead">{c.lead}</p>
+            <StoreButtons locale={l} />
+          </>
+        }
+      />
 
       {/* ---------- Eckdaten + QR-Codes ---------- */}
-      <section className="lp-wrap" aria-label={c.appName}>
+      <section className="lp-wrap ap-after" aria-label={c.appName}>
         <div className="lp-app-card">
           <div className="lp-app-id">
-            <img src="/app/icon.png" alt={c.iconAlt} width={320} height={320} decoding="async" className="lp-app-icon" />
+            <img src="/app/icon.png" alt={c.iconAlt} width={320} height={320} loading="lazy" decoding="sync" className="lp-app-icon" />
             <p className="lp-app-name">{c.appName}</p>
           </div>
           <dl className="lp-app-facts">
@@ -127,38 +105,36 @@ export default async function AppPage({ params }: { params: Promise<{ locale: st
             <p className="lp-app-note lp-qr-hint">{c.qrHint}</p>
           </div>
         </div>
+        <p className="lp-app-note">{c.note}</p>
+        {!isLive(APP_VERSION_SHOWN) && (
+          <p className="lp-app-note">
+            {c.versionNote.replaceAll("{shown}", versionLabel(APP_VERSION_SHOWN, l)).replaceAll("{live}", versionLabel(APP_VERSION_LIVE, l))}
+          </p>
+        )}
       </section>
 
       <div className="lp-wrap lp-app-body">
-        {/* ---------- Bildschirme: nur wenn Dateien da sind (APP_SCREENSHOTS) ---------- */}
-        {shots.length > 0 && (
-          <section className="lp-chapter" id="screens">
-            <Head k="screens" />
-            <ul className="lp-app-shots">
-              {shots.map((s, i) => (
-                <li key={s.key}>
-                  <Phone shot={s} alt={`${c.appName} — ${c.shots[s.key].title}: ${c.shots[s.key].body}`} />
-                  <p>
-                    <span className="mono lp-list-n">{pad(i + 1, l)}</span> <b>{c.shots[s.key].title}</b>
-                    <br />
-                    <span className="lp-dim">{c.shots[s.key].body}</span>
-                  </p>
-                </li>
-              ))}
-            </ul>
-          </section>
-        )}
-
-        {/* ---------- Funktionen ---------- */}
+        {/* ---------- Was sonst noch darin ist ---------- */}
         <section className="lp-chapter" id="features">
-          <Head k="features" />
-          <NumberedList items={c.features} locale={l} />
+          <Head k="features" n={1} />
+          <ol className="lp-list ap-list">
+            {c.features.map((f, i) => (
+              <li key={f.title}>
+                <span className="lp-list-n mono">{pad(i + 1, l)}</span>
+                <h3>{f.title}</h3>
+                <div>
+                  <p>{f.body}</p>
+                  <Since locale={l} since={f.since} note={f.sinceNote} />
+                </div>
+              </li>
+            ))}
+          </ol>
           <p className="lp-app-sources">{c.sources}</p>
         </section>
 
         {/* ---------- Datenschutz ---------- */}
         <section className="lp-chapter" id="privacy">
-          <Head k="privacy" />
+          <Head k="privacy" n={2} />
           <div className="lp-app-privacy">
             <div>
               <p className="lp-app-nodata-big">{c.noData.label}</p>
@@ -173,7 +149,7 @@ export default async function AppPage({ params }: { params: Promise<{ locale: st
               </ul>
               <p>
                 <Link href={`/${l}/privacy`} className="lp-link">
-                  {c.privacyLink} <Arrow />
+                  {c.privacyLink} <span aria-hidden className="lp-app-arrow">→</span>
                 </Link>
               </p>
             </div>

@@ -69,7 +69,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   const moonLabels = { ...t.cosmos.moonView, hijri: t.dates.label };
   const iso = new Date().toISOString();
   const app = appCopy[l];
-  const appShot = screenshotsFor(l).find((s) => s.key === "today");
+  const appShot = screenshotsFor(l).find((s) => s.key === "moon");
 
   const Head = ({ i }: { i: number }) => (
     <header className="lp-chap" data-chapter={i}>
@@ -325,7 +325,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
               </Link>
             </p>
           </div>
-          {appShot && <Phone shot={appShot} alt={`${app.appName} — ${app.shots.today.title}`} />}
+          {appShot && <Phone shot={appShot} alt={app.shots.moon} />}
         </div>
       </section>
 

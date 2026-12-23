@@ -1,15 +1,6 @@
-import { existsSync } from "node:fs";
-import { join } from "node:path";
 import type { Locale } from "~/lib/i18n";
-import {
-  appCopy,
-  APP_SCREENSHOTS,
-  APP_SCREENSHOT_SIZE,
-  APP_STORE_URL,
-  PLAY_LIVE,
-  PLAY_STORE_URL,
-  type ShotKey,
-} from "~/lib/app-copy";
+import { appCopy, APP_STORE_URL, PLAY_LIVE, PLAY_STORE_URL } from "~/lib/app-copy";
+import type { ShotKey } from "~/components/app/stage/screens";
 
 /**
  * Bausteine der App-Werbung (App-Seite, Startseite). Server-Komponenten, kein Script.
@@ -18,42 +9,42 @@ import {
 
 export type Shot = { key: ShotKey; base: string };
 
-/** Screenshots für eine Sprache; fehlt eine Datei, die englische, sonst gar keine. Geprüft beim Build. */
+/**
+ * Die Screenshots einer Sprache, echte Aufnahmen der App (components/app/tools/shots.mjs):
+ * `public/app/screenshots/<locale>/<key>-<Breite>.avif` in 660 und 990 px, dazu ein WebP.
+ */
 export function screenshotsFor(l: Locale): Shot[] {
-  const has = (loc: string, file: string) =>
-    existsSync(join(process.cwd(), "public", "app", "screenshots", loc, `${file}.webp`));
-  return APP_SCREENSHOTS.flatMap((s) => {
-    const loc = has(l, s.file) ? l : has("en", s.file) ? "en" : null;
-    return loc ? [{ key: s.key, base: `/app/screenshots/${loc}/${s.file}` }] : [];
-  });
+  return (["moon", "times", "dua", "qibla", "tasbih"] as const).map((key) => ({ key, base: `/app/screenshots/${l}/${key}` }));
+}
+
+/** Pixelmaße für width/height am <img> (Seitenverhältnis 1320 × 2868). */
+const SIZE = { width: 660, height: 1434 } as const;
+
+/**
+ * Ein Screenshot ohne Rahmen. `sizes`: wie breit er erscheint. `decoding="sync"`, weil WebKit ein asynchron
+ * dekodiertes Bild oft erst beim nächsten Neuzeichnen malt: das Telefon bliebe leer.
+ */
+export function ShotImage({ shot, alt, sizes, priority = false }: { shot: Shot; alt: string; sizes: string; priority?: boolean }) {
+  return (
+    <picture>
+      <source type="image/avif" srcSet={`${shot.base}-660.avif 660w, ${shot.base}-990.avif 990w`} sizes={sizes} />
+      <img
+        src={`${shot.base}-660.webp`}
+        alt={alt}
+        {...SIZE}
+        loading={priority ? "eager" : "lazy"}
+        fetchPriority={priority ? "high" : undefined}
+        decoding="sync"
+      />
+    </picture>
+  );
 }
 
 /** Ein Screenshot im schlichten Telefonrahmen (nur Linien, kein Glas). */
-export function Phone({
-  shot,
-  alt,
-  priority = false,
-  className = "",
-}: {
-  shot: Shot;
-  alt: string;
-  priority?: boolean;
-  className?: string;
-}) {
+export function Phone({ shot, alt, className = "" }: { shot: Shot; alt: string; className?: string }) {
   return (
     <div className={`lp-phone ${className}`}>
-      <picture>
-        <source type="image/avif" srcSet={`${shot.base}.avif`} />
-        <img
-          src={`${shot.base}.webp`}
-          alt={alt}
-          width={APP_SCREENSHOT_SIZE.width}
-          height={APP_SCREENSHOT_SIZE.height}
-          loading={priority ? "eager" : "lazy"}
-          fetchPriority={priority ? "high" : undefined}
-          decoding="async"
-        />
-      </picture>
+      <ShotImage shot={shot} alt={alt} sizes="(max-width: 760px) 60vw, 240px" />
     </div>
   );
 }
@@ -106,18 +97,5 @@ export function StoreButtons({ locale }: { locale: Locale }) {
         </span>
       )}
     </div>
-  );
-}
-
-/** Kleine Plakette "Data Not Collected" (Apples Etikett, in der Sprache der Seite). */
-export function NoDataBadge({ locale }: { locale: Locale }) {
-  return (
-    <p className="lp-nodata">
-      <svg aria-hidden viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M12 2.8 4.5 5.6v5.6c0 4.6 3.2 8.4 7.5 10 4.3-1.6 7.5-5.4 7.5-10V5.6z" />
-        <path d="m8.8 12 2.2 2.2 4.2-4.4" />
-      </svg>
-      {appCopy[locale].noData.label}
-    </p>
   );
 }
