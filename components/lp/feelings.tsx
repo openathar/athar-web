@@ -241,13 +241,11 @@ export function Feelings({ copy: c, locale }: { copy: EmotionCopy; locale: Local
       </div>
 
       <div className="fl-foot">
-        {DEEPER_URL && (
-          <p className="fl-deeper">
-            <a href={DEEPER_URL} className="lp-link">
-              {c.deeper} <span aria-hidden>↓</span>
-            </a>
-          </p>
-        )}
+        <p className="fl-deeper">
+          <a href={DEEPER_URL} className="lp-link">
+            {c.deeper} <span aria-hidden>↓</span>
+          </a>
+        </p>
         <p>{c.count.replace("{n}", num(FEELINGS.length))}</p>
         <p>
           {c.note} {c.ours}

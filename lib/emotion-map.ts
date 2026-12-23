@@ -192,7 +192,7 @@ export const counterpartOf = (id: string): string | null => {
  * "Emotionen" — Ahmads Reise vom Wasserspiegel in die Tiefe, nach demselben Baum. Die Seite ist noch nicht online:
  * sobald hier ihre Adresse steht, erscheint unter dem Baum der Link hinab.
  */
-export const DEEPER_URL: string | null = null;
+export const DEEPER_URL = "https://emotion.zoubicloud.com/";
 /** Die sechs Gefuehle mit eigenem Text (Reihenfolge wie in EmotionCopy.items). */
 export const TEXT_IDS = ["love", "hate", "fear", "sadness", "faith", "peace"] as const;
 

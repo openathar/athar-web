@@ -80,8 +80,8 @@ chapter names plain — no poetic metaphors). Server constants (locales,
   motion family per feeling, which is our own reading and labelled as such),
   `components/lp/feelings.tsx`, `components/light/feeling-motion.ts` (what
   light and water do per family). After changing the lists:
-  `node scripts/place-feelings.mjs`. `DEEPER_URL` stays `null` until the
-  "Emotionen" site is online; then the link under the tree appears.
+  `node scripts/place-feelings.mjs`. `DEEPER_URL` is the link under the
+  tree to emotion.zoubicloud.com (own repo `emotionen`; English only).
 - **Du'as through the day** (`components/lp/day-duas/`): texts, times and the 73
   drawn scenes come from the app and are never edited here. After a change in
   `../mobile` run `node scripts/sync-day-duas.mjs`, then
