@@ -1,3 +1,4 @@
+import type { Motion } from "./emotion-map";
 import type { Locale } from "./i18n";
 
 /**
@@ -49,6 +50,15 @@ export type EmotionCopy = {
   /** Reihenfolge: Liebe, Hass, Angst, Trauer, Vertrauen, Frieden */
   items: { name: string; body: string }[];
   alt: string;
+  /** Was Licht und Wasser tun, je Familie (lib/emotion-map.ts, Motion); fuer alle, auch ohne Bild. */
+  motions: Record<Motion, string>;
+  /** Zusatz zu `note`: die Bewegung ist unsere Deutung. */
+  ours: string;
+  search: string;
+  found: string;
+  none: string;
+  /** Link zu "Emotionen", erst sichtbar, wenn DEEPER_URL gesetzt ist. */
+  deeper: string;
 };
 
 export const lpCopy: Record<Locale, LpCopy> = {
@@ -122,7 +132,26 @@ export const lpCopy: Record<Locale, LpCopy> = {
           { name: "Trust in the unseen", body: "Faith and the feeling of safety sit in the chest, on the branches." },
           { name: "Peace", body: "Sits in the belly. When it is lost, the stomach is the first to know." },
         ],
-        alt: "A human torso with a tree inside: roots in the belly, branches in the chest and a flower at the heart",
+        alt: "An olive tree of light at the edge of still water: branches above the surface, roots below it, and a flower at the waterline",
+        motions: {
+          still: "The water goes still. The tree stands in it as in a mirror.",
+          hold: "Everything keeps its place.",
+          rise: "One light rises.",
+          open: "The lights make room and spread out.",
+          circle: "Two currents circle each other.",
+          flow: "Light runs from the roots into the branches.",
+          shake: "The lights draw together and tremble.",
+          surge: "The water surges.",
+          sink: "Leaves and lights sink slowly.",
+          close: "The lights draw in, and it grows darker.",
+          tower: "The crown stretches upward.",
+          turn: "The lights turn away from this place.",
+        },
+        ours: "How light and water move is our own reading.",
+        search: "Search a feeling",
+        found: "{n} found",
+        none: "No feeling by that name.",
+        deeper: "Dive deeper",
       },
       eyebrow: "Sadaqah Jariyah · open source",
       title: ["Leave", "your Athar."],
@@ -203,7 +232,26 @@ export const lpCopy: Record<Locale, LpCopy> = {
           { name: "Vertrauen ins Ungesehene", body: "Glaube und das Gefühl von Sicherheit sitzen in der Brust, auf den Ästen." },
           { name: "Frieden", body: "Sitzt im Bauch. Geht er verloren, merkt es der Magen zuerst." },
         ],
-        alt: "Ein menschlicher Oberkörper mit einem Baum darin: Wurzeln im Bauch, Äste in der Brust und eine Blume am Herzen",
+        alt: "Ein Ölbaum aus Licht am Rand eines stillen Wassers: Äste über der Oberfläche, Wurzeln darunter und eine Blume an der Wasserlinie",
+        motions: {
+          still: "Das Wasser wird still. Der Baum steht darin wie in einem Spiegel.",
+          hold: "Alles bleibt an seinem Platz.",
+          rise: "Ein Licht steigt auf.",
+          open: "Die Lichter machen Platz, es wird weit.",
+          circle: "Zwei Strömungen kreisen umeinander.",
+          flow: "Licht läuft von den Wurzeln in die Äste.",
+          shake: "Die Lichter rücken zusammen und zittern.",
+          surge: "Das Wasser brandet auf.",
+          sink: "Blätter und Lichter sinken langsam.",
+          close: "Die Lichter ziehen sich zurück, es wird dunkler.",
+          tower: "Die Krone reckt sich nach oben.",
+          turn: "Die Lichter wenden sich von hier ab.",
+        },
+        ours: "Wie sich Licht und Wasser bewegen, ist unsere eigene Deutung.",
+        search: "Gefühl suchen",
+        found: "{n} gefunden",
+        none: "Kein Gefühl mit diesem Namen.",
+        deeper: "Tiefer tauchen",
       },
       eyebrow: "Sadaqah Jariyah · Open Source",
       title: ["Hinterlasse", "deinen Athar."],
@@ -284,7 +332,26 @@ export const lpCopy: Record<Locale, LpCopy> = {
           { name: "الإيمان بالغيب", body: "الإيمان والشعور بالأمان في الصدر، على الأغصان." },
           { name: "السلام", body: "مكانه البطن. إذا فُقد كان البطن أول من يشعر." },
         ],
-        alt: "جسد إنسان وفي داخله شجرة: جذورها في البطن وأغصانها في الصدر وزهرة عند القلب",
+        alt: "شجرة زيتون من نور على حافة ماء ساكن: أغصانها فوق السطح وجذورها تحته، وعند خط الماء زهرة",
+        motions: {
+          still: "يسكن الماء، وتظهر الشجرة فيه كأنه مرآة.",
+          hold: "كل شيء ثابت في مكانه.",
+          rise: "نور واحد يصعد.",
+          open: "تتباعد الأنوار ويتسع المكان.",
+          circle: "تياران يدور أحدهما حول الآخر.",
+          flow: "يسري النور من الجذور إلى الأغصان.",
+          shake: "تتقارب الأنوار وترتجف.",
+          surge: "يهيج الماء ويعلو موجه.",
+          sink: "تهبط الأوراق والأنوار ببطء.",
+          close: "تنكمش الأنوار ويخفت الضوء.",
+          tower: "يمتد تاج الشجرة إلى الأعلى.",
+          turn: "تبتعد الأنوار عن هذا المكان.",
+        },
+        ours: "أما حركة النور والماء فهي تصوّرنا نحن.",
+        search: "ابحث عن شعور",
+        found: "النتائج: {n}",
+        none: "لا يوجد شعور بهذا الاسم.",
+        deeper: "انزل أعمق",
       },
       eyebrow: "صدقة جارية · مفتوح المصدر",
       title: ["اترك", "أثرك."],

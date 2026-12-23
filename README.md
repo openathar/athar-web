@@ -10,7 +10,7 @@
 The web frontend of Athar (openathar) — Next.js 15, App Router. A working
 product, not a mockup: a true-phase 3D moon, prayer times on a 3D earth, a
 tree that grows as you scroll through the chapters, an Islamic calendar, a
-Quran-and-science section, an emotion map and a developer portal — all
+Quran-and-science section, a tree of feelings and a developer portal — all
 trilingual (DE/EN/AR) with proper RTL.
 
 > No screenshots here, deliberately — the design changes weekly and stale
@@ -34,9 +34,10 @@ trilingual (DE/EN/AR) with proper RTL.
   before it ships (`data/reflections.json`, served via `/api/reflections`).
 - **Upcoming Islamic dates and tonight's sky** — Hijri date, observances,
   moon phase, all computed locally.
-- **The emotion map** — 133 feelings as branches (chest) and roots (belly),
-  after the research model of Amin Sabry. Data and layout in
-  `lib/emotion-map.ts`, component `components/lp/emotion-tree.tsx`.
+- **The tree of feelings** — 133 feelings after the research model of Amin
+  Sabry, as lights on a tree at the edge of still water: branches (chest) above
+  the surface, roots (belly) below. Data in `lib/emotion-map.ts`, component
+  `components/lp/feelings.tsx`.
 - **The developer portal (`/developers`)** — English-only reference generated
   from one spec (`lib/api-reference.ts`: index, panels, cURL/JS/Python/
   Swift/Kotlin samples, roadmap) plus a live in-browser playground for the
@@ -67,7 +68,7 @@ mirrors correctly with no special-casing.
 ## Media and licences
 
 The olive tree and the pictures on the start page are our own artwork, grown
-from geometry in `lib/light-forms.ts` and rendered live or as still images —
+from geometry in `lib/light-*.ts` and rendered live or as still images —
 see [`public/light/CREDITS.md`](public/light/CREDITS.md).
 
 ## Honest state of the calculation logic

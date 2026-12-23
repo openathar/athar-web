@@ -13,7 +13,7 @@
   isolation: isolate; /* the swarm of lights (components/light) lies at z-index -1, above this ground */
 }
 .lp-v1 { --lp-bg: #f3eee1; --lp-ink: #1c2018; --lp-mute: #5a6054; --lp-rule: #d3cab3; --lp-accent: #0d7a55; }
-.lp-v2 { --lp-bg: #0b0f17; --lp-ink: #e9e3d4; --lp-mute: #98a0b0; --lp-rule: #232c3b; --lp-accent: #d4a95f; --lp-on-accent: #11141b; }
+.lp-v2 { --lp-bg: #0b0f17; --lp-ink: #e9e3d4; --lp-mute: #98a0b0; --lp-rule: #232c3b; --lp-accent: #d4a95f; --lp-on-accent: #11141b; --lp-green: #3fa962; }
 .lp-v3 { --lp-bg: #0e2820; --lp-ink: #f1ead8; --lp-mute: #a9bbb0; --lp-rule: #28463b; --lp-accent: #d4a95f; --lp-on-accent: #0e2820; }
 
 .lp ::selection { background: var(--lp-accent); color: var(--lp-on-accent); }
@@ -126,7 +126,7 @@ html[lang="ar"] .lp-facts dt { font-family: var(--font-ar-body); text-transform:
 .lp-facts dd { margin: 0.15rem 0 0; font-size: 1.25rem; font-weight: 300; font-variant-numeric: tabular-nums; }
 .lp-facts-hijri { grid-column: 1 / -1; }
 .lp-facts-hijri dd { font-size: 1.9rem; color: var(--lp-accent); }
-@media (max-width: 900px) { .lp-hero2 { grid-template-columns: 1fr; } .lp-moon { max-height: 26rem; } }
+@media (max-width: 860px) { .lp-hero2 { grid-template-columns: minmax(0, 1fr); } .lp-moon { max-height: 26rem; } }
 
 .lp-dates { list-style: none; margin: 0; padding: 0; }
 .lp-dates li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.4fr); gap: 0.5rem 2rem; border-top: 1px solid var(--lp-rule); padding-block: 1.5rem; align-items: baseline; }
@@ -238,74 +238,6 @@ html[lang="ar"] .lp-chap-n { text-transform: none; letter-spacing: 0; font-size:
 
 
 
-/* ---------- Gefuehlsbaum im Oberkoerper ---------- */
-.lp-fm { display: grid; grid-template-columns: minmax(0, 1fr) 21rem; gap: 2rem 3rem; align-items: start; }
-@media (max-width: 1000px) { .lp-fm { grid-template-columns: 1fr; } }
-.lp-fm-figure { position: relative; }
-.lp-fm-svg { width: 100%; height: auto; display: block; overflow: visible; }
-.lp-fm-cap { position: absolute; margin: 0; color: var(--lp-mute); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; z-index: 1; }
-html[lang="ar"] .lp-fm-cap { text-transform: none; letter-spacing: 0; font-size: 0.85rem; }
-.lp-fm-cap--strong { top: 0; left: 0; } .lp-fm-cap--weak { top: 0; right: 0; text-align: right; }
-.lp-fm-cap--chest { top: 47.5%; left: 0; } .lp-fm-cap--belly { top: 52%; left: 0; }
-@media (max-width: 700px) { .lp-fm-cap--chest, .lp-fm-cap--belly { display: none; } }
-.lp-fm-diaphragm { stroke: var(--lp-rule); stroke-width: 1.5; stroke-dasharray: 3 7; }
-.lp-fm-trunk, .lp-fm-stem, .lp-fm-twig { fill: none; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
-.lp-fm-trunk { stroke: var(--lp-ink); stroke-width: 9; transition: stroke-dashoffset 1.6s cubic-bezier(.3,.6,.2,1); }
-.lp-fm-stem { stroke-width: 3.4; transition: stroke-dashoffset 1.3s cubic-bezier(.3,.6,.2,1); transition-delay: calc(0.25s + var(--i) * 0.03s); }
-.lp-fm-twig { stroke-width: 1.7; transition: stroke-dashoffset 1.2s cubic-bezier(.3,.6,.2,1), stroke 0.2s, stroke-width 0.2s, opacity 0.25s; transition-delay: calc(0.9s + var(--i) * 0.03s), 0s, 0s, 0s; }
-.lp-fm-cl.is-chest :is(.lp-fm-stem, .lp-fm-twig) { stroke: var(--lp-ink); }
-.lp-fm-cl.is-belly :is(.lp-fm-stem, .lp-fm-twig) { stroke: #8fd1b4; }
-.lp-fm[data-grown="1"] :is(.lp-fm-trunk, .lp-fm-stem, .lp-fm-twig) { stroke-dashoffset: 0; }
-.lp-fm-dot { fill: var(--lp-ink); transform-box: fill-box; transform-origin: center; transform: scale(0); transition: transform 0.5s cubic-bezier(.3,1.6,.5,1), r 0.2s; transition-delay: calc(1.9s + var(--i) * 0.03s); }
-.lp-fm-cl.is-belly .lp-fm-dot { fill: #8fd1b4; }
-.lp-fm[data-grown="1"] .lp-fm-dot { transform: scale(1); }
-.lp-fm-m.is-on .lp-fm-twig { stroke: var(--lp-accent) !important; stroke-width: 3.2; }
-.lp-fm-m.is-on .lp-fm-dot { fill: var(--lp-accent) !important; transition-delay: 0s; }
-.lp-fm[data-focus="1"] .lp-fm-m:not(.is-on) .lp-fm-twig { opacity: 0.4; }
-.lp-fm-hit { fill: transparent; cursor: pointer; }
-.lp-fm-sap { fill: none; stroke: var(--lp-accent); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 18 120; opacity: 0; animation: lp-fm-sap 5s linear infinite; }
-.lp-fm[data-grown="1"] .lp-fm-sap { opacity: 0.9; transition: opacity 1s 2s; }
-@keyframes lp-fm-sap { to { stroke-dashoffset: -138; } }
-.lp-fm-cl { transform-box: view-box; }
-.lp-fm[data-grown="1"] .lp-fm-cl { animation: lp-fm-sway 7s ease-in-out infinite alternate; animation-delay: calc(2.6s + var(--i) * -0.45s); }
-@keyframes lp-fm-sway { from { transform: rotate(-0.7deg); } to { transform: rotate(0.7deg); } }
-.lp-fm-label { font-size: 21px; fill: var(--lp-ink); paint-order: stroke; stroke: var(--lp-bg); stroke-width: 6px; stroke-linejoin: round; pointer-events: none; }
-html[lang="ar"] .lp-fm-label { font-size: 24px; }
-.lp-fm-label.is-belly { fill: #bfe8d4; }
-.lp-fm-label.is-on { fill: var(--lp-accent); font-weight: 700; font-size: 25px; }
-.lp-fm-flower ellipse { fill: var(--lp-accent); fill-opacity: 0.2; stroke: var(--lp-accent); stroke-width: 1.4; }
-.lp-fm-core { fill: var(--lp-accent); }
-.lp-fm-navel { fill: var(--lp-ink); opacity: 0; transition: opacity 1s 1.5s; }
-.lp-fm[data-grown="1"] .lp-fm-navel { opacity: 1; }
-.lp-fm-flower { opacity: 0; transform-box: fill-box; transform-origin: center; transition: opacity 1.2s ease 1.2s; }
-.lp-fm[data-grown="1"] .lp-fm-flower { opacity: 1; }
-.lp-fm-spin { transform-box: fill-box; transform-origin: center; animation: lp-fm-turn 60s linear infinite, lp-fm-beat 3.2s ease-in-out infinite; }
-@keyframes lp-fm-turn { to { transform: rotate(360deg); } }
-@keyframes lp-fm-beat { 0%, 100% { scale: 1; } 12% { scale: 1.09; } 24% { scale: 1; } }
-@media (prefers-reduced-motion: reduce) { .lp-fm-spin, .lp-fm-sap, .lp-fm-cl { animation: none !important; } .lp-fm * { transition: none !important; } .lp-fm-dot { transform: scale(1); } }
-.lp-fm-side { position: sticky; top: 2rem; display: flex; flex-direction: column; gap: 1.5rem; }
-@media (max-width: 1000px) { .lp-fm-side { position: static; } }
-.lp-fm-panel { min-height: 13rem; display: flex; flex-direction: column; align-items: flex-start; gap: 0.7rem; }
-.lp-fm-panel h3 { font-size: clamp(1.9rem, 3.6vw, 2.7rem); font-weight: 300; letter-spacing: -0.03em; line-height: 1.1; }
-html[lang="ar"] .lp-fm-panel h3 { font-weight: 700; letter-spacing: 0; }
-.lp-fm-panel p { margin: 0; font-size: 1.1rem; color: var(--lp-mute); max-width: 26rem; }
-.lp-fm-panel .lp-eyebrow { margin: 0; font-size: 0.7rem; }
-.lp-fm-ar { font-size: 1.7rem !important; color: var(--lp-ink) !important; }
-.lp-fm-count { margin: 0; color: var(--lp-mute); font-size: 0.85rem; max-width: 22rem; }
-.lp-fm-all summary { cursor: pointer; color: var(--lp-accent); font-size: 0.8rem; }
-.lp-fm-all-h { margin: 1.2rem 0 0.5rem; color: var(--lp-mute); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; }
-.lp-fm-all ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.35rem; }
-.lp-fm-all button { all: unset; cursor: pointer; font-size: 0.85rem; padding: 0.2rem 0.55rem; border: 1px solid var(--lp-rule); border-radius: 999px; color: var(--lp-ink); }
-.lp-fm-all button:hover, .lp-fm-all button.is-on { border-color: var(--lp-accent); color: var(--lp-accent); }
-.lp-fm-all button:focus-visible { outline: 2px solid var(--lp-accent); outline-offset: 2px; }
-.lp-fm-panel .lp-link { all: unset; cursor: pointer; font-weight: 600; border-bottom: 1px solid var(--lp-accent); padding-bottom: 2px; }
-.lp-fm-panel .lp-link:hover { color: var(--lp-accent); }
-.lp-fm-hint { font-size: 1.15rem; }
-.lp-emo-intro { display: grid; gap: 1rem; margin-bottom: 2.5rem; max-width: 40rem; }
-.lp-emo-intro .lp-lead { margin: 0; color: var(--lp-mute); }
-.lp-emo-note { margin: 2rem 0 0; color: var(--lp-mute); font-size: 0.85rem; display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
-.lp-emo-note a { border-bottom: 1px solid var(--lp-accent); }
-
 /* Randnotiz statt grossem Versprechen-Block */
 .lp-aside { margin-top: 2.5rem; max-width: 24rem; padding-inline-start: 1rem; border-inline-start: 2px solid var(--lp-accent); display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.9rem; color: var(--lp-mute); }
 .lp-aside p { margin: 0; font-size: 0.9rem; line-height: 1.6; }
@@ -336,20 +268,6 @@ html[lang="ar"] .lp-aside-title { text-transform: none; letter-spacing: 0; font-
 @media (min-width: 1024px) { .dev-tree { display: block; position: absolute; right: 0; top: 50%; width: 22rem; transform: translateY(-50%); pointer-events: none; } }
 
 .lp-nav-link { font-size: 0.9rem; color: var(--lp-mute); transition: color .15s; } .lp-nav-link:hover { color: var(--lp-ink); } html[lang="ar"] .lp-nav-link { font-size: 1rem; }
-
-.lp-fm > * { min-width: 0; }
-.lp-fm-panel, .lp-fm-panel * { overflow-wrap: anywhere; }
-.lp-fm-hit { r: 22px; }
-@media (max-width: 700px) {
-  .lp-fm-label { font-size: 40px; stroke-width: 10px; }
-  html[lang="ar"] .lp-fm-label { font-size: 44px; }
-  .lp-fm-label.is-on { font-size: 46px; }
-  .lp-fm-label.is-base { display: none; }
-  .lp-fm-hit { r: 34px; }
-  .lp-fm-dot { r: 6px; }
-}
-.lp-fm-side, .lp-fm-panel { width: 100%; max-width: 100%; }
-.lp-fm-panel p { max-width: min(26rem, 100%); }
 
 /* ---------- Du'a des Tages ---------- */
 .lp-dua { margin: 0; text-align: center; }
@@ -387,23 +305,36 @@ html[lang=ar] .lp-mymoon-label { text-transform: none; letter-spacing: 0; font-s
 .lp-count-wrap { margin: 1.25rem 0 0; color: var(--lp-mute); font-size: .9rem; }
 .lp-count { color: var(--lp-accent); }
 
-/* ---------- Ramadan kommt (Hero) ---------- */
-.lp-rsoon { display: flex; gap: 1rem; align-items: flex-start; margin: 2rem 0 0; padding: 1rem 1.25rem; max-width: 34rem; border: 1px solid color-mix(in srgb, var(--lp-accent) 40%, transparent); border-radius: 1rem; background: color-mix(in srgb, var(--lp-accent) 6%, transparent); }
-p.lp-rsoon { display: block; }
-/* Laterne: die Szene der App (lantern.tsx, WebGL), quadratisch neben dem Countdown. Die Hintergrundfarbe
-   ist die der Putzwand im Dunkeln, sichtbar bis der erste Frame steht oder wenn WebGL fehlt. */
-.lp-rsoon { flex-wrap: wrap; }
-.lp-rsoon > div { flex: 1 1 15rem; min-width: 0; }
-.lp-lantern { flex: 0 0 auto; display: block; width: 10.5rem; aspect-ratio: 1; border-radius: .75rem; background: #0b0806; }
-@media (max-width: 480px) { .lp-lantern { width: 100%; max-width: 18rem; } }
-.lp-rsoon-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 0.75rem; margin: 0 0 0.4rem; font-size: clamp(1.15rem, 1.8vw, 1.35rem); color: var(--lp-ink); }
-.lp-rsoon-eyebrow { color: var(--lp-accent); text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.75rem; }
-html[lang="ar"] .lp-rsoon-eyebrow { text-transform: none; letter-spacing: 0; font-size: 0.9rem; }
-.lp-rsoon-count { color: var(--lp-accent); }
-.lp-rsoon-dates { list-style: none; margin: 0 0 0.75rem; padding: 0; color: var(--lp-mute); font-size: 0.9rem; line-height: 1.55; }
+/* ---------- Ramadan kommt (Hero): Zeilen ohne Kasten, das Licht kommt von der Laterne daneben ---------- */
+.lp-rsoon { margin: 2.75rem 0 0; padding-block-start: 1.4rem; max-width: 27rem; border-block-start: 1px solid var(--lp-rule); }
+.lp-rsoon .lp-eyebrow { margin: 0 0 0.35rem; }
+.lp-rsoon-big { margin: 0; font-size: clamp(2.1rem, 3.4vw, 3rem); font-weight: 200; letter-spacing: -0.03em; line-height: 1.1; color: var(--lp-accent); }
+html[lang="ar"] .lp-rsoon-big { font-weight: 400; letter-spacing: 0; line-height: 1.5; }
+.lp-rsoon-dates { list-style: none; margin: 0.8rem 0 0; padding: 0; color: var(--lp-mute); font-size: 0.9rem; line-height: 1.55; }
 .lp-rsoon-dates li + li { margin-block-start: 0.2rem; }
 html[lang="ar"] .lp-rsoon-dates { line-height: 1.9; }
-.lp-rsoon .lp-link { font-size: 0.95rem; }
+.lp-rsoon-more { margin: 1rem 0 0; font-size: 0.95rem; }
+
+/* ---------- Hero mit Laterne: sie haengt gross zwischen Text und Mond, der Mond rueckt nach hinten ---------- */
+.lp-hero2 { position: relative; }
+.lp-lamp { display: none; position: absolute; z-index: -1; inset-block-start: 1.25rem; inset-inline-start: 61%; width: clamp(9.5rem, 17vw, 16.5rem); aspect-ratio: 0.82 / 2; translate: -50% 0; pointer-events: none; }
+[dir="rtl"] .lp-lamp { translate: 50% 0; }
+.lp-hero2[data-lantern] .lp-lamp { display: block; }
+/* Das Bild zeigt die Laterne samt geworfenem Licht: dreimal so breit wie sie, unten ein Rand; zum Text hin ausgeblendet. */
+.lp-lamp img { display: none; position: absolute; inset-inline-start: -100%; inset-block-end: -7%; width: 300%; max-width: none; height: auto; clip-path: inset(0 0 4% 0); -webkit-mask-image: linear-gradient(to right, transparent 26%, #000 34%); mask-image: linear-gradient(to right, transparent 26%, #000 34%); }
+[dir="rtl"] .lp-lamp img { -webkit-mask-image: linear-gradient(to left, transparent 26%, #000 34%); mask-image: linear-gradient(to left, transparent 26%, #000 34%); }
+.lp[data-swarm="off"] .lp-lamp img { display: block; }
+/* Der Mond liegt hinter dem Schwarm (z-index -1), die Laterne davor. */
+.lp-hero2[data-lantern] .lp-scene { position: relative; z-index: -2; overflow: visible; -webkit-mask-image: none; mask-image: none; background: none; }
+.lp-hero2[data-lantern] .lp-scene .lp-moon { inset-block-start: 3%; inset-inline: auto -17%; width: 68%; }
+@media (max-width: 860px) {
+  .lp-hero2[data-lantern] { padding-block-start: 0; row-gap: 1.5rem; }
+  .lp-hero2[data-lantern] .lp-hero2-moon { display: contents; }
+  .lp-hero2[data-lantern] .lp-scene { order: -1; aspect-ratio: auto; height: 22.5rem; }
+  .lp-hero2[data-lantern] .lp-scene .lp-moon { inset-block-start: 6%; inset-inline: auto -5%; width: 13rem; }
+  .lp-lamp { inset-block-start: 0; inset-inline-start: 37%; width: 9.25rem; }
+}
+
 .lp-dua-share { margin: 1.25rem 0 0; }
 .lp-share { all: unset; cursor: pointer; font-weight: 600; border-bottom: 1px solid var(--lp-accent); padding-bottom: 2px; color: inherit; }
 .lp-share:hover { color: var(--lp-accent); }
@@ -492,7 +423,7 @@ html[lang=ar] .lp-blog-item p { line-height: 2; }
 
 /* ---------- App: Kopfzeilen-Aufruf (alle Seiten) ---------- */
 .lp-nav-link[aria-current="page"] { color: var(--lp-ink); box-shadow: inset 0 -1px 0 var(--lp-accent); padding-bottom: 0.2rem; }
-.lp-nav-cta { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.4rem 0.95rem; border: 1px solid var(--lp-accent); border-radius: 999px; color: var(--lp-accent) !important; font-size: 0.9rem; font-weight: 600; white-space: nowrap; transition: background-color 0.18s ease, color 0.18s ease; }
+.lp-nav-cta { background: var(--lp-bg); display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.4rem 0.95rem; border: 1px solid var(--lp-accent); border-radius: 999px; color: var(--lp-accent) !important; font-size: 0.9rem; font-weight: 600; white-space: nowrap; transition: background-color 0.18s ease, color 0.18s ease; }
 .lp-nav-cta:hover, .lp-nav-cta[aria-current="page"] { background: var(--lp-accent); color: var(--lp-on-accent) !important; }
 .lp-nav-cta svg { flex: none; }
 .lp-nav-cta .lp-short { display: none; }

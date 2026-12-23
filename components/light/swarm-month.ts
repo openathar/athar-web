@@ -14,7 +14,7 @@ export function startMonthSwarm(host: HTMLElement, arc: HTMLElement, rtl: boolea
   const canvas = document.createElement("canvas");
   const small = window.matchMedia("(max-width: 860px)").matches;
   const count = small ? 2600 : 5200;
-  const engine = LightEngine.create(canvas, count, 2);
+  const engine = LightEngine.create(canvas, count, 2, false);
   if (!engine) return null;
 
   let width = 1;

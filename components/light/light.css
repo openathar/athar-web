@@ -13,13 +13,87 @@
 .light-form img { display: block; width: 100%; height: auto; }
 .lp[data-swarm="on"] .light-still { display: none; }
 
-/* Sparks shine through the dark wall around the lantern, and behind the moon. */
-.lp[data-swarm] .lp-lantern { mix-blend-mode: screen; }
+/* The lights shine on behind the moon. */
 .lp[data-swarm] .lp-scene { background: none; }
 
 .light-girih { height: clamp(20rem, 62vh, 36rem); margin-block: clamp(2rem, 5vw, 4rem) clamp(1.5rem, 4vw, 3rem); overflow: clip; }
 .light-girih svg { display: block; width: 100%; height: 100%; fill: none; stroke: var(--lp-accent); stroke-width: 1; opacity: 0.55; -webkit-mask-image: radial-gradient(closest-side, #000 40%, transparent 100%); mask-image: radial-gradient(closest-side, #000 40%, transparent 100%); }
 .light-girih path { vector-effect: non-scaling-stroke; }
 .lp[data-swarm="on"] .light-girih svg { opacity: 0.2; }
+
+/* ---------- Feelings: the tree at the waterline (feelings.tsx) ---------- */
+.fl-sec { padding-block-start: clamp(2rem, 5vw, 4rem); }
+.fl-head { max-width: 40rem; }
+.fl-head .title-l { margin-block-end: 1.25rem; }
+.fl-head .lp-lead { color: var(--lp-mute); margin: 0; }
+.fl { position: relative; margin-block-start: clamp(1rem, 3vw, 2rem); }
+/* Height = STAGE.up + STAGE.down + 2 × 0.03 of the width (lib/emotion-map.ts). */
+.fl-stage { position: relative; width: min(100%, 122svh); margin-inline: auto; aspect-ratio: 1 / 0.8; touch-action: pan-y; -webkit-tap-highlight-color: transparent; }
+.fl-stage picture, .fl-stage img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.fl-dot, .fl-name { position: absolute; inset-block-start: var(--wy); inset-inline-start: calc(50% + var(--wx) * 100%); }
+.fl-dot { width: 0.4rem; height: 0.4rem; translate: -50% -50%; border-radius: 50%; background: var(--lp-accent); }
+.fl-dot.is-belly { background: var(--lp-green); }
+.fl-dot.is-on { background: var(--lp-ink); outline: 2px solid var(--lp-accent); outline-offset: 3px; }
+/* The name sits above its light in the air and below it in the water, and leans inward near the edges. */
+.fl-name { pointer-events: none; padding-inline: 0.15rem; white-space: nowrap; font-size: 0.85rem; line-height: 1.2; color: var(--lp-mute); translate: calc(-50% - var(--wx) * 96%) calc(-100% - 0.55rem); text-shadow: 0 0 0.35rem var(--lp-bg), 0 0 0.35rem var(--lp-bg), 0 0 0.7rem var(--lp-bg), 0 0 0.7rem var(--lp-bg); transition: color 0.3s ease, opacity 0.5s ease; }
+.fl-name.is-belly { translate: calc(-50% - var(--wx) * 170%) 0.55rem; }
+html[lang="ar"] .fl-name { font-size: 1rem; }
+.fl-name.is-back { opacity: 0; }
+.fl-name.is-hover, .fl-name.is-pair { color: var(--lp-ink); z-index: 1; }
+.fl-name.is-on { color: var(--lp-accent); font-size: 1.25rem; font-weight: 600; z-index: 2; }
+html[lang="ar"] .fl-name.is-on { font-size: 1.4rem; font-weight: 700; }
+
+.fl-panel { position: absolute; inset-block-start: 58%; inset-inline-start: 0; width: 15.5rem; display: flex; flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+.fl-panel p { margin: 0; color: var(--lp-mute); font-size: 0.95rem; line-height: 1.55; }
+.fl-panel .lp-eyebrow { color: var(--lp-accent); font-size: 0.68rem; line-height: 1.6; }
+html[lang="ar"] .fl-panel .lp-eyebrow { font-size: 0.85rem; }
+.fl-panel h3 { font-size: clamp(1.8rem, 2.6vw, 2.4rem); font-weight: 300; letter-spacing: -0.03em; line-height: 1.12; overflow-wrap: anywhere; }
+html[lang="ar"] .fl-panel h3 { font-weight: 700; letter-spacing: 0; line-height: 1.4; }
+.fl-panel .fl-ar { font-size: 1.5rem; line-height: 1.7; color: var(--lp-ink); }
+.fl-panel .fl-moves { color: var(--lp-ink); }
+.fl-pair { all: unset; cursor: pointer; font-weight: 600; border-block-end: 1px solid var(--lp-accent); padding-block-end: 2px; }
+.fl-pair:hover { color: var(--lp-accent); }
+.fl-pair:focus-visible { outline: 2px solid var(--lp-accent); outline-offset: 4px; }
+
+.fl-find { position: absolute; inset-block-start: 58%; inset-inline-end: 0; width: 14.5rem; }
+.fl-search span { display: block; margin-block-end: 0.5rem; color: var(--lp-accent); font-size: 0.75rem; }
+html[lang="ar"] .fl-search span { font-size: 0.9rem; }
+.fl-search input { width: 100%; background: transparent; color: var(--lp-ink); border: 0; border-block-end: 1px solid var(--lp-mute); border-radius: 0; padding: 0.4rem 0; font: inherit; }
+.fl-search input::placeholder { color: var(--lp-mute); }
+.fl-search input:focus-visible { outline: 2px solid var(--lp-accent); outline-offset: 4px; }
+.fl-list { margin-block-start: 0.75rem; max-height: 13rem; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--lp-rule) transparent; }
+.fl-list p { margin: 0.75rem 0 0.25rem; color: var(--lp-mute); font-size: 0.7rem; }
+.fl-list .fl-none { font-size: 0.95rem; }
+.fl-list ul { list-style: none; margin: 0; padding: 0; }
+.fl-list button { all: unset; box-sizing: border-box; display: flex; align-items: center; gap: 0.6rem; width: 100%; padding: 0.3rem 0.25rem; cursor: pointer; color: var(--lp-ink); font-size: 0.95rem; line-height: 1.35; }
+.fl-list button::before { content: ""; flex: none; width: 0.35rem; height: 0.35rem; border-radius: 50%; background: var(--lp-accent); }
+.fl-list .is-belly button::before { background: var(--lp-green); }
+.fl-list button:hover, .fl-list button[aria-pressed="true"] { color: var(--lp-accent); }
+.fl-list button:focus-visible { outline: 2px solid var(--lp-accent); outline-offset: -2px; }
+
+.fl-foot { margin-block-start: 2.5rem; display: flex; flex-wrap: wrap; gap: 0.35rem 1.75rem; color: var(--lp-mute); font-size: 0.85rem; }
+.fl-foot p { margin: 0; }
+.fl-foot a:not(.lp-link) { border-block-end: 1px solid var(--lp-accent); }
+.fl-foot .fl-deeper { flex-basis: 100%; margin-block-end: 1.5rem; text-align: center; font-size: 1.15rem; color: var(--lp-ink); }
+
+@media (max-width: 860px) {
+  .fl-stage { width: 100%; aspect-ratio: 1 / 2.09; }
+  .fl-dot, .fl-name { inset-block-start: var(--ty); inset-inline-start: calc(50% + var(--tx) * 100%); }
+  .fl-name { translate: calc(-50% - var(--tx) * 96%) calc(-100% - 0.6rem); }
+  .fl-name.is-belly { translate: calc(-50% - var(--tx) * 96%) 0.6rem; }
+  .fl-name.is-extra { display: none; }
+  .fl-panel, .fl-find { position: static; width: auto; }
+  .fl-panel { min-height: 15rem; margin-block-start: 0.5rem; }
+  .fl-find { margin-block-start: 2rem; }
+  .fl-list { max-height: 17rem; border-block-end: 1px solid var(--lp-rule); }
+  .fl-list button { padding-block: 0.55rem; }
+}
+@media (min-width: 861px) and (max-width: 1100px) {
+  /* Too narrow for texts beside the roots: they go below, side by side. */
+  .fl { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 3rem; }
+  .fl-stage, .fl-foot { grid-column: 1 / -1; }
+  .fl-stage { width: 100%; }
+  .fl-panel, .fl-find { position: static; width: auto; }
+}
 
 @media print { .light-sky, .light-girih { display: none; } }

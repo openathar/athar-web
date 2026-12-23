@@ -6,16 +6,19 @@ leiten ebenfalls auf `/`. Live auf openathar.org.
 
 - Seite: `app/[locale]/page.tsx`. Komponenten: `components/lp/`
   (`shell`, `tree-grow`, `olive-tree`, `moon-stage`, `moon-faces`,
-  `emotion-tree`). Styles: `components/lp/lp.css` (Palette `.lp-v2`, eine
+  `feelings`). Styles: `components/lp/lp.css` (Palette `.lp-v2`, eine
   Akzentvariable `--lp-accent`).
 - Texte von Hand je Sprache: `lib/landing-copy.ts` (Inhalte), `lib/lp-copy.ts`
-  (Kapitel, Gefühle-Karte). Kapitelnamen sachlich halten (Rechnen,
+  (Kapitel, Gefühle). Kapitelnamen sachlich halten (Rechnen,
   Funktionen, Idee, Kalender, API, Mitmachen).
 - Baum und Kapitelbilder: eigener Lichterschwarm (`components/light/`, Formen in
   `lib/light-forms.ts`), Standbilder aus `scripts/render-light.mjs`. Die
   Template-Medien mit ungeklärter Lizenz sind entfernt.
 - Datum ausprobieren: `?ramadan=JJJJ-MM-TT`, nur im Entwicklungs-Build.
-- Gefühle-Karte: 133 Gefühle nach Amin Sabry, `lib/emotion-map.ts`.
+- Gefühle: 133 nach Amin Sabry (`lib/emotion-map.ts`), Baum an der Wasserlinie
+  (`components/lp/feelings.tsx`), Bewegung je Familie (`feeling-motion.ts`).
+- Laterne: eigene Geometrie und eigener Shader der Website (`lantern-pass.ts`),
+  nicht mehr die Kopie aus der App.
 - Developer-Portal: gleiche Optik (`.dev-lp`), Link im Header der Startseite;
   Referenz aus `lib/api-reference.ts`.
 - Falle: Server-Konstanten nie in eine `"use client"`-Datei (RSC).

@@ -25,7 +25,7 @@ import { YourMoon } from "~/components/lp/your-moon";
 import { PrayerCountdown } from "~/components/lp/prayer-countdown";
 import { RamadanSoon } from "~/components/lp/ramadan-soon";
 import { ramadanMoment } from "~/lib/ramadan-soon";
-import { EmotionTree } from "~/components/lp/emotion-tree";
+import { Feelings } from "~/components/lp/feelings";
 import { Girih } from "~/components/light/girih";
 import { HomeLight } from "~/components/light/home-light";
 import { LightForm } from "~/components/light/light-form";
@@ -88,8 +88,12 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       {/* ---------- Ein Licht wandert durch die Seite: Laterne, Mond, Baum, Muster ---------- */}
       <HomeLight />
 
-      {/* ---------- Hero: der Mond von heute ---------- */}
-      <section className="lp-wrap lp-hero2">
+      {/* ---------- Hero: die Laterne vor dem Mond von heute ---------- */}
+      <section className="lp-wrap lp-hero2" data-lantern={moment ? "on" : undefined}>
+        {/* Hier haengt die Laterne (components/light); das Bild zeigt sie ohne WebGL. */}
+        <div className="lp-lamp" data-light="lamp" aria-hidden>
+          <img src="/light/lantern.webp" alt="" width={900} height={944} loading="lazy" decoding="async" />
+        </div>
         <div className="lp-hero2-text">
           <p className="lp-eyebrow mono">{c.hero.eyebrow}</p>
           <h1 className="title-xl">
@@ -299,20 +303,14 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       {/* ---------- Uebergang: die Lichter zeichnen ein achtzaehliges Muster ---------- */}
       <Girih />
 
-      {/* ---------- Gefuehle als Baum ---------- */}
-      <section className="lp-wrap lp-emo-sec">
-        <div className="lp-emo-intro">
+      {/* ---------- Gefuehle: der Baum an der Wasserlinie ---------- */}
+      <section className="lp-wrap fl-sec" aria-labelledby="fl-title">
+        <div className="fl-head">
           <p className="lp-eyebrow mono">{p.v3.emotions.eyebrow}</p>
-          <h2 className="title-l">{p.v3.emotions.title}</h2>
+          <h2 className="title-l" id="fl-title">{p.v3.emotions.title}</h2>
           <p className="lp-lead">{p.v3.emotions.lead}</p>
         </div>
-        <EmotionTree copy={p.v3.emotions} rtl={l === "ar"} locale={l} />
-        <p className="lp-emo-note">
-          <span>{p.v3.emotions.note}</span>
-          <a href={p.v3.emotions.sourceUrl} rel="noopener">
-            {p.v3.emotions.source}
-          </a>
-        </p>
+        <Feelings copy={p.v3.emotions} locale={l} />
       </section>
 
       {/* ---------- Die App ---------- */}

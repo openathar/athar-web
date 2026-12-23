@@ -1,4 +1,9 @@
-import type { Form } from "~/lib/light-forms";
+import type { Form } from "~/lib/light-kit";
+import { BackdropPass, type Backdrop } from "./backdrop-pass";
+import type { Feel } from "./feeling-motion";
+import { ZONES, ZONE_GLSL, link, uniforms } from "./gl";
+import { COLOURS, LAMP, SURFACE } from "./glsl";
+import { LanternPass, type Lamp } from "./lantern-pass";
 
 /**
  * The swarm: a few thousand soft lights, drawn as points with WebGL 2. Every form lives in one float texture;
@@ -21,6 +26,10 @@ export enum Mode {
   Sky = 3,
   /** The days of the month: like Form, with a flame's flicker; `grow` is today's number. */
   Day = 4,
+  /** The lantern, hanging (LAMP in glsl.ts). */
+  Lamp = 5,
+  /** The tree at the waterline, moved by a feeling (feeling-motion.ts); kinds: lib/light-water.ts. */
+  Water = 6,
 }
 
 export type Target = {
@@ -40,7 +49,7 @@ export type Target = {
 };
 
 export type Group = { first: number; count: number; from: Target; to: Target; mix: number };
-export type Zone = { x: number; y: number; w: number; h: number; keep: number; feather: number };
+export type Zone = { x: number; y: number; w: number; h: number; keep: number; feather: number; /** What stays of the broad light behind (backdrop). */ behind?: number };
 
 export type Scene = {
   time: number;
@@ -59,10 +68,14 @@ export type Scene = {
   dot: number;
   /** One slow wave of light over the days of the month, 0 → 1. */
   kindle: number;
+  /** Behind the lights: the thrown pattern or the water. */
+  backdrop?: Backdrop;
+  /** The solid lantern. */
+  lamp?: Lamp;
+  feeling?: { feel: Feel; /** Phase of the waves. */ phase: number; at: [number, number]; to: [number, number]; /** Middle of the movement; follows `at` softly. */ centre: [number, number]; /** 0–1: a feeling is chosen; the line to its counterpart. */ chosen: number; thread: number; hover: [number, number] };
 };
 
 const WIDTH = 512;
-const ZONES = 14;
 
 const VERTEX = `#version 300 es
 precision highp float;
@@ -79,15 +92,19 @@ uniform vec2 lookA, lookB;   // level, share
 uniform vec4 river;          // lantern x, y, moon x, y
 uniform vec2 moon;           // radius, has lantern
 uniform vec3 pointer;
-uniform vec4 zone[${ZONES}];
-uniform vec2 zoneLook[${ZONES}]; // keep, feather
-uniform int zones;
+uniform vec4 feelA, feelB, feelC; // wave, chop, mirror, swirl; pull, shake, drift, lean; lift, rise, flow, glow
+uniform vec4 pair;                // the chosen place and its counterpart, in units
+uniform vec2 centre;              // where the movement has its middle; follows the chosen place softly
+uniform vec4 choice;              // chosen, thread, hovered place
+uniform float phase;
 out vec4 vColor;
 out vec3 vShape; // cos, sin, stretch
 
 const float TAU = 6.2831853;
-const vec3 INK = vec3(0.914, 0.890, 0.831);
-const vec3 GOLD = vec3(0.831, 0.663, 0.373);
+${COLOURS}
+${LAMP}
+${SURFACE}
+${ZONE_GLSL}
 
 float ease(float x) { x = clamp(x, 0.0, 1.0); return x * x * (3.0 - 2.0 * x); }
 /** Slow, divergence-free wander, in units of its amplitude. */
@@ -105,7 +122,7 @@ Spot formed(int f, vec4 place, int m, int id) {
   Spot s;
   float look = b.w;
   s.size = floor(look) / 32.0;
-  s.tint = fract(look) / 0.96;
+  s.tint = fract(look) / 0.48;
   float c = cos(place.w), n = sin(place.w);
   vec3 p = vec3(a.x * c + a.z * n, a.y, a.z * c - a.x * n);
   vec3 d = vec3(b.x * c + b.z * n, b.y, b.z * c - b.x * n);
@@ -150,6 +167,109 @@ Spot formed(int f, vec4 place, int m, int id) {
     p.xy += b.xy / max(length(b.xy), 1e-4) * (0.02 * wave + 0.11 * open * open) * seed.w;
     s.light *= 1.0 + 1.1 * wave + 0.35 * open;
     s.size *= 1.0 + 0.15 * max(wave, open);
+  } else if (m == 5) {
+    vec3 w = hang(a.xyz);
+    vec3 dir = lampTurn * b.xyz;
+    s.at = onScreen(w);
+    s.dir = vec2(dir.x, -dir.y) / max(length(dir.xy), 1e-4);
+    s.stretch = 1.0 + (full - 1.0) * length(dir.xy) / full;
+    s.light = clamp(0.62 + w.z * 1.6, 0.10, 1.25) * (0.8 + 0.3 * sin(time * (0.8 + seed.x) + seed.y * TAU));
+    return s;
+  } else if (m == 6) {
+    float kind = floor(a.w);
+    float own = fract(a.w);
+    float wave = feelA.x, chop = feelA.y, pull = feelB.x, drift = feelB.z;
+    vec2 c0 = centre;
+    bool loose_ = kind == 4.0;
+    float above = step(0.0, a.y);
+    s.light *= 0.86 + 0.24 * sin(time * (0.5 + seed.x) + seed.y * TAU);
+    if (kind == 7.0) {
+      // The thread to the counterpart goes through the heart and the water; with hope it is one light that climbs.
+      float t = fract(own + time * 0.045);
+      // Two arcs that meet upright in the flower at (0, 0).
+      vec2 end = t < 0.5 ? pair.xy : pair.zw;
+      float u = abs(t - 0.5) * 2.0;
+      vec2 line = u * u * end + 2.0 * u * (1.0 - u) * vec2(0.0, end.y * 0.55);
+      line += wander(line * 9.0 + seed.xy * 0.7, time * 0.5) * 0.004;
+      float climb = fract(time * 0.07);
+      float tail = own * 0.22;
+      float at = max(0.0, climb * 1.25 - tail);
+      vec2 up = vec2(pair.x + 0.012 * sin(at * 9.0 + time * 0.2) * at * 3.0 + (seed.x - 0.5) * 0.004 * (1.0 + tail * 20.0), pair.y + at * 0.62);
+      float threadOn = choice.y * smoothstep(0.0, 0.06, t) * smoothstep(1.0, 0.94, t);
+      float riseOn = feelC.y * step(tail, climb * 1.25) * exp(-tail * 13.0) * smoothstep(1.0, 0.82, climb) * step(seed.w, 0.55);
+      p.xy = mix(line, up, step(threadOn, riseOn));
+      s.light = max(threadOn * 0.95, riseOn * 1.7);
+      s.size *= riseOn > threadOn ? 1.6 : 1.0;
+    } else if (kind == 6.0) {
+      // Reflection: whole in still water, torn into strokes by the waves.
+      float torn = 1.0 - feelA.z;
+      p.x += (0.003 + 0.05 * torn) * sin(p.y * 190.0 + phase * 1.7) * (0.4 - p.y);
+      p.y += surface(p.x, time, wave, phase);
+      s.light *= 1.5 * feelA.z * feelA.z * smoothstep(-0.42, 0.0, a.y);
+      s.dir = normalize(mix(vec2(1.0, 0.0), s.dir, feelA.z));
+    } else if (kind == 3.0) {
+      p.y += surface(p.x, time, wave, phase);
+      s.light *= 0.55 + 0.55 * sin(p.x * 60.0 + phase + own * TAU) + 0.35 * min(wave, 1.0);
+    } else {
+      // Crown and roots: held at the trunk, free at the tips.
+      float free_ = min(1.0, length(p.xy) * 2.2);
+      float air = above * p.y;
+      p.x += air * air * 0.05 * sin(time * 0.5 + p.x * 3.0) * (1.0 + wave * 0.8) + air * 0.006 * sin(time * 1.6 + p.x * 23.0);
+      p.x += (1.0 - above) * p.y * 0.05 * sin(time * 0.35 + p.y * 9.0) * (1.0 + wave * 0.5);
+      p.y += (1.0 - above) * surface(p.x, time, wave * 0.35, phase);
+      p.y *= 1.0 + 0.17 * feelC.x * above * free_;
+      p.x *= 1.0 - 0.10 * feelC.x * above * free_;
+      vec2 from = p.xy - c0;
+      float close_ = exp(-dot(from, from) * 9.0);
+      p.xy -= from * pull * (0.10 + 0.16 * close_) * free_;
+      p.xy += normalize(from + 1e-4) * feelB.w * 0.055 * close_ * free_;
+      p.xy += feelB.y * 0.0042 * vec2(sin(time * 37.0 + seed.x * 60.0), cos(time * 41.0 + seed.y * 60.0)) * (0.4 + free_);
+      if (kind == 1.0 && seed.w > 0.62 && drift < 0.0) {
+        // Leaves let go, fall and go on sinking under the surface.
+        float t = fract(seed.x + time * 0.035 * (0.6 + 0.8 * seed.y));
+        float go = -drift;
+        p.y -= go * t * (p.y + 0.30);
+        p.x += go * t * 0.05 * sin(t * 14.0 + seed.z * TAU);
+        s.light *= mix(1.0, sin(t * 3.14159) * 1.5, go);
+      }
+      float run = fract(length(p.xy) * (above > 0.5 ? 1.0 : -1.0) * 1.6 - time * 0.22 + 0.05 * seed.x);
+      s.light *= 1.0 + feelC.z * (2.2 * exp(-pow((run - 0.5) * 7.0, 2.0)) - 0.25);
+      if (kind == 5.0) {
+        // A feeling's own light.
+        vec2 rest = vec2(a.x, a.y);
+        float me = choice.x * step(distance(rest, pair.xy), 0.016 + 0.004 * step(1.0, abs(pair.y) * 2.0));
+        float other = choice.x * choice.y * step(distance(rest, pair.zw), 0.016);
+        float near = step(distance(rest, choice.zw), 0.016);
+        float strong = max(me, max(other * 0.8, near * 0.7));
+        s.light = (0.75 + 0.35 * sin(time * (0.6 + own * 3.0) + own * 40.0)) * mix(1.0, 1.7, strong) * mix(1.0, 0.75, choice.x * (1.0 - strong));
+        s.size *= 1.0 + 1.1 * strong;
+        p.xy = mix(p.xy, a.xy, 0.9); // it stays where its name stands
+      } else {
+        s.light *= mix(1.0, 0.62 + 0.75 * close_, choice.x * 0.5);
+      }
+    }
+    if (loose_) {
+      float t = fract(seed.x + time * 0.03 * (0.4 + abs(drift)) * (0.6 + 0.8 * seed.y));
+      p.y = a.y + (t - 0.5) * 0.42 * sign(drift + 1e-3) * min(1.0, abs(drift) + 0.25);
+      p.xy += wander(p.xy * 3.0 + seed.zw, time * 0.22) * 0.014 * (1.0 + wave);
+      vec2 from = p.xy - c0;
+      p.xy -= from * clamp(pull, -0.6, 0.85) * 0.75;
+      // Two currents, gold one way and green the other.
+      float way = seed.z < 0.5 ? 1.0 : -1.0;
+      float ang = seed.w * TAU + way * time * (0.35 + 0.25 * seed.y);
+      float rad = 0.045 + 0.13 * seed.y * seed.y + 0.012 * sin(ang * 3.0);
+      vec2 ringed = c0 + vec2(cos(ang + way * 0.5) * rad * 1.25, sin(ang) * rad * 0.8);
+      p.xy = mix(p.xy, ringed, feelA.w * 0.96);
+      s.tint = mix(s.tint, way > 0.0 ? 1.0 : 1.95, feelA.w);
+      p.xy += feelB.y * 0.006 * vec2(sin(time * 33.0 + seed.x * 60.0), cos(time * 39.0 + seed.y * 60.0));
+      p.y += max(0.0, wave - 0.9) * 0.05 * sin(phase * 1.3 + p.x * 12.0 + seed.x * 3.0) * exp(-abs(p.y) * 6.0);
+      s.light *= sin(t * 3.14159) * mix(0.8, 1.35, max(feelA.w, max(abs(drift), abs(pull)) * 0.7));
+      s.light = mix(s.light, 1.15 + 0.35 * sin(time + seed.x * 9.0), feelA.w * 0.8);
+      s.size *= 1.0 + 0.5 * feelA.w;
+    }
+    s.light *= feelC.w;
+    s.at = place.xy + vec2(p.x, -p.y) * place.z;
+    return s;
   } else {
     s.light *= 0.84 + 0.26 * sin(time * (0.5 + seed.x) + seed.y * TAU);
   }
@@ -183,7 +303,8 @@ Spot rising() {
     dir = normalize(3.0 * u * u * (b - a) + 6.0 * u * t * (c - b) + 3.0 * t * t * (rim - c) + 1e-3);
     float wide = R * (0.012 + 0.05 * t * t + mix(0.24, 0.5, down) * pow(sin(t * 3.14159), 0.8) * (1.0 - 0.4 * t));
     at += vec2(-dir.y, dir.x) * spread * wide + wander(at / R + seed.xy, time * 0.35) * R * 0.045 * sin(t * 3.14159);
-    glow = smoothstep(0.0, 0.06, t) * mix(0.75, 0.42, t) * (1.0 - 0.45 * down * smoothstep(0.15, 0.4, t));
+    // They step out of the lantern, not across it.
+    glow = smoothstep(0.34, 0.52, length(at - L) / lamp.z) * smoothstep(0.0, 0.06, t) * mix(0.75, 0.42, t) * (1.0 - 0.45 * down * smoothstep(0.15, 0.4, t));
   } else {
     float t = (s0 - cut) / (1.0 - cut);
     float turn = t * TAU * 0.98;
@@ -198,7 +319,7 @@ Spot rising() {
   s.dir = dir;
   s.stretch = 1.0 + 0.9 * seed.w;
   s.size = 0.5 + 1.1 * seed.w * seed.w + 1.3 * step(0.97, seed.y);
-  s.tint = 0.55 + 0.45 * seed.z;
+  s.tint = seed.z < 0.42 ? 1.85 : 0.5 + 0.6 * seed.z;
   s.light = glow * (0.75 + 0.35 * sin(time * (0.8 + seed.z) + seed.w * TAU));
   return s;
 }
@@ -212,7 +333,7 @@ Spot loose() {
   s.dir = vec2(1.0, 0.0);
   s.stretch = 1.0;
   s.size = (0.45 + 1.0 * depth * depth + 1.2 * step(0.985, seed.z)) * (1.0 + 0.7 * rise);
-  s.tint = 0.4 + 0.6 * seed.z;
+  s.tint = seed.x < 0.4 ? 1.8 : 0.4 + 0.6 * seed.z;
   float edge = smoothstep(0.0, 0.08, y) * smoothstep(1.0, 0.92, y);
   s.light = edge * (0.45 + 0.55 * depth) * (0.62 + 0.38 * sin(time * (0.35 + 0.5 * seed.x) + seed.y * 40.0));
   return s;
@@ -252,12 +373,9 @@ void main() {
   vec2 off = s.at - pointer.xy;
   s.at += off / (length(off) + 40.0) * 16.0 * pointer.z * exp(-dot(off, off) / 14000.0);
 
-  for (int i = 0; i < zones; i++) {
-    vec4 z = zone[i];
-    vec2 d = max(z.xy - s.at, s.at - z.xy - z.zw);
-    float outside = max(d.x, d.y);
-    light *= mix(zoneLook[i].x, 1.0, smoothstep(0.0, zoneLook[i].y, outside));
-  }
+  light *= quiet(s.at);
+  // The moon is nearer than the loose lights.
+  if (moon.x > 0.0) light *= smoothstep(moon.x * 0.94, moon.x * 0.965, length(s.at - river.zw));
 
   float minor = dot1 * s.size;
   // Never thinner than a pixel: below that a light gets dimmer instead of smaller.
@@ -267,7 +385,7 @@ void main() {
   gl_Position = vec4(s.at / res * vec2(2.0, -2.0) + vec2(-1.0, 1.0), 0.0, 1.0);
   gl_PointSize = min(box * dpr, 160.0);
   if (light < 0.004) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); gl_PointSize = 1.0; }
-  vColor = vec4(mix(INK, GOLD, clamp(s.tint, 0.0, 1.0)), light);
+  vColor = vec4(s.tint < 1.0 ? mix(INK, GOLD, max(s.tint, 0.0)) : mix(GOLD, GREEN, min(s.tint - 1.0, 1.0)), light);
   vShape = vec3(s.dir, s.stretch);
 }`;
 
@@ -291,28 +409,33 @@ export class LightEngine {
   readonly count: number;
   private readonly gl: WebGL2RenderingContext;
   private readonly program: WebGLProgram;
-  private readonly at = new Map<string, WebGLUniformLocation | null>();
+  private readonly u: ReturnType<typeof uniforms>;
+  private readonly backdrop: BackdropPass | null;
+  private readonly lantern: LanternPass | null;
   private readonly rows: number;
   private readonly seeds: WebGLBuffer;
   private readonly texture: WebGLTexture;
   private readonly zoneRects = new Float32Array(ZONES * 4);
   private readonly zoneLooks = new Float32Array(ZONES * 2);
+  private readonly zoneBehind = new Float32Array(ZONES);
   private width = 1;
   private height = 1;
   private dpr = 1;
 
-  /** null: no WebGL 2, or the driver refuses — the still images stay. `slots` = how many forms fit in the texture. */
-  static create(canvas: HTMLCanvasElement, count: number, slots: number): LightEngine | null {
+  /** null: no WebGL 2, or the driver refuses — the still images stay. `slots` = how many forms fit in the texture;
+   * `full` = with lantern and backdrop. */
+  static create(canvas: HTMLCanvasElement, count: number, slots: number, full: boolean): LightEngine | null {
     const gl = canvas.getContext("webgl2", { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false, powerPreference: "low-power" });
     if (!gl) return null;
-    const program = link(gl);
-    return program && new LightEngine(gl, program, count, slots);
+    const program = link(gl, VERTEX, FRAGMENT, "light");
+    return program && new LightEngine(gl, program, count, slots, full);
   }
 
-  private constructor(gl: WebGL2RenderingContext, program: WebGLProgram, count: number, slots: number) {
+  private constructor(gl: WebGL2RenderingContext, program: WebGLProgram, count: number, slots: number, full: boolean) {
     this.gl = gl;
     this.program = program;
     this.count = count;
+    this.u = uniforms(gl, program);
     this.rows = Math.ceil(count / WIDTH);
     const seeds = new Float32Array(count * 4);
     for (let i = 0; i < seeds.length; i++) seeds[i] = Math.random();
@@ -328,7 +451,8 @@ export class LightEngine {
     gl.useProgram(program);
     gl.uniform1i(this.u("rows"), this.rows);
     gl.enable(gl.BLEND);
-    gl.blendFunc(gl.ONE, gl.ONE);
+    this.backdrop = full ? BackdropPass.create(gl) : null;
+    this.lantern = full ? LanternPass.create(gl) : null;
   }
 
   /** Puts a form into a slot, for the lights from `first` on. */
@@ -354,8 +478,24 @@ export class LightEngine {
 
   draw(s: Scene) {
     const { gl } = this;
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    gl.viewport(0, 0, gl.canvas.width, gl.canvas.height);
     gl.clearColor(0, 0, 0, 0);
     gl.clear(gl.COLOR_BUFFER_BIT);
+    const zones = Math.min(ZONES, s.zones.length);
+    for (let i = 0; i < zones; i++) {
+      const z = s.zones[i];
+      this.zoneRects.set([z.x, z.y, z.w, z.h], i * 4);
+      this.zoneLooks.set([z.keep, z.feather], i * 2);
+      this.zoneBehind[i] = z.behind ?? 1;
+    }
+    if (s.backdrop) this.backdrop?.draw(s.backdrop, { count: zones, rects: this.zoneRects, looks: this.zoneLooks, behind: this.zoneBehind }, this.width, this.height, this.dpr, s.time);
+    if (s.lamp && s.lamp.solid > 0) this.lantern?.draw(s.lamp, this.width, this.height, this.dpr, s.time);
+
+    gl.useProgram(this.program);
+    gl.bindVertexArray(null);
+    gl.bindTexture(gl.TEXTURE_2D, this.texture);
+    gl.blendFunc(gl.ONE, gl.ONE);
     gl.uniform2f(this.u("res"), this.width, this.height);
     gl.uniform1f(this.u("dpr"), this.dpr);
     gl.uniform1f(this.u("time"), s.time);
@@ -369,11 +509,19 @@ export class LightEngine {
       gl.uniform4f(this.u("river"), s.river.lx, s.river.ly, s.river.mx, s.river.my);
       gl.uniform2f(this.u("moon"), s.river.r, s.river.lantern ? 1 : 0);
     }
-    const zones = Math.min(ZONES, s.zones.length);
-    for (let i = 0; i < zones; i++) {
-      const z = s.zones[i];
-      this.zoneRects.set([z.x, z.y, z.w, z.h], i * 4);
-      this.zoneLooks.set([z.keep, z.feather], i * 2);
+    if (s.lamp) {
+      gl.uniform4f(this.u("lamp"), s.lamp.x, s.lamp.y, s.lamp.scale, s.lamp.pivot);
+      gl.uniformMatrix3fv(this.u("lampTurn"), false, s.lamp.turn);
+    }
+    if (s.feeling) {
+      const { feel: f, at, to, hover } = s.feeling;
+      gl.uniform4f(this.u("feelA"), f.wave, f.chop, f.mirror, f.swirl);
+      gl.uniform4f(this.u("feelB"), f.pull, f.shake, f.drift, f.lean);
+      gl.uniform4f(this.u("feelC"), f.lift, f.rise, f.flow, f.glow);
+      gl.uniform4f(this.u("pair"), at[0], at[1], to[0], to[1]);
+      gl.uniform4f(this.u("choice"), s.feeling.chosen, s.feeling.thread, hover[0], hover[1]);
+      gl.uniform2f(this.u("centre"), s.feeling.centre[0], s.feeling.centre[1]);
+      gl.uniform1f(this.u("phase"), s.feeling.phase);
     }
     gl.uniform1i(this.u("zones"), zones);
     gl.uniform4fv(this.u("zone"), this.zoneRects);
@@ -395,30 +543,12 @@ export class LightEngine {
 
   dispose() {
     const { gl } = this;
+    this.backdrop?.dispose();
+    this.lantern?.dispose();
     gl.deleteBuffer(this.seeds);
     gl.deleteTexture(this.texture);
     gl.deleteProgram(this.program);
     // Safari keeps a context until garbage collection; the page also holds the lantern, the moon and the Earth.
     gl.getExtension("WEBGL_lose_context")?.loseContext();
   }
-
-  private u(name: string) {
-    let at = this.at.get(name);
-    if (at === undefined) this.at.set(name, (at = this.gl.getUniformLocation(this.program, name)));
-    return at;
-  }
-}
-
-function link(gl: WebGL2RenderingContext): WebGLProgram | null {
-  const program = gl.createProgram()!;
-  for (const [type, src] of [[gl.VERTEX_SHADER, VERTEX], [gl.FRAGMENT_SHADER, FRAGMENT]] as const) {
-    const s = gl.createShader(type)!;
-    gl.shaderSource(s, src);
-    gl.compileShader(s);
-    gl.attachShader(program, s);
-    gl.deleteShader(s);
-    if (process.env.NODE_ENV !== "production" && !gl.getShaderParameter(s, gl.COMPILE_STATUS)) console.warn("light shader:", gl.getShaderInfoLog(s));
-  }
-  gl.linkProgram(program);
-  return gl.getProgramParameter(program, gl.LINK_STATUS) ? program : null;
 }
