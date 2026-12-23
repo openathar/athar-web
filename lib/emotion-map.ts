@@ -189,8 +189,7 @@ export const counterpartOf = (id: string): string | null => {
   return null;
 };
 /**
- * "Emotionen" — Ahmads Reise vom Wasserspiegel in die Tiefe, nach demselben Baum. Die Seite ist noch nicht online:
- * sobald hier ihre Adresse steht, erscheint unter dem Baum der Link hinab.
+ * "Emotion": Ahmads Reise vom Wasserspiegel in die Tiefe, nach demselben Baum (nur Englisch). Link unter dem Baum.
  */
 export const DEEPER_URL = "https://emotion.zoubicloud.com/";
 /** Die sechs Gefuehle mit eigenem Text (Reihenfolge wie in EmotionCopy.items). */
