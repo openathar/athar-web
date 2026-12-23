@@ -6,7 +6,6 @@ import { defaultRamadanYear } from "~/lib/ramadan";
 import { fill, ramadanCopy } from "~/lib/ramadan-copy";
 import { toArabicDigits } from "~/lib/prayer-times";
 import { LpShell } from "~/components/lp/shell";
-import { OliveTree } from "~/components/lp/olive-tree";
 import { ForceDark } from "~/components/force-dark";
 import { RamadanTools } from "~/components/ramadan/ramadan-tools";
 import "~/components/ramadan/ramadan.css";
@@ -39,7 +38,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 }
 
 /**
- * Imsakiyya (Suhur-Ende und Iftar fuer jeden Ramadan-Tag) und Hilal-Karte.
+ * Bogen der Fastentage, Imsakiyya (Suhur-Ende und Iftar fuer jeden Tag) und Hilal-Karte.
  * Text: lib/ramadan-copy.ts, Logik: lib/ramadan.ts und lib/crescent.ts.
  */
 export default async function RamadanPage({ params }: { params: Promise<{ locale: string }> }) {
@@ -54,33 +53,16 @@ export default async function RamadanPage({ params }: { params: Promise<{ locale
     <LpShell locale={l} variant="2" home path="/ramadan">
       <ForceDark />
 
-      {/* ---------- Kopf: Hilal ueber dem Baum ---------- */}
-      <section className="lp-wrap rmd-hero">
-        <div>
-          <p className="lp-eyebrow mono">{dictionaries[l].dates.label}</p>
-          <h1 className="title-xl">
-            {fill(c.title[0], { year: yearText })}
-            <br />
-            <span className="lp-dim">{c.title[1]}</span>
-          </h1>
-          <p className="lp-lead">{c.lead}</p>
-        </div>
-        <div className="rmd-art" aria-hidden>
-          {/* Zunehmende Sichel: hell auf der Sonnenseite (unten rechts), auch in RTL — es ist der Himmel, kein Text. */}
-          <svg className="rmd-hilal" viewBox="0 0 100 100">
-            <defs>
-              <mask id="rmd-hilal-cut">
-                <rect width="100" height="100" fill="#fff" />
-                <circle cx="38" cy="40" r="37" fill="#000" />
-              </mask>
-            </defs>
-            <circle cx="50" cy="50" r="40" fill="currentColor" mask="url(#rmd-hilal-cut)" />
-          </svg>
-          <OliveTree still className="rmd-tree" />
-        </div>
-      </section>
-
-      <RamadanTools locale={l} copy={c} initialYear={year} />
+      {/* Kopf mit dem Bogen der Fastentage, darunter Zeitplan und Hilal-Karte. */}
+      <RamadanTools locale={l} copy={c} initialYear={year} phaseNames={dictionaries[l].earth.phaseNames}>
+        <p className="lp-eyebrow mono">{dictionaries[l].dates.label}</p>
+        <h1 className="title-xl">
+          {fill(c.title[0], { year: yearText })}
+          <br />
+          <span className="lp-dim">{c.title[1]}</span>
+        </h1>
+        <p className="lp-lead">{c.lead}</p>
+      </RamadanTools>
     </LpShell>
   );
 }

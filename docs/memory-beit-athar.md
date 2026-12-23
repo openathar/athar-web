@@ -11,8 +11,10 @@ leiten ebenfalls auf `/`. Live auf openathar.org.
 - Texte von Hand je Sprache: `lib/landing-copy.ts` (Inhalte), `lib/lp-copy.ts`
   (Kapitel, Gefühle-Karte). Kapitelnamen sachlich halten (Rechnen,
   Funktionen, Idee, Kalender, API, Mitmachen).
-- Baum in der Navigation: Template-Video, per CSS auf die Krone beschnitten
-  und grün umgefärbt. **Lizenz ungeklärt** (`public/beit-athar/CREDITS.md`).
+- Baum und Kapitelbilder: eigener Lichterschwarm (`components/light/`, Formen in
+  `lib/light-forms.ts`), Standbilder aus `scripts/render-light.mjs`. Die
+  Template-Medien mit ungeklärter Lizenz sind entfernt.
+- Datum ausprobieren: `?ramadan=JJJJ-MM-TT`, nur im Entwicklungs-Build.
 - Gefühle-Karte: 133 Gefühle nach Amin Sabry, `lib/emotion-map.ts`.
 - Developer-Portal: gleiche Optik (`.dev-lp`), Link im Header der Startseite;
   Referenz aus `lib/api-reference.ts`.

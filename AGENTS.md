@@ -39,6 +39,10 @@ Web Worker, `lib/crescent-worker.ts`), tested against Yallop's NAO TN 69
 Table 4 and Meeus' worked examples. It is a prediction — copy must never
 call it a sighting.
 
+The head of that page is the month as an arc of lights, one per fasting day
+(`components/ramadan/month-of-lights.tsx`, state in `lib/ramadan-days.ts`); its
+times come from the timetable, its moons from `moonPhaseAt`.
+
 ## Start page and developer portal
 
 The start page `/` (formerly the Beit Athar / COMPUTE prototype, which now
@@ -50,9 +54,18 @@ chapter names plain — no poetic metaphors). Server constants (locales,
 `isRtl`) must never live in a `"use client"` file. Session notes:
 `docs/memory-beit-athar.md`.
 
-- **Licence debt:** the tree video/poster and some images are template media
-  with an unclarified licence (`public/beit-athar/CREDITS.md`). Do not add
-  more third-party media without recording its licence there.
+- **The lights** (`components/light/`): one swarm (one WebGL 2 canvas per
+  page) goes from the Ramadan lantern to the moon, grows into the olive tree
+  and gathers into the chapters' pictures. The forms are pure geometry in
+  `lib/light-forms.ts`; after changing them run
+  `node scripts/render-light.mjs` (stills for reduced motion, no WebGL, no JS).
+  Where it gathers is marked with `data-light` in the markup. Limits:
+  no letterforms, no figures; text blocks are quiet zones, and Qur'an, du'a
+  and the names of Allah (`DARK` in `swarm-home.ts`) stay free of lights.
+- **Preview a date:** `?ramadan=2027-02-20` (or `…T17:31`) on `/` and
+  `/ramadan`, development builds only (`lib/visitor-now.ts`).
+- **Media:** record the licence of every image in `public/light/CREDITS.md`;
+  do not add third-party media without one.
 - **Developer portal** (`app/[locale]/developers`): English-only reference
   driven by `lib/api-reference.ts` — add an endpoint there and the index,
   panel, code samples and (for GET endpoints) the playground tab follow

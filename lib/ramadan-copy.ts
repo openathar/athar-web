@@ -31,6 +31,8 @@ export type RamadanCopy = {
   title: [string, string];
   lead: string;
   hijriSuffix: string;
+  /** Lichterbogen im Kopf: Name der Navigation (Screenreader). */
+  daysLabel: string;
   place: {
     search: string;
     placeholder: string;
@@ -112,6 +114,7 @@ export const ramadanCopy: Record<Locale, RamadanCopy> = {
     title: ["Ramadan {year}", "The timetable for your city"],
     lead: "When suhur ends and when to break the fast, for every day of the month. Calculated in your browser — pick your city, print it, or add it to your calendar.",
     hijriSuffix: "AH",
+    daysLabel: "The days of Ramadan",
     place: {
       search: "City",
       placeholder: "Search a city, e.g. Amman",
@@ -234,6 +237,7 @@ export const ramadanCopy: Record<Locale, RamadanCopy> = {
     title: ["Ramadan {year}", "Der Zeitplan für deine Stadt"],
     lead: "Wann der Suhur endet und wann das Fasten gebrochen wird, für jeden Tag des Monats. In deinem Browser berechnet — Stadt wählen, ausdrucken oder in den Kalender holen.",
     hijriSuffix: "n.H.",
+    daysLabel: "Die Tage des Ramadan",
     place: {
       search: "Stadt",
       placeholder: "Stadt suchen, z. B. Köln",
@@ -356,6 +360,7 @@ export const ramadanCopy: Record<Locale, RamadanCopy> = {
     title: ["رمضان {year}", "إمساكية مدينتك"],
     lead: "متى ينتهي السحور ومتى يحين الإفطار، لكل يوم من أيام الشهر. تُحسب في متصفحك — اختر مدينتك، واطبعها، أو أضفها إلى تقويمك.",
     hijriSuffix: "هـ",
+    daysLabel: "أيام رمضان",
     place: {
       search: "المدينة",
       placeholder: "ابحث عن مدينة، مثل عمّان",

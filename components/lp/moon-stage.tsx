@@ -7,6 +7,7 @@ import * as THREE from "three";
 import { SceneStars } from "~/components/earth-moon-scene";
 import { gregorianToHijri, moonPhaseAt, nextMoonEvents } from "@openathar/athan-core-ts";
 import { toArabicDigits } from "~/lib/prayer-times";
+import { visitorNow } from "~/lib/visitor-now";
 import { useReducedMotion } from "~/lib/use-reduced-motion";
 import type { Locale } from "~/lib/i18n";
 
@@ -75,8 +76,8 @@ export function MoonStage({
   const reduced = useReducedMotion();
   const [date, setDate] = useState(() => new Date(initialIso));
   useEffect(() => {
-    setDate(new Date());
-    const id = setInterval(() => setDate(new Date()), 60_000);
+    setDate(visitorNow());
+    const id = setInterval(() => setDate(visitorNow()), 60_000);
     return () => clearInterval(id);
   }, []);
 

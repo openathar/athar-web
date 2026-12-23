@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { dateTag, type Locale } from "~/lib/i18n";
 import { toArabicDigits } from "~/lib/prayer-times";
+import { visitorNow } from "~/lib/visitor-now";
 import { todayIsoInZone } from "~/lib/ramadan";
 import { fill, type RamadanCopy } from "~/lib/ramadan-copy";
 import { ramadanMoment, type RamadanMoment } from "~/lib/ramadan-soon";
@@ -37,7 +38,7 @@ export function RamadanSoon({
 
   useEffect(() => {
     const zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
-    setMoment(ramadanMoment(todayIsoInZone(zone)));
+    setMoment(ramadanMoment(todayIsoInZone(zone, visitorNow())));
     setMounted(true);
   }, []);
 

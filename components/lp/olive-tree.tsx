@@ -1,19 +1,8 @@
-/**
- * Der Baum (Krone + Stamm aus dem COMPUTE-Template-Video, gruen umgefaerbt,
- * ohne Huegel) mit einem Stueck Boden aus dem Original. Lizenz: public/beit-athar/CREDITS.md.
- */
-export function OliveTree({ className, still = false }: { className?: string; still?: boolean }) {
+/** The olive tree of light as a still image (public/light/tree.webp, own artwork: scripts/render-light.mjs). */
+export function OliveTree({ className }: { className?: string }) {
   return (
-    <div className={`lp-olive${still ? " is-still" : ""}${className ? ` ${className}` : ""}`} aria-hidden>
-      <div className="lp-olive-in">
-        {still ? (
-          <img src="/beit-athar/tree-poster.jpg" alt="" decoding="async" />
-        ) : (
-          <video autoPlay muted loop playsInline preload="metadata" poster="/beit-athar/tree-poster.jpg">
-            <source src="/beit-athar/tree.mp4" type="video/mp4" />
-          </video>
-        )}
-      </div>
+    <div className={`lp-olive${className ? ` ${className}` : ""}`} aria-hidden>
+      <img src="/light/tree.webp" alt="" width={900} height={933} loading="lazy" decoding="async" className="light-still" />
     </div>
   );
 }

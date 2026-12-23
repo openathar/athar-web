@@ -60,8 +60,9 @@ export function PrayerCountdown({ locale }: { locale: Locale }) {
   target.setHours(h, m, 0, 0);
   if (target.getTime() <= now.getTime()) target.setDate(target.getDate() + 1);
 
+  // Der Server kennt weder Sekunde noch Zeitzone des Besuchers; der erste Takt stellt richtig.
   return (
-    <span className="lp-count" aria-live="off">
+    <span className="lp-count" aria-live="off" suppressHydrationWarning>
       {PRAYER_NAME[key][locale]} · {fmtCountdown(target.getTime() - now.getTime(), locale)}
     </span>
   );

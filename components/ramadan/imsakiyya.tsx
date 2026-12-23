@@ -6,21 +6,19 @@ import { dateTag, type Locale } from "~/lib/i18n";
 import { toArabicDigits } from "~/lib/prayer-times";
 import {
   METHOD_IDS,
-  buildRamadanTable,
-  defaultRamadanYear,
   isMethodId,
   ramadanIcsUrl,
-  todayIsoInZone,
   webcalUrl,
   type Adjust,
   type MethodId,
+  type RamadanTable,
 } from "~/lib/ramadan";
 import { fill, type RamadanCopy } from "~/lib/ramadan-copy";
 import type { Place } from "~/components/ramadan/ramadan-tools";
 
 /**
- * Imsakiyya: Ort waehlen (der Ort gehoert ramadan-tools.tsx, die Hilal-Karte
- * nutzt ihn mit; Staedtesuche ueber /v1/places oder — erst nach
+ * Imsakiyya: Ort waehlen (Ort, Methode und Tabelle gehoeren ramadan-tools.tsx,
+ * Lichterbogen und Hilal-Karte nutzen sie mit; Staedtesuche ueber /v1/places oder — erst nach
  * ausdruecklichem Tippen — Browser-Standort), Methode, ±1 Tag Sichtung.
  * Gerechnet wird ganz im Browser (lib/ramadan). Nichts wird gespeichert;
  * ins Netz geht nur der getippte Suchtext.
@@ -39,33 +37,32 @@ const ADJUSTS: Adjust[] = [-1, 0, 1];
 export function Imsakiyya({
   locale,
   copy: c,
-  initialYear,
+  table,
+  today,
   place,
   onPlace: setPlace,
+  onMethod: setMethod,
+  adjust,
+  onAdjust: setAdjust,
 }: {
   locale: Locale;
   copy: RamadanCopy;
-  /** Vom Server (UTC) — der Client rechnet mit dem Datum des gewaehlten Ortes nach. */
-  initialYear: number;
+  table: RamadanTable;
+  /** "Heute" am gewaehlten Ort, erst nach dem Mount bekannt. */
+  today: string | null;
   place: Place;
   onPlace: (p: Place) => void;
+  onMethod: (m: MethodId) => void;
+  adjust: Adjust;
+  onAdjust: (a: Adjust) => void;
 }) {
   const ids = useId();
   const num = (v: string | number) => (locale === "ar" ? toArabicDigits(v) : String(v));
-
-  const [method, setMethod] = useState<MethodId>("MWL");
-  const [adjust, setAdjust] = useState<Adjust>(0);
-  const [today, setToday] = useState<string | null>(null);
 
   const [query, setQuery] = useState("");
   const [search, setSearch] = useState<Search>({ state: "idle" });
   const [locating, setLocating] = useState(false);
   const [denied, setDenied] = useState(false);
-
-  // "Heute" am gewaehlten Ort — erst im Browser, damit Server und Client gleich rendern.
-  useEffect(() => {
-    setToday(todayIsoInZone(place.zone));
-  }, [place.zone]);
 
   // Staedtesuche, entprellt; eine neue Eingabe bricht die alte Anfrage ab.
   useEffect(() => {
@@ -94,11 +91,7 @@ export function Imsakiyya({
     };
   }, [query]);
 
-  const year = today ? defaultRamadanYear(today, adjust) : initialYear;
-  const table = useMemo(
-    () => buildRamadanTable({ hijriYear: year, adjust, lat: place.lat, lon: place.lon, method, timeZone: place.zone }),
-    [year, adjust, place, method],
-  );
+  const { hijriYear: year, method } = table;
   const icsUrl = ramadanIcsUrl({ base: API_BASE_URL, lat: place.lat, lon: place.lon, method, hijriYear: year, adjust, lang: locale });
 
   const region = useMemo(() => new Intl.DisplayNames([dateTag(locale)], { type: "region" }), [locale]);
@@ -228,15 +221,15 @@ export function Imsakiyya({
         </fieldset>
       </div>
 
-      {/* ---------- Eckdaten ---------- */}
+      {/* ---------- Eckdaten (Datumstexte: die ICU von Server und Browser schreibt sie nicht immer gleich) ---------- */}
       <dl className="rmd-facts">
         <div>
           <dt>{c.facts.start}</dt>
-          <dd>{fmtLong.format(table.start)}</dd>
+          <dd suppressHydrationWarning>{fmtLong.format(table.start)}</dd>
         </div>
         <div>
           <dt>{c.facts.eid}</dt>
-          <dd>{fmtLong.format(table.eidAlFitr)}</dd>
+          <dd suppressHydrationWarning>{fmtLong.format(table.eidAlFitr)}</dd>
         </div>
         <div>
           <dt>{c.facts.days}</dt>
@@ -263,10 +256,10 @@ export function Imsakiyya({
           {table.rows.map((r) => {
             const isToday = r.date === today;
             return (
-              <tr key={r.date} className={isToday ? "is-today" : undefined} aria-current={isToday ? "date" : undefined}>
+              <tr key={r.date} id={`day-${r.day}`} className={isToday ? "is-today" : undefined} aria-current={isToday ? "date" : undefined}>
                 <th scope="row">{num(r.day)}</th>
                 <td>
-                  <time dateTime={r.date}>{fmtDay.format(new Date(`${r.date}T00:00:00Z`))}</time>
+                  <time dateTime={r.date} suppressHydrationWarning>{fmtDay.format(new Date(`${r.date}T00:00:00Z`))}</time>
                   {isToday && <span className="rmd-today mono">{c.table.today}</span>}
                 </td>
                 <td className="rmd-time">{time(r.suhurEnds)}</td>

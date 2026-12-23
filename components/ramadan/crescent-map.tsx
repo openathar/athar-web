@@ -160,7 +160,7 @@ export function CrescentMap({
             {evenings.map((e) => (
               <label key={e.iso}>
                 <input type="radio" name="cv-evening" value={e.iso} checked={date === e.iso} onChange={() => setEvening(e.iso)} />
-                <span>
+                <span suppressHydrationWarning>
                   {fmtDay.format(e.date)} · {e.hijri}
                 </span>
               </label>

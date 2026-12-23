@@ -3,13 +3,42 @@
  * Nur logische Eigenschaften (RTL). Druck: eine A4-Seite, nur die Tabelle.
  */
 
-/* ---------- Kopf: Hilal ueber dem Baum ---------- */
-.rmd-hero { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr); gap: 2rem 3rem; align-items: center; padding-block: clamp(2rem, 5vw, 4rem) clamp(1.5rem, 4vw, 3rem); }
+/* ---------- Kopf: Text und der Bogen der Fastentage ---------- */
+.rmd-hero { position: relative; display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.95fr); gap: 2rem 3rem; align-items: center; padding-block: clamp(2rem, 5vw, 4rem) clamp(1.5rem, 4vw, 3rem); }
 .rmd-hero .title-xl { margin-bottom: 2rem; }
-.rmd-art { position: relative; width: 100%; max-width: 24rem; justify-self: center; }
-.rmd-hilal { position: absolute; z-index: 2; inset-block-start: 0; inset-inline-end: 6%; width: 18%; color: var(--lp-accent); filter: drop-shadow(0 0 1.25rem rgb(212 169 95 / 0.45)); }
-.rmd-tree { margin-block-start: 16%; }
-@media (max-width: 860px) { .rmd-hero { grid-template-columns: 1fr; } .rmd-art { max-width: 15rem; } }
+.mol-sky { position: absolute; inset-block: 0; inset-inline: calc(50% - 50vw); z-index: -1; pointer-events: none; }
+.mol-sky canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* Ein Kreisbogen, unten offen. --r ist der Radius; die Lichter (swarm-nights.ts) rechnen mit demselben Kasten. */
+.mol { position: relative; container-type: inline-size; width: 100%; max-width: 31rem; aspect-ratio: 1 / 0.94; justify-self: center; }
+.mol ol { list-style: none; margin: 0; padding: 0; }
+.mol li { position: absolute; inset-block-start: calc(50cqi - var(--y) * 44cqi); inset-inline-start: calc(50cqi + var(--x) * 44cqi); width: 0; height: 0; }
+.mol li a { position: absolute; inset-block-start: 0; inset-inline-start: 0; width: 1.6rem; height: 1.6rem; margin: -0.8rem; display: grid; place-items: center; border-radius: 50%; }
+.mol li a:focus-visible { outline: 2px solid var(--lp-accent); outline-offset: 1px; }
+.mol li svg { position: relative; width: 0.95rem; height: 0.95rem; overflow: visible; transition: scale 0.25s ease; }
+.mol li a:hover svg { scale: 1.3; }
+.mol-disc { fill: #1a212e; stroke: var(--lp-mute); stroke-opacity: 0.5; stroke-width: 0.09; }
+.mol-lit { fill: var(--lp-ink); opacity: 0.3; transition: opacity 1.2s ease; }
+/* Ohne Schwarm tragen diese Hoefe das Licht allein. */
+.mol li a::before { content: ""; position: absolute; inset: -0.35rem; border-radius: 50%; background: radial-gradient(closest-side, rgb(212 169 95 / 0.6), rgb(212 169 95 / 0.16) 55%, transparent); opacity: 0; transition: opacity 1.2s ease; }
+.mol li.is-lit .mol-lit { opacity: 0.92; }
+.mol li.is-lit .mol-disc { stroke: var(--lp-accent); stroke-opacity: 0.8; }
+.mol li.is-lit a::before { opacity: 0.55; }
+.mol li.is-now svg { width: 1.45rem; height: 1.45rem; }
+.mol li.is-now a::before { opacity: 1; inset: -0.9rem; }
+.mol[data-swarm="on"] li.is-lit a::before { opacity: 0.3; }
+.mol[data-swarm="on"] li.is-now a::before { opacity: 0.7; }
+.mol-centre { position: absolute; inset-block: 21% 14%; inset-inline: 19%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 0.35rem; }
+.mol-centre p { margin: 0; }
+.mol-hilal { width: 2.4rem; height: 2.4rem; margin-block-end: 0.5rem; color: var(--lp-accent); opacity: 0.45; }
+.mol-big { font-size: clamp(1.7rem, 9cqi, 2.6rem); font-weight: 300; letter-spacing: -0.02em; line-height: 1.15; }
+html[lang="ar"] .mol-big { letter-spacing: 0; line-height: 1.4; }
+.mol-note { color: var(--lp-mute); font-size: 0.9rem; line-height: 1.5; }
+.mol-centre .rmd-label { margin: 0; }
+.mol-times { display: flex; gap: 1.5rem; margin: 0.6rem 0 0; }
+.mol-times dt { color: var(--lp-mute); font-size: 0.72rem; max-width: 7rem; }
+.mol-times dd { margin: 0.1rem 0 0; font-size: 1.35rem; font-weight: 300; font-variant-numeric: tabular-nums; }
+.mol-times div:last-child dd { color: var(--lp-accent); }
+@media (max-width: 860px) { .rmd-hero { grid-template-columns: minmax(0, 1fr); } }
 
 /* ---------- Steuerung ---------- */
 .rmd-controls { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 1.75rem 3rem; border-top: 1px solid var(--lp-rule); padding-block: 2rem; }
@@ -61,6 +90,9 @@ html[lang="ar"] .rmd-caption-title { font-family: var(--font-ar-display); letter
 .rmd-time { font-size: 1.1rem; }
 html[lang="ar"] .rmd-time { font-family: var(--font-ar-body); }
 .rmd-iftar { color: var(--lp-accent); }
+/* Ziel eines Lichts im Bogen. */
+.rmd-table tbody tr { scroll-margin-block-start: 40vh; }
+.rmd-table tbody tr:target { box-shadow: inset 0 0 0 1px var(--lp-accent); }
 .rmd-table tr.is-today { background: color-mix(in srgb, var(--lp-accent) 14%, transparent); }
 .rmd-table tr.is-today th, .rmd-table tr.is-today td { border-bottom-color: var(--lp-accent); font-weight: 600; }
 .rmd-today { margin-inline-start: 0.6rem; padding: 0.1rem 0.5rem; border-radius: 999px; background: var(--lp-accent); color: var(--lp-on-accent); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.06em; vertical-align: middle; }
@@ -140,6 +172,7 @@ html[lang="ar"] .cv-conj { font-family: var(--font-ar-body); font-size: 0.95rem;
   .rmd-time { font-size: 10pt; }
   .rmd-table tr { break-inside: avoid; }
   .rmd-table tr.is-today { background: none; }
+  .rmd-table tbody tr:target { box-shadow: none; }
   .rmd-table tr.is-today th, .rmd-table tr.is-today td { font-weight: 400; border-bottom-color: var(--lp-rule); }
   .rmd-today { display: none; }
   .rmd-notes { margin-block-start: 3mm; font-size: 7.5pt; line-height: 1.35; gap: 0.5mm; max-width: none; }

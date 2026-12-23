@@ -18,7 +18,6 @@ import { CosmosTabs } from "~/components/cosmos-tabs";
 import { MoonFaces } from "~/components/lp/moon-faces";
 import { NumberedList, pad } from "~/components/lp/parts";
 import { Reveal } from "~/components/reveal";
-import { BuildIn } from "~/components/build-in";
 import { DailySign } from "~/components/daily-sign";
 import { DuaNow } from "~/components/lp/dua-now";
 import { NameOfDay } from "~/components/lp/name-of-day";
@@ -27,6 +26,9 @@ import { PrayerCountdown } from "~/components/lp/prayer-countdown";
 import { RamadanSoon } from "~/components/lp/ramadan-soon";
 import { ramadanMoment } from "~/lib/ramadan-soon";
 import { EmotionTree } from "~/components/lp/emotion-tree";
+import { Girih } from "~/components/light/girih";
+import { HomeLight } from "~/components/light/home-light";
+import { LightForm } from "~/components/light/light-form";
 import { ForceDark } from "~/components/force-dark";
 import { appCopy } from "~/lib/app-copy";
 import { Phone, StoreButtons, screenshotsFor } from "~/components/lp/app-store";
@@ -38,8 +40,8 @@ const CHAPTERS = ["roots", "trunk", "branches", "crown", "fruit", "seeds"] as co
 /**
  * Startseite — "Baum unter dem Mond" (frueher Variante 2).
  *
- * Hero: der echte Mond (heutige Phase) geht hinter der leuchtenden Baumkrone
- * auf. Danach waechst der Baum beim Scrollen, und jedes Kapitel ist ein Teil
+ * Hero: der echte Mond (heutige Phase); aus der Ramadan-Laterne steigen Lichter
+ * zu ihm auf. Danach waechst aus ihnen der Baum, und jedes Kapitel ist ein Teil
  * von ihm: Wurzeln (rechnet lokal), Stamm (was traegt), Aeste (zueinander),
  * Krone (Kalender), Fruechte (API), Samen (mitmachen); die Navigation nennt sie sachlich.
  */
@@ -83,7 +85,10 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       <ForceDark />
       <script dangerouslySetInnerHTML={{ __html: 'document.documentElement.setAttribute("data-theme","dark")' }} />
 
-      {/* ---------- Hero: Mond hinter dem Baum ---------- */}
+      {/* ---------- Ein Licht wandert durch die Seite: Laterne, Mond, Baum, Muster ---------- */}
+      <HomeLight />
+
+      {/* ---------- Hero: der Mond von heute ---------- */}
       <section className="lp-wrap lp-hero2">
         <div className="lp-hero2-text">
           <p className="lp-eyebrow mono">{c.hero.eyebrow}</p>
@@ -158,7 +163,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
 
       {/* ---------- Der Baum waechst ---------- */}
       <div className="lp-wrap">
-        <TreeGrow names={CHAPTERS.map((k) => ch[k].name)} alt={c.what.imgAlt} hint={p.v2.growHint}>
+        <TreeGrow names={CHAPTERS.map((k) => ch[k].name)} alt={c.treeAlt} hint={p.v2.growHint}>
           {/* 1 Wurzeln: die Erde rechnet, der Mond zaehlt */}
           <section className="lp-chapter lp-cosmos">
             <Head i={0} />
@@ -177,9 +182,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           {/* 2 Stamm: was traegt */}
           <section className="lp-chapter">
             <Head i={1} />
-            <BuildIn className="fade-block lp-wide">
-              <img src="/beit-athar/workers.jpg" alt={c.what.imgAlt} width={1510} height={874} loading="lazy" decoding="async" className="orb-dark" />
-            </BuildIn>
+            <LightForm form="rings" alt={c.what.imgAlt} />
             <Reveal>
               <NumberedList items={c.what.items} locale={l} />
             </Reveal>
@@ -188,9 +191,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           {/* 3 Aeste: Lesen. Beten. Weitergeben. */}
           <section className="lp-chapter">
             <Head i={2} />
-            <BuildIn className="fade-block lp-wide">
-              <img src="/beit-athar/connection.jpg" alt={c.ways.imgAlt} width={1600} height={696} loading="lazy" decoding="async" className="orb-dark" />
-            </BuildIn>
+            <LightForm form="branches" alt={c.ways.imgAlt} />
             <Reveal>
               <ol className="lp-words">
                 {c.ways.words.map((w, i) => (
@@ -209,9 +210,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
             <Reveal>
               <p className="lp-lead">{t.dates.intro}</p>
             </Reveal>
-            <BuildIn className="fade-block alpha-block orb-block lp-orb">
-              <img src="/beit-athar/world-dark.webp" alt={c.cosmosOrbAlt} width={1200} height={1200} loading="lazy" decoding="async" className="orb-dark" />
-            </BuildIn>
+            <LightForm form="sphere" alt={c.cosmosOrbAlt} />
             <Reveal>
               <p className="lp-eyebrow mono">{t.dates.label}</p>
               <ol className="lp-dates">
@@ -278,9 +277,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           {/* 6 Samen: mitmachen */}
           <section className="lp-chapter">
             <Head i={5} />
-            <BuildIn className="fade-block lp-wide">
-              <img src="/beit-athar/bridge-dark.webp" alt={c.take.bridgeAlt} width={1600} height={900} loading="lazy" decoding="async" className="orb-dark" />
-            </BuildIn>
+            <LightForm form="twins" alt={c.take.bridgeAlt} />
             <Reveal>
               <p className="lp-lead">{c.take.lead}</p>
               <ol className="lp-ways lp-ways--stack">
@@ -298,6 +295,9 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           </section>
         </TreeGrow>
       </div>
+
+      {/* ---------- Uebergang: die Lichter zeichnen ein achtzaehliges Muster ---------- */}
+      <Girih />
 
       {/* ---------- Gefuehle als Baum ---------- */}
       <section className="lp-wrap lp-emo-sec">

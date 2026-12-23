@@ -10,6 +10,7 @@
   min-height: 100vh;
   font-size: 1.0625rem;
   overflow-x: clip;
+  isolation: isolate; /* the swarm of lights (components/light) lies at z-index -1, above this ground */
 }
 .lp-v1 { --lp-bg: #f3eee1; --lp-ink: #1c2018; --lp-mute: #5a6054; --lp-rule: #d3cab3; --lp-accent: #0d7a55; }
 .lp-v2 { --lp-bg: #0b0f17; --lp-ink: #e9e3d4; --lp-mute: #98a0b0; --lp-rule: #232c3b; --lp-accent: #d4a95f; --lp-on-accent: #11141b; }
@@ -167,14 +168,12 @@ html .lp .brand-logo { background-color: var(--lp-accent); }
 /* ---------- V2: Baum unter dem Mond ---------- */
 .lp-scene { position: relative; width: 100%; aspect-ratio: 1 / 1.08; }
 .lp-scene .lp-moon { position: absolute; inset-block-start: 0; inset-inline: 6%; width: auto; aspect-ratio: 1; }
-/* Schwarz im Bild wird per screen zu Durchsicht: der Mond scheint hinter den Zweigen. */
 .lp-ayah-sec { padding-block: clamp(3rem, 7vw, 5rem) 0; }
 
 .lp-grow { display: grid; grid-template-columns: minmax(0, 16rem) minmax(0, 1fr); gap: 0 clamp(2rem, 5vw, 5rem); align-items: start; margin-top: clamp(3rem, 7vw, 5rem); border-top: 1px solid var(--lp-rule); }
 .lp-grow-side { align-self: stretch; }
-.lp-grow-sticky { position: sticky; top: 0; height: 100svh; display: flex; flex-direction: column; justify-content: center; gap: 1.25rem; }
-.lp-grow-tree { position: relative; width: 100%; aspect-ratio: 1 / 1; }
-.lp-grow-ghost { opacity: 0.12; }
+.lp-grow-sticky { position: sticky; top: 0; height: 100svh; display: flex; flex-direction: column; justify-content: center; gap: 1.25rem; padding-block: 1.5rem; }
+.lp-grow-tree { position: relative; width: 100%; flex: 1 1 auto; min-height: 0; max-height: 46rem; }
 .lp-grow-real { clip-path: inset(calc((1 - var(--p, 1)) * 100%) 0 0 0); }
 .lp-grow-names { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column-reverse; gap: 0.15rem; border-inline-start: 1px solid var(--lp-rule); }
 .lp-grow-names li { padding: 0.1rem 0.9rem; margin-inline-start: -1px; border-inline-start: 2px solid transparent; color: var(--lp-mute); font-size: 0.95rem; transition: color 0.3s ease; }
@@ -182,15 +181,15 @@ html .lp .brand-logo { background-color: var(--lp-accent); }
 .lp-grow-hint { margin: 0; color: var(--lp-mute); font-size: 0.72rem; }
 .lp-grow-body { min-width: 0; }
 @media (max-width: 860px) {
-  .lp-grow { grid-template-columns: 1fr; }
-  .lp-grow-side { position: sticky; top: 0; height: 0; z-index: 20; align-self: auto; }
-  .lp-grow-sticky { position: absolute; inset-inline-end: 0; top: 0.75rem; height: auto; width: 3.25rem; opacity: 0.6; pointer-events: none; }
-  .lp-grow-names, .lp-grow-hint { display: none; }
+  .lp-grow { grid-template-columns: minmax(0, 1fr); }
+  /* Telefon: erst waechst der Baum auf seiner eigenen Buehne, dann kommen die Kapitel. */
+  .lp-grow-side { height: 210svh; }
+  .lp-grow-names { display: none; }
+  .lp-grow-hint { text-align: center; }
+  .lp-chapter:first-child { border-top: 1px solid var(--lp-rule); }
 }
 .lp-chapter { padding-block: clamp(2.5rem, 5vw, 4rem); border-top: 1px solid var(--lp-rule); display: flex; flex-direction: column; gap: 1.75rem; }
 .lp-chapter:first-child { border-top: 0; padding-top: 2.5rem; }
-.lp-chap { padding-inline-end: 5.5rem; }
-@media (min-width: 861px) { .lp-chap { padding-inline-end: 0; } }
 .lp-chap-n { margin: 0 0 1rem; color: var(--lp-accent); text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.75rem; }
 html[lang="ar"] .lp-chap-n { text-transform: none; letter-spacing: 0; font-size: 0.95rem; }
 .lp-chap .title-l { max-width: 16ch; }
@@ -207,10 +206,6 @@ html[lang="ar"] .lp-chap-n { text-transform: none; letter-spacing: 0; font-size:
 .lp-closing2 { margin-top: clamp(3rem, 6vw, 5rem); padding-block: clamp(3rem, 7vw, 5rem) 0; border-top: 1px solid var(--lp-rule); margin-inline: auto; max-width: 72rem; }
 .lp-closing2-text { padding-inline: clamp(1.25rem, 4vw, 2.5rem); }
 .lp-closing2-text .title-xl { margin: 0 0 2rem; max-width: 14ch; }
-.lp-wide { width: 100%; }
-.lp-wide img { width: 100%; height: auto; display: block; }
-.lp-orb { width: min(100%, 24rem); }
-.lp-orb img { width: 100%; height: auto; display: block; }
 .lp-words { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 2rem; border-top: 1px solid var(--lp-rule); }
 .lp-words li { padding-block: 1.5rem; }
 .lp-words h3 { font-size: clamp(1.7rem, 3vw, 2.4rem) !important; color: var(--lp-accent); margin-bottom: 0.6rem; }
@@ -324,15 +319,11 @@ html[lang="ar"] .lp-aside-title { text-transform: none; letter-spacing: 0; font-
 .lp-scene { -webkit-mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent), linear-gradient(to bottom, #000 72%, transparent); -webkit-mask-composite: source-in; mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent), linear-gradient(to bottom, #000 72%, transparent); mask-composite: intersect; }
 .lp-scene { background: var(--lp-bg); }
 
-/* ---------- Baum in der Navigation: nur die Krone, gruen, ohne Huegel ---------- */
-.lp-olive { position: relative; overflow: hidden; width: 100%; aspect-ratio: 540 / 560; }
-.lp-olive-in { position: absolute; inset: 0; }
-.lp-olive-in::after { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 60% 54% at 54% 44%, transparent 62%, var(--lp-bg) 100%); }
-.lp-olive img, .lp-olive video { position: absolute; left: 0; top: 0; width: 237%; max-width: none; height: auto; transform: translate(-53.9%, -5.6%); filter: hue-rotate(150deg) saturate(0.85); mix-blend-mode: screen; }
-.lp-grow-tree { aspect-ratio: 540 / 560; }
-.lp-grow-ghost, .lp-grow-real { position: absolute; inset: 0; }
-.lp-grow-ghost { opacity: 0.22; filter: grayscale(1) brightness(1.7); }
-.lp-grow-real { clip-path: inset(calc((1 - var(--p, 1)) * 100%) 0 0 0); }
+/* ---------- Der Baum neben den Kapiteln ---------- */
+.lp-olive { position: relative; width: 100%; aspect-ratio: 900 / 933; }
+.lp-olive img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.lp-grow-ghost, .lp-grow-real { position: absolute; inset-block: 0; inset-inline: -2.25rem; width: auto; height: 100%; aspect-ratio: auto; }
+.lp-grow-ghost { opacity: 0.16; }
 
 /* Kapitel: klarer Abstand, Untergruppen mit eigener Trennlinie */
 .lp-chapter { gap: 2.75rem; padding-block: clamp(3.5rem, 7vw, 5.5rem); }
@@ -344,9 +335,6 @@ html[lang="ar"] .lp-aside-title { text-transform: none; letter-spacing: 0; font-
 .dev-tree { display: none; }
 @media (min-width: 1024px) { .dev-tree { display: block; position: absolute; right: 0; top: 50%; width: 22rem; transform: translateY(-50%); pointer-events: none; } }
 
-.lp-olive-in::after { z-index: 1; }
-.lp-olive-in::after { inset: -2px; }
-.lp-olive-in { clip-path: inset(3px); }
 .lp-nav-link { font-size: 0.9rem; color: var(--lp-mute); transition: color .15s; } .lp-nav-link:hover { color: var(--lp-ink); } html[lang="ar"] .lp-nav-link { font-size: 1rem; }
 
 .lp-fm > * { min-width: 0; }
@@ -570,7 +558,6 @@ html[lang="ar"] .lp-app-name { font-weight: 600; letter-spacing: 0; }
 
 .lp-app-body > .lp-chapter:first-child { border-top: 1px solid var(--lp-rule); }
 .lp-app-body .lp-chap .title-l { max-width: 18ch; }
-.lp-app-body .lp-chap { padding-inline-end: 0; }
 .lp-app-body .lp-list li:last-child { border-bottom: 0; }
 .lp-app-sources { margin: 1.5rem 0 0; padding-top: 1.25rem; border-top: 1px solid var(--lp-rule); color: var(--lp-mute); font-size: 0.85rem; }
 
@@ -598,7 +585,7 @@ html[lang="ar"] .lp-app-points li { line-height: 1.95; }
 .lp-app-closing .title-l { max-width: 14ch; }
 html[lang="ar"] .lp-app-closing .title-l { max-width: 22ch; }
 .lp-app-closing-cta { display: flex; flex-direction: column; align-items: flex-start; gap: 2rem; }
-@media (prefers-reduced-motion: reduce) { .lp-app-arrow { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .lp-app-arrow { transition: none; } .lp-grow-side { height: auto; } .lp-grow-real { clip-path: none; } }
 @media (max-width: 420px) { .lp-logo .brand-logo { height: 2.6rem; } .lp-header-nav { gap: 0.5rem; } .lp-pills a { padding: 0.25rem 0.4rem; } }
 
 /* ---------- Store-QR-Codes ---------- */

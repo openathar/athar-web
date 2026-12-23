@@ -15,6 +15,7 @@ export type LandingCopy = {
   menu: string;
   nav: { label: string; href: string }[];
   join: string;
+  treeAlt: string;
   cosmosOrbAlt: string;
   cosmos: { zoomIn: string; zoomOut: string; zoomReset: string; zoomHint: string };
   hero: {
@@ -52,7 +53,6 @@ export type LandingCopy = {
     lead: string;
     cards: { title: string; body: string; cta: string }[];
     bridgeAlt: string;
-    landscapeAlt: string;
   };
 };
 
@@ -69,6 +69,7 @@ export const landingCopy: Record<Locale, LandingCopy> = {
     ],
     join: "Mitmachen",
     cosmos: { zoomIn: "Hineinzoomen", zoomOut: "Herauszoomen", zoomReset: "Ansicht zurücksetzen", zoomHint: "Ziehen zum Drehen · Strg/⌘ + Scroll oder Pinch zum Zoomen" },
+    treeAlt: "Ein Ölbaum aus Licht mit Wurzeln, Stamm und Krone",
     cosmosOrbAlt: "Eine Kugel aus leuchtenden Wurzeln und Ästen, wie ein Netz um die Erde",
     hero: {
       eyebrow: "Islamische Plattform · kostenlos · offen",
@@ -82,7 +83,7 @@ export const landingCopy: Record<Locale, LandingCopy> = {
     },
     what: {
       title: "Fünf Dinge, die bleiben sollen.",
-      imgAlt: "Eine Treppe aus Stein, von Moos und Pflanzen überwachsen, in grünem Licht",
+      imgAlt: "Ein Stammquerschnitt mit Jahresringen aus Licht",
       items: [
         { title: "Gebetszeiten", body: "Astronomisch berechnet, mit den gängigen Methoden. Nach dem ersten Standortabruf läuft es auch ohne Netz." },
         { title: "Qibla-Kompass", body: "Nutzt die Sensoren deines Geräts und rechnet offline." },
@@ -99,7 +100,7 @@ export const landingCopy: Record<Locale, LandingCopy> = {
         "Die Zeiten rechnet dein Gerät. Kein Konto, keine Cloud, nichts, was dir hinterherläuft.",
         "Der Code liegt offen auf GitHub. Jede Zeile, die jemand beisteuert, läuft weiter, auch wenn er längst woanders ist.",
       ],
-      imgAlt: "Zwei Hände aus Wurzeln, die einander berühren, leuchtend grün",
+      imgAlt: "Zwei Olivenzweige aus Licht, deren Spitzen sich fast berühren",
     },
     promise: {
       title: "Frei. Ohne Kleingedrucktes.",
@@ -143,7 +144,6 @@ export const landingCopy: Record<Locale, LandingCopy> = {
         },
       ],
       bridgeAlt: "Zwei Bäume, deren leuchtende Äste sich über einer Brücke treffen",
-      landscapeAlt: "Weite Landschaft im Morgenlicht, grün und blau",
     },
   },
 
@@ -159,6 +159,7 @@ export const landingCopy: Record<Locale, LandingCopy> = {
     ],
     join: "Join in",
     cosmos: { zoomIn: "Zoom in", zoomOut: "Zoom out", zoomReset: "Reset view", zoomHint: "Drag to turn · Ctrl/⌘ + scroll or pinch to zoom" },
+    treeAlt: "An olive tree made of light, with roots, trunk and crown",
     cosmosOrbAlt: "A sphere of glowing roots and branches, like a net around the earth",
     hero: {
       eyebrow: "Islamic platform · free · open",
@@ -172,7 +173,7 @@ export const landingCopy: Record<Locale, LandingCopy> = {
     },
     what: {
       title: "Five things meant to last.",
-      imgAlt: "A stone staircase overgrown with moss and plants, lit green",
+      imgAlt: "A section through a trunk, its growth rings made of light",
       items: [
         { title: "Prayer times", body: "Calculated astronomically with the common methods. After the first location lookup it works offline." },
         { title: "Qibla compass", body: "Uses your device's sensors and calculates offline." },
@@ -189,7 +190,7 @@ export const landingCopy: Record<Locale, LandingCopy> = {
         "Your device works out the times. No account, no cloud, nothing following you around.",
         "The code is open on GitHub. Every line someone adds keeps running long after they've moved on.",
       ],
-      imgAlt: "Two hands made of roots, touching, glowing green",
+      imgAlt: "Two olive branches made of light, their tips almost touching",
     },
     promise: {
       title: "Free. No small print.",
@@ -233,7 +234,6 @@ export const landingCopy: Record<Locale, LandingCopy> = {
         },
       ],
       bridgeAlt: "Two trees whose glowing branches meet over a bridge",
-      landscapeAlt: "A wide landscape in morning light, green and blue",
     },
   },
 
@@ -249,6 +249,7 @@ export const landingCopy: Record<Locale, LandingCopy> = {
     ],
     join: "شاركنا",
     cosmos: { zoomIn: "تكبير", zoomOut: "تصغير", zoomReset: "إعادة العرض", zoomHint: "اسحب للتدوير · Ctrl/⌘ مع التمرير أو القرص للتكبير" },
+    treeAlt: "شجرة زيتون من نور بجذورها وجذعها وتاجها",
     cosmosOrbAlt: "كرة من جذور وأغصان متوهجة كأنها شبكة حول الأرض",
     hero: {
       eyebrow: "منصّة إسلامية · مجانية · مفتوحة",
@@ -262,7 +263,7 @@ export const landingCopy: Record<Locale, LandingCopy> = {
     },
     what: {
       title: "خمسة أشياء نريدها أن تبقى.",
-      imgAlt: "درج حجري تكسوه الطحالب والنباتات بضوء أخضر",
+      imgAlt: "مقطع من جذع شجرة حلقاته من نور",
       items: [
         { title: "مواقيت الصلاة", body: "تُحسب فلكيًا بالطرق المعتمدة. وبعد تحديد الموقع أول مرة تعمل دون إنترنت." },
         { title: "بوصلة القبلة", body: "تستعين بحسّاسات جهازك وتحسب دون اتصال." },
@@ -279,7 +280,7 @@ export const landingCopy: Record<Locale, LandingCopy> = {
         "جهازك هو الذي يحسب المواقيت. لا حساب ولا سحابة، ولا شيء يلاحقك.",
         "الشيفرة مفتوحة على GitHub. وكل سطرٍ يضيفه أحدهم يبقى عاملًا بعد أن ينصرف إلى غيره.",
       ],
-      imgAlt: "يدان من جذور تتلامسان بضوء أخضر",
+      imgAlt: "غصنا زيتون من نور يكاد طرفاهما يتلامسان",
     },
     promise: {
       title: "مجانية. بلا شروط خفية.",
@@ -323,7 +324,6 @@ export const landingCopy: Record<Locale, LandingCopy> = {
         },
       ],
       bridgeAlt: "شجرتان تلتقي أغصانهما المضيئة فوق جسر",
-      landscapeAlt: "مشهد واسع في ضوء الصباح بالأخضر والأزرق",
     },
   },
 };

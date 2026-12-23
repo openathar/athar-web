@@ -56,19 +56,19 @@ npm test        # reference tests against athan-core-java values
 
 Calm and quiet: a deep-navy night palette with one gold accent (a single CSS
 variable), Plus Jakarta Sans throughout (headings set by weight and tracking,
-not a second face), Amiri for Arabic. No gradients, no glass, no glow, no
-serifs, no ticker bands. Arabic always renders as real webfont typography,
-never as an image.
+not a second face), Amiri for Arabic. No gradients, no glass, no
+serifs, no ticker bands; the only glow is actual light (the lantern and the
+swarm of lights). Arabic always renders as real webfont typography, never as
+an image.
 
 All spacing uses logical CSS properties (`ps-*`, `border-s`, etc.) so RTL
 mirrors correctly with no special-casing.
 
 ## Media and licences
 
-The tree video, its poster and a few images on the start page come from a
-third-party template and their **licence is not clarified yet** — see
-[`public/beit-athar/CREDITS.md`](public/beit-athar/CREDITS.md). Do not
-reuse them elsewhere; the plan is to replace them with our own artwork.
+The olive tree and the pictures on the start page are our own artwork, grown
+from geometry in `lib/light-forms.ts` and rendered live or as still images —
+see [`public/light/CREDITS.md`](public/light/CREDITS.md).
 
 ## Honest state of the calculation logic
 

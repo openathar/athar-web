@@ -4,11 +4,14 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { OliveTree } from "./olive-tree";
 
 /**
- * Der Baum waechst mit dem Text: links haftet das Bild, rechts laufen die
- * Kapitel (Wurzeln bis Samen). Der Scroll-Fortschritt setzt nur `--p` am
- * Wrapper (kein React-Render pro Scroll-Event); das Bild wird per clip-path
- * von unten nach oben freigegeben. Ein blasses Duplikat zeigt vorab die
- * Form, die entsteht. Kapitelnamen links markieren, wo man gerade ist.
+ * Der Baum waechst mit dem Text: links haftet der Baum, rechts laufen die
+ * Kapitel (Wurzeln bis Samen). Gezeichnet wird er vom Lichterschwarm
+ * (components/light/swarm-home.ts, `data-light="tree"`). Ohne ihn zeigt ein
+ * Standbild dasselbe: der Scroll-Fortschritt setzt nur `--p` am Wrapper (kein
+ * React-Render pro Scroll-Event), das Bild wird per clip-path von unten nach
+ * oben freigegeben, ein blasses Duplikat zeigt vorab die Form. Kapitelnamen
+ * markieren, wo man gerade ist. Auf dem Telefon hat der Baum eine eigene
+ * Buehne vor dem ersten Kapitel.
  */
 export function TreeGrow({
   children,
@@ -22,6 +25,7 @@ export function TreeGrow({
   hint: string;
 }) {
   const wrap = useRef<HTMLDivElement>(null);
+  const side = useRef<HTMLElement>(null);
   const [active, setActive] = useState(0);
 
   useEffect(() => {
@@ -31,7 +35,8 @@ export function TreeGrow({
       const el = wrap.current;
       if (!el) return;
       const vh = window.innerHeight;
-      const r = el.getBoundingClientRect();
+      // Am Schreibtisch begleitet die Spalte alle Kapitel, auf dem Telefon ist sie nur die Buehne.
+      const r = side.current!.getBoundingClientRect();
       const p = Math.min(1, Math.max(0, ((vh * 0.55 - r.top) / Math.max(1, r.height - vh * 0.1)) * 1.2));
       el.style.setProperty("--p", p.toFixed(4));
       let a = 0;
@@ -55,10 +60,10 @@ export function TreeGrow({
 
   return (
     <div ref={wrap} className="lp-grow" style={{ ["--p" as string]: 1 }}>
-      <aside className="lp-grow-side">
+      <aside ref={side} className="lp-grow-side">
         <div className="lp-grow-sticky">
-          <div className="lp-grow-tree" role="img" aria-label={alt}>
-            <OliveTree still className="lp-grow-ghost" />
+          <div className="lp-grow-tree" role="img" aria-label={alt} data-light="tree">
+            <OliveTree className="lp-grow-ghost" />
             <OliveTree className="lp-grow-real" />
           </div>
           <ol className="lp-grow-names" aria-hidden>
