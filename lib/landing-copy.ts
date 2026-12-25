@@ -25,7 +25,8 @@ export type LandingCopy = {
     lead: string;
     stats: { value: string; label: string }[];
   };
-  what: { title: string; imgAlt: string; items: { title: string; body: string }[] };
+  /** What works here on the website; what needs the phone in your hand is in app-copy.ts (`band.only`). `href`: anchor, or a path below the locale. */
+  what: { imgAlt: string; items: { title: string; body: string; href: string }[]; elsewhere: string };
   ways: {
     label: string;
     words: [string, string, string];
@@ -74,7 +75,7 @@ export const landingCopy: Record<Locale, LandingCopy> = {
     hero: {
       eyebrow: "Islamische Plattform · kostenlos · offen",
       title: ["Eine Spur,", "die weiterläuft."],
-      lead: "Gebetszeiten, Qibla, Quran und der islamische Kalender. Kostenlos, ohne Werbung, ohne Tracking, mit offenem Code. Gebaut als Sadaqah Jariyah, damit der Lohn weiterläuft.",
+      lead: "Gebetszeiten, Qibla, Mond, Kalender und Bittgebete. Kostenlos, ohne Werbung, ohne Tracking, mit offenem Code. Gebaut als Sadaqah Jariyah, damit der Lohn weiterläuft.",
       stats: [
         { value: "100 %", label: "lokal berechnet, kein Server nötig" },
         { value: "0", label: "Tracker, Werbebanner, Konten" },
@@ -82,15 +83,16 @@ export const landingCopy: Record<Locale, LandingCopy> = {
       ],
     },
     what: {
-      title: "Fünf Dinge, die bleiben sollen.",
       imgAlt: "Ein Stammquerschnitt mit Jahresringen aus Licht",
       items: [
-        { title: "Gebetszeiten", body: "Astronomisch berechnet, mit den gängigen Methoden. Nach dem ersten Standortabruf läuft es auch ohne Netz." },
-        { title: "Qibla-Kompass", body: "Nutzt die Sensoren deines Geräts und rechnet offline." },
-        { title: "Quran und Adhkar", body: "Ein Mushaf zum Offline-Lesen, dazu Hisn al-Muslim, Ruqyah und die täglichen Adhkar." },
-        { title: "Ohne Überwachung", body: "Khatma-Ziele, Tasbeeh und das Ramadan-Dashboard. Deine Daten bleiben bei dir." },
-        { title: "Offene API", body: "Kostenlos und ohne Account: Gebetszeiten, Qibla, Hijri-Kalender, Mondphase und Städtesuche für alle, die darauf aufbauen wollen." },
+        { title: "Gebetszeiten", body: "Für jede Stadt, gerechnet in deinem Browser. Wähl einen Ort am Globus.", href: "#chapter-roots" },
+        { title: "Bittgebete durch den Tag", body: "Vom Aufwachen bis in die Nacht, jedes mit seiner Quelle und einem Bild im Licht seiner Stunde.", href: "#duas" },
+        { title: "Mond und Hijri-Kalender", body: "Die Mondphase von heute, der Mond eines Tages, der dir wichtig ist, und die nächsten Termine.", href: "#cosmos" },
+        { title: "Ramadan", body: "Der Zeitplan für den ganzen Monat und eine Karte, wo die Sichel voraussichtlich zu sehen ist.", href: "/ramadan" },
+        { title: "Gefühle", body: "Ein Baum mit 133 Gefühlen nach dem Modell von Amin Sabry. Such deins.", href: "#feelings" },
+        { title: "Offene API", body: "Kostenlos und ohne Account: Gebetszeiten, Qibla, Hijri-Kalender, Mondphase und Städtesuche.", href: "/developers" },
       ],
+      elsewhere: "Qibla-Kompass, Tasbih und Erinnerungen gibt es in der App",
     },
     ways: {
       label: "so ist es gedacht",
@@ -129,8 +131,8 @@ export const landingCopy: Record<Locale, LandingCopy> = {
       cards: [
         {
           title: "Benutzen",
-          body: "Gebetszeiten, Qibla und Kalender, ohne Anmeldung. Wenn es dir hilft, sag es weiter.",
-          cta: "Ausprobieren",
+          body: "Hier auf der Seite oder in der App, beides ohne Anmeldung. Wenn es dir hilft, sag es weiter.",
+          cta: "Zur App →",
         },
         {
           title: "Mitbauen",
@@ -164,7 +166,7 @@ export const landingCopy: Record<Locale, LandingCopy> = {
     hero: {
       eyebrow: "Islamic platform · free · open",
       title: ["A trace", "that keeps going."],
-      lead: "Prayer times, Qibla, the Qur'an and the Hijri calendar. Free, no ads, no tracking, open code. Built as Sadaqah Jariyah, so the reward keeps running.",
+      lead: "Prayer times, Qibla, the moon, the Hijri calendar and du’as. Free, no ads, no tracking, open code. Built as Sadaqah Jariyah, so the reward keeps running.",
       stats: [
         { value: "100%", label: "calculated locally, no server needed" },
         { value: "0", label: "trackers, ads, accounts" },
@@ -172,15 +174,16 @@ export const landingCopy: Record<Locale, LandingCopy> = {
       ],
     },
     what: {
-      title: "Five things meant to last.",
       imgAlt: "A section through a trunk, its growth rings made of light",
       items: [
-        { title: "Prayer times", body: "Calculated astronomically with the common methods. After the first location lookup it works offline." },
-        { title: "Qibla compass", body: "Uses your device's sensors and calculates offline." },
-        { title: "Qur'an and Adhkar", body: "A Mushaf you can read offline, plus Hisn al-Muslim, Ruqyah and the daily Adhkar." },
-        { title: "No surveillance", body: "Khatma goals, Tasbeeh and the Ramadan dashboard. Your data stays with you." },
-        { title: "Open API", body: "Free and without an account: prayer times, Qibla, Hijri calendar, moon phase and city lookup for anyone who wants to build on them." },
+        { title: "Prayer times", body: "For any city, calculated in your browser. Pick a place on the globe.", href: "#chapter-roots" },
+        { title: "Du’as through the day", body: "From waking to the middle of the night, each with its source and a picture in the light of its hour.", href: "#duas" },
+        { title: "Moon and Hijri calendar", body: "Tonight’s phase, the moon of a day that matters to you, and the dates coming up.", href: "#cosmos" },
+        { title: "Ramadan", body: "The timetable for the whole month, and a map of where the crescent is likely to be seen.", href: "/ramadan" },
+        { title: "Feelings", body: "A tree with 133 feelings, after the model of Amin Sabry. Find yours.", href: "#feelings" },
+        { title: "Open API", body: "Free and without an account: prayer times, Qibla, Hijri calendar, moon phase and city lookup.", href: "/developers" },
       ],
+      elsewhere: "The Qibla compass, tasbih and reminders are in the app",
     },
     ways: {
       label: "the idea",
@@ -219,8 +222,8 @@ export const landingCopy: Record<Locale, LandingCopy> = {
       cards: [
         {
           title: "Use it",
-          body: "Prayer times, Qibla and calendar, no sign-up. If it helps you, tell someone.",
-          cta: "Try it",
+          body: "Here on the site or in the app, both without signing up. If it helps you, tell someone.",
+          cta: "To the app →",
         },
         {
           title: "Help build it",
@@ -254,7 +257,7 @@ export const landingCopy: Record<Locale, LandingCopy> = {
     hero: {
       eyebrow: "منصّة إسلامية · مجانية · مفتوحة",
       title: ["أثر", "لا ينقطع."],
-      lead: "مواقيت الصلاة والقبلة والقرآن والتقويم الهجري. مجانية، بلا إعلانات وبلا تتبّع، وشيفرتها مفتوحة. بُنيت صدقةً جارية ليبقى الأجر.",
+      lead: "مواقيت الصلاة والقبلة والقمر والتقويم الهجري والأدعية. مجانية، بلا إعلانات وبلا تتبّع، وشيفرتها مفتوحة. بُنيت صدقةً جارية ليبقى الأجر.",
       stats: [
         { value: "100%", label: "تُحسب على جهازك، دون حاجة إلى خادم" },
         { value: "0", label: "أدوات تتبّع وإعلانات وحسابات" },
@@ -262,15 +265,16 @@ export const landingCopy: Record<Locale, LandingCopy> = {
       ],
     },
     what: {
-      title: "خمسة أشياء نريدها أن تبقى.",
       imgAlt: "مقطع من جذع شجرة حلقاته من نور",
       items: [
-        { title: "مواقيت الصلاة", body: "تُحسب فلكيًا بالطرق المعتمدة. وبعد تحديد الموقع أول مرة تعمل دون إنترنت." },
-        { title: "بوصلة القبلة", body: "تستعين بحسّاسات جهازك وتحسب دون اتصال." },
-        { title: "القرآن والأذكار", body: "مصحف تقرؤه دون اتصال، مع حصن المسلم والرقية وأذكار اليوم." },
-        { title: "بلا مراقبة", body: "أهداف الختمة والتسبيح ولوحة رمضان. وتبقى بياناتك عندك." },
-        { title: "واجهة برمجية مفتوحة", body: "مجانية وبلا حساب: مواقيت وقبلة وتقويم هجري وطور القمر والبحث عن المدن لمن أراد أن يبني عليها." },
+        { title: "مواقيت الصلاة", body: "لأي مدينة، تُحسب في متصفحك. اختر مكانًا على الكرة الأرضية.", href: "#chapter-roots" },
+        { title: "أدعية اليوم والليلة", body: "من الاستيقاظ إلى جوف الليل، ولكل دعاء مصدره وصورة بضوء ساعته.", href: "#duas" },
+        { title: "القمر والتقويم الهجري", body: "طور القمر الليلة، وقمر يومٍ يهمّك، والمناسبات القادمة.", href: "#cosmos" },
+        { title: "رمضان", body: "إمساكية الشهر كله، وخريطة تبيّن أين يُتوقَّع أن يُرى الهلال.", href: "/ramadan" },
+        { title: "المشاعر", body: "شجرة فيها ١٣٣ شعورًا وفق نموذج أمين صبري. ابحث عن شعورك.", href: "#feelings" },
+        { title: "واجهة برمجية مفتوحة", body: "مجانية وبلا حساب: مواقيت وقبلة وتقويم هجري وطور القمر والبحث عن المدن.", href: "/developers" },
       ],
+      elsewhere: "بوصلة القبلة والتسبيح والتذكيرات في التطبيق",
     },
     ways: {
       label: "الفكرة",
@@ -309,8 +313,8 @@ export const landingCopy: Record<Locale, LandingCopy> = {
       cards: [
         {
           title: "استخدمها",
-          body: "المواقيت والقبلة والتقويم دون تسجيل. وإن نفعتك فدُلّ غيرك عليها.",
-          cta: "جرّبها",
+          body: "هنا في الموقع أو في التطبيق، وكلاهما دون تسجيل. وإن نفعتك فدُلّ غيرك عليها.",
+          cta: "إلى التطبيق ←",
         },
         {
           title: "ساهم في بنائها",

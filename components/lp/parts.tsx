@@ -8,29 +8,6 @@ export const pad = (n: number, l: Locale) => {
   return l === "ar" ? toArabicDigits(s) : s;
 };
 
-/** Nummerierte Liste ohne Kaesten: Linie, Nummer, Titel, Text. */
-export function NumberedList({
-  items,
-  locale,
-  start = 1,
-}: {
-  items: { title: string; body: string }[];
-  locale: Locale;
-  start?: number;
-}) {
-  return (
-    <ol className="lp-list">
-      {items.map((it, i) => (
-        <li key={it.title}>
-          <span className="lp-list-n mono">{pad(i + start, locale)}</span>
-          <h3>{it.title}</h3>
-          <p>{it.body}</p>
-        </li>
-      ))}
-    </ol>
-  );
-}
-
 export function Section({
   id,
   eyebrow,

@@ -1,6 +1,7 @@
 import type { Feeling } from "./emotion-map.ts";
 import { STAGE } from "./emotion-map.ts";
 import { TAU, add, bell, between, colonise, leaf, len, mix, norm, onSphere, pack, pick, rngOf, spread, sub, thicken, type Form, type Light, type Seg, type Twig, type V3 } from "./light-kit.ts";
+import type { TreeBody } from "./light-tree-body.ts";
 
 /**
  * The olive tree at the waterline: branches in the air, roots in the water, the heart as a flower between them, and
@@ -9,10 +10,11 @@ import { TAU, add, bell, between, colonise, leaf, len, mix, norm, onSphere, pack
  *
  * `birth` holds what a light is, because each kind answers the water in its own way (Mode.Water in light-engine.ts):
  * the whole number is the kind, the fraction a number of its own (for Kind.Feeling the running number / 256).
+ * `body` also collects the solid tree under the lights.
  */
 export const Kind = { Wood: 0, Leaf: 1, Root: 2, Surface: 3, Free: 4, Feeling: 5, Mirror: 6, Thread: 7 } as const;
 
-export function waterTree(n: number, feelings: Feeling[], tall: boolean, seed = 29): Form {
+export function waterTree(n: number, feelings: Feeling[], tall: boolean, body?: TreeBody, seed = 29): Form {
   const r = rngOf(seed);
   const stage = STAGE[tall ? "tall" : "wide"];
   const at = (f: Feeling): V3 => {
@@ -79,6 +81,25 @@ export function waterTree(n: number, feelings: Feeling[], tall: boolean, seed = 
   }
   const crown = grow(air, [0, 1].map((s): V3 => [(s ? 1 : -1) * thick * 1.45, fork * 0.93, 0]), step, 0.05, thick);
   const roots = grow(deep, [-2, -1, 0, 1, 2].map((k): V3 => [k * thick * 0.9, -thick * 0.6, bell(r) * thick]), step, -0.05, thick * 0.8);
+
+  if (body) {
+    const STEPS = 14;
+    for (let stem = 0; stem < 2; stem++) {
+      const axis = (t: number): V3 => {
+        const lean = stem * Math.PI + 0.4 + t * 2;
+        const apart = thick * (0.45 + 1.25 * t * t);
+        return [Math.cos(lean) * apart, t * fork - thick * 0.4, Math.sin(lean) * apart];
+      };
+      const girth = (t: number) => thick * (0.72 + 0.28 * (1 - t) + 1.25 * (1 - t) ** 3);
+      for (let s = 0; s < STEPS; s++) {
+        const [t0, t1] = [s / STEPS, (s + 1) / STEPS];
+        body.limb(axis(t0), girth(t0), axis(t1), girth(t1), 1, 1.01, t0 * fork, t1 * fork);
+      }
+    }
+    body.crown(crown, fork, { thin: thick * 0.3, size: tall ? 1.5 : 0.8, spread: step * 1.1 });
+    // In the water the light runs up from the tips.
+    for (const t of roots) if (t.parent >= 0) body.limb(roots[t.parent].p, roots[t.parent].r, t.p, t.r, 0, 0.01, -roots[t.parent].dist, -t.dist);
+  }
 
   const wood: Light[] = [];
   spread(fibres, Math.round(m * 0.07), r, wood);

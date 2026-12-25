@@ -4,44 +4,24 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { OliveTree } from "./olive-tree";
 
 /**
- * Der Baum waechst mit dem Text: links haftet der Baum, rechts laufen die
- * Kapitel (Wurzeln bis Samen). Gezeichnet wird er vom Lichterschwarm
- * (components/light/swarm-home.ts, `data-light="tree"`). Ohne ihn zeigt ein
- * Standbild dasselbe: der Scroll-Fortschritt setzt nur `--p` am Wrapper (kein
- * React-Render pro Scroll-Event), das Bild wird per clip-path von unten nach
- * oben freigegeben, ein blasses Duplikat zeigt vorab die Form. Kapitelnamen
- * markieren, wo man gerade ist. Auf dem Telefon hat der Baum eine eigene
- * Buehne vor dem ersten Kapitel.
+ * Der Baum begleitet die Kapitel: Von der Buehne (tree-stage.tsx) rueckt er an die Seite, rechts laufen die Kapitel
+ * (Wurzeln bis Samen). Gezeichnet wird er vom Lichterschwarm (components/light/swarm-home.ts, `data-light="tree"`),
+ * ohne ihn steht ein Standbild da. Die Kapitelnamen fuehren zu ihrem Kapitel; der Teil des Baums, der zum gelesenen
+ * oder beruehrten Namen gehoert, leuchtet (`data-focus`). Auf dem Telefon gibt es die Spalte nicht.
  */
-export function TreeGrow({
-  children,
-  names,
-  alt,
-  hint,
-}: {
-  children: ReactNode;
-  names: string[];
-  alt: string;
-  hint: string;
-}) {
+export function TreeGrow({ children, chapters, alt, label }: { children: ReactNode; chapters: { id: string; name: string }[]; alt: string; label: string }) {
   const wrap = useRef<HTMLDivElement>(null);
-  const side = useRef<HTMLElement>(null);
   const [active, setActive] = useState(0);
+  const [hover, setHover] = useState<number | null>(null);
 
   useEffect(() => {
+    const heads = [...wrap.current!.querySelectorAll<HTMLElement>("[data-chapter]")];
     let raf = 0;
     const update = () => {
       raf = 0;
-      const el = wrap.current;
-      if (!el) return;
-      const vh = window.innerHeight;
-      // Am Schreibtisch begleitet die Spalte alle Kapitel, auf dem Telefon ist sie nur die Buehne.
-      const r = side.current!.getBoundingClientRect();
-      const p = Math.min(1, Math.max(0, ((vh * 0.55 - r.top) / Math.max(1, r.height - vh * 0.1)) * 1.2));
-      el.style.setProperty("--p", p.toFixed(4));
       let a = 0;
-      el.querySelectorAll<HTMLElement>("[data-chapter]").forEach((c, i) => {
-        if (c.getBoundingClientRect().top < vh * 0.55) a = i;
+      heads.forEach((h, i) => {
+        if (h.getBoundingClientRect().top < window.innerHeight * 0.55) a = i;
       });
       setActive(a);
     };
@@ -59,23 +39,30 @@ export function TreeGrow({
   }, []);
 
   return (
-    <div ref={wrap} className="lp-grow" style={{ ["--p" as string]: 1 }}>
-      <aside ref={side} className="lp-grow-side">
+    <div ref={wrap} className="lp-grow">
+      <aside className="lp-grow-side">
         <div className="lp-grow-sticky">
-          <div className="lp-grow-tree" role="img" aria-label={alt} data-light="tree">
-            <OliveTree className="lp-grow-ghost" />
-            <OliveTree className="lp-grow-real" />
+          <div className="lp-grow-tree" role="img" aria-label={alt} data-light="tree" data-focus={hover ?? active}>
+            <OliveTree />
           </div>
-          <ol className="lp-grow-names" aria-hidden>
-            {names.map((n, i) => (
-              <li key={n} className={i === active ? "is-active" : undefined}>
-                {n}
-              </li>
-            ))}
-          </ol>
-          <p className="lp-grow-hint mono" aria-hidden>
-            {hint}
-          </p>
+          <nav aria-label={label}>
+            <ol className="lp-grow-names">
+              {chapters.map((c, i) => (
+                <li key={c.id} className={i === active ? "is-active" : undefined}>
+                  <a
+                    href={`#${c.id}`}
+                    aria-current={i === active ? "location" : undefined}
+                    onPointerEnter={() => setHover(i)}
+                    onPointerLeave={() => setHover(null)}
+                    onFocus={() => setHover(i)}
+                    onBlur={() => setHover(null)}
+                  >
+                    {c.name}
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </nav>
         </div>
       </aside>
       <div className="lp-grow-body">{children}</div>

@@ -94,7 +94,8 @@ export type AppCopy = {
   privacyLink: string;
   closing: string;
   /** Abschnitt auf der Startseite. */
-  band: { eyebrow: string; title: string; lead: string; more: string };
+  /** Abschnitt der Startseite: was es nur in der App gibt (was die Seite selbst kann: landing-copy.ts, `what`). */
+  band: { eyebrow: string; title: string; lead: string; only: { title: string; body: string }[]; more: string };
 };
 
 /** "Berlin – Mekka: 137° von Norden, 4.130 km", mit den Zahlen, die auch auf dem Bildschirm stehen. */
@@ -223,8 +224,16 @@ export const appCopy: Record<Locale, AppCopy> = {
     closing: "Free. No ads. No data collected.",
     band: {
       eyebrow: "The app · iPhone and iPad",
-      title: "Athar on your phone.",
-      lead: "Prayer times, Qibla, the moon, tasbih and du’as — calculated on your phone, free, with no ads and no data collected.",
+      title: "Only in the app.",
+      lead: "Some things need the phone in your hand. That is why these are only in the app, free, with no ads and no data collected.",
+      only: [
+        { title: "Tasbih", body: "Every count lights up a part of the tree. A hundred make it whole." },
+        { title: "Qibla compass", body: "Hold the phone flat and turn until the needle points to the Kaaba." },
+        { title: "Prayer reminders", body: "One for each prayer, set on the phone itself, with no push service." },
+        { title: "Adhkar with a counter", body: "Morning and evening, each with its source." },
+        { title: "Your heart", body: "Choose what you feel and receive a verse of the Qur’an and a du’a." },
+        { title: "Widgets", body: "The next prayer and the moon on your home screen." },
+      ],
       more: "More about the app",
     },
   },
@@ -345,8 +354,16 @@ export const appCopy: Record<Locale, AppCopy> = {
     closing: "Kostenlos. Ohne Werbung. Ohne Datenerfassung.",
     band: {
       eyebrow: "Die App · iPhone und iPad",
-      title: "Athar auf deinem Telefon.",
-      lead: "Gebetszeiten, Qibla, Mond, Tasbih und Du’as — auf deinem Telefon berechnet, kostenlos, ohne Werbung und ohne Datenerfassung.",
+      title: "Nur in der App.",
+      lead: "Manches braucht das Telefon in deiner Hand. Diese Dinge gibt es deshalb nur in der App, kostenlos, ohne Werbung und ohne Datenerfassung.",
+      only: [
+        { title: "Tasbih", body: "Jede Zählung lässt am Baum ein Licht aufgehen. Hundert ergeben einen vollen Baum." },
+        { title: "Qibla-Kompass", body: "Halte das Telefon flach und dreh dich, bis die Nadel zur Kaaba zeigt." },
+        { title: "Gebetserinnerungen", body: "Für jedes Gebet, auf dem Telefon selbst eingestellt, ohne Push-Dienst." },
+        { title: "Adhkar mit Zähler", body: "Morgens und abends, jedes mit seiner Quelle." },
+        { title: "Dein Herz", body: "Wähle, was du fühlst, und erhalte einen Vers aus dem Qur’an und ein Du’a." },
+        { title: "Widgets", body: "Das nächste Gebet und der Mond auf dem Home-Bildschirm." },
+      ],
       more: "Mehr über die App",
     },
   },
@@ -467,8 +484,16 @@ export const appCopy: Record<Locale, AppCopy> = {
     closing: "مجاني. بلا إعلانات. لا يجمع أي بيانات.",
     band: {
       eyebrow: "التطبيق · آيفون وآيباد",
-      title: "«أثر» على هاتفك.",
-      lead: "مواقيت الصلاة والقبلة والقمر والتسبيح والأدعية — تُحسب على هاتفك، مجانًا، بلا إعلانات ولا جمع للبيانات.",
+      title: "في التطبيق وحده.",
+      lead: "بعض الأشياء تحتاج إلى الهاتف في يدك، ولذلك تجدها في التطبيق وحده، مجانًا، بلا إعلانات ولا جمع للبيانات.",
+      only: [
+        { title: "التسبيح", body: "مع كل تسبيحة يضيء جزء من الشجرة، وبمئة تكتمل." },
+        { title: "بوصلة القبلة", body: "أمسك الهاتف أفقيًّا ودُر حتى تشير الإبرة إلى الكعبة." },
+        { title: "تذكير بالصلاة", body: "لكل صلاة إن شئت، يُضبط على الهاتف نفسه بلا خادم وسيط." },
+        { title: "أذكار بعدّاد", body: "في الصباح والمساء، ولكل ذكر مصدره." },
+        { title: "قلبك", body: "اختر ما تشعر به، فتجد له آية من القرآن ودعاءً." },
+        { title: "أدوات الشاشة", body: "الصلاة التالية والقمر على شاشتك الرئيسية." },
+      ],
       more: "المزيد عن التطبيق",
     },
   },

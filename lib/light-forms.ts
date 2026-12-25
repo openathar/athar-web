@@ -6,6 +6,7 @@
  * Light, sky, plant and geometry only: no letterforms, no figures (AGENTS.md).
  */
 import { TAU, add, bell, between, colonise, leaf, len, mix, norm, onSphere, pack, pick, rngOf, spread, sub, thicken, type Form, type Light, type Seg, type Twig, type V3 } from "./light-kit.ts";
+import { TreeBody } from "./light-tree-body.ts";
 import { dayAt } from "./month-arc.ts";
 
 
@@ -14,9 +15,9 @@ import { dayAt } from "./month-arc.ts";
 /**
  * The olive tree. Reference size = its whole height, roots included: ground at y = 0, crown to about 0.78,
  * roots to about −0.2. `birth` follows the chapters of the start page: roots 0–1, trunk 1–2, branches 2–3,
- * leaves 3–4, fruit 4–5, seeds 5–6.
+ * leaves 3–4, fruit 4–5, seeds 5–6. `body` also collects the solid tree: the wood and the blossoms.
  */
-export function tree(n: number, seed = 11): Form {
+export function tree(n: number, seed = 11, body?: TreeBody): Form {
   const r = rngOf(seed);
   const out: Light[] = [];
 
@@ -42,6 +43,13 @@ export function tree(n: number, seed = 11): Form {
         const p = at(s / 14);
         const q = at((s + 1) / 14);
         fibres.push({ p, q, r: 0.0012, birth: 1 + (s / 14) * 0.8, end: 1 + ((s + 1) / 14) * 0.8, stretch: 3.4, size: 0.92, tint: 0.62 + 0.3 * Math.sin(a0 * 2), weight: len(sub(q, p)) * (1 - 0.45 * (s / 14) ** 3) });
+      }
+    }
+    if (body) {
+      const STEPS = 18;
+      for (let s = 0; s < STEPS; s++) {
+        const [t0, t1] = [s / STEPS, (s + 1) / STEPS];
+        body.limb(axis(stem, t0 * FORK), girth(t0), axis(stem, t1 * FORK), girth(t1), 1 + t0 * 0.8, 1 + t1 * 0.8, t0 * FORK, t1 * FORK);
       }
     }
   }
@@ -70,6 +78,7 @@ export function tree(n: number, seed = 11): Form {
   thicken(nodes, 0.0019, 0.0235);
   const far = nodes.reduce((m, t) => Math.max(m, t.dist), 0);
   const limbs: Seg[] = [];
+  body?.crown(nodes, FORK);
   for (const t of nodes) {
     if (t.parent < 0) continue;
     const from = nodes[t.parent];
@@ -117,6 +126,8 @@ export function tree(n: number, seed = 11): Form {
       const q = add(at, d, 0.016);
       const rad = radius * (1 - t) ** 0.8;
       const b = birth + (1 - birth) * 0.9 * t;
+      // Light runs from the tips of the roots toward the trunk.
+      body?.limb(at, rad, q, radius * (1 - (i + 1) / steps) ** 0.8, b, b + 0.03, -0.35 * b, -0.35 * (b + 0.03));
       roots.push({ p: at, q, r: rad, birth: b, end: b + 0.03, stretch: 3, size: 0.5 + Math.min(0.5, rad * 40), tint: 0.75, weight: 0.3 + rad * 110 });
       if (r() < 0.16 && left > 0.07) root(q, norm(add(d, onSphere(r), 0.9)), rad * 0.55, left * between(r, 0.35, 0.6) * (1 - t * 0.5), b);
       at = q;

@@ -2,8 +2,10 @@ import type { Form } from "~/lib/light-kit";
 import { BackdropPass, type Backdrop } from "./backdrop-pass";
 import type { Feel } from "./feeling-motion";
 import { ZONES, ZONE_GLSL, link, uniforms } from "./gl";
-import { COLOURS, LAMP, SURFACE } from "./glsl";
+import type { TreeMesh } from "~/lib/light-tree-body";
+import { COLOURS, FELT, LAMP, SURFACE, WIND } from "./glsl";
 import { LanternPass, type Lamp } from "./lantern-pass";
+import { TreePass, type TreeScene } from "./tree-pass";
 
 /**
  * The swarm: a few thousand soft lights, drawn as points with WebGL 2. Every form lives in one float texture;
@@ -51,6 +53,8 @@ export type Target = {
 export type Group = { first: number; count: number; from: Target; to: Target; mix: number };
 export type Zone = { x: number; y: number; w: number; h: number; keep: number; feather: number; /** What stays of the broad light behind (backdrop). */ behind?: number };
 
+export type Feeling = { feel: Feel; /** Phase of the waves. */ phase: number; at: [number, number]; to: [number, number]; /** Middle of the movement; follows `at` softly. */ centre: [number, number]; /** 0–1: a feeling is chosen; the line to its counterpart. */ chosen: number; thread: number; hover: [number, number] };
+
 export type Scene = {
   time: number;
   groups: Group[];
@@ -72,7 +76,10 @@ export type Scene = {
   backdrop?: Backdrop;
   /** The solid lantern. */
   lamp?: Lamp;
-  feeling?: { feel: Feel; /** Phase of the waves. */ phase: number; at: [number, number]; to: [number, number]; /** Middle of the movement; follows `at` softly. */ centre: [number, number]; /** 0–1: a feeling is chosen; the line to its counterpart. */ chosen: number; thread: number; hover: [number, number] };
+  /** The solid trees under the lights of Mode.Tree and Mode.Water. */
+  tree?: TreeScene;
+  waterTree?: TreeScene;
+  feeling?: Feeling;
 };
 
 const WIDTH = 512;
@@ -85,18 +92,15 @@ layout(location = 0) in vec4 seed;
 uniform sampler2D forms;
 uniform int rows;
 uniform vec2 res;
-uniform float dpr, time, grow, scroll, rise, dot1, kindle, mixing;
+uniform float dpr, time, grow, scroll, rise, dot1, kindle, mixing, solid;
 uniform ivec2 mode, form;
 uniform vec4 placeA, placeB; // x, y, scale, turn
 uniform vec2 lookA, lookB;   // level, share
 uniform vec4 river;          // lantern x, y, moon x, y
 uniform vec2 moon;           // radius, has lantern
 uniform vec3 pointer;
-uniform vec4 feelA, feelB, feelC; // wave, chop, mirror, swirl; pull, shake, drift, lean; lift, rise, flow, glow
 uniform vec4 pair;                // the chosen place and its counterpart, in units
-uniform vec2 centre;              // where the movement has its middle; follows the chosen place softly
 uniform vec4 choice;              // chosen, thread, hovered place
-uniform float phase;
 out vec4 vColor;
 out vec3 vShape; // cos, sin, stretch
 
@@ -104,6 +108,8 @@ const float TAU = 6.2831853;
 ${COLOURS}
 ${LAMP}
 ${SURFACE}
+${FELT}
+${WIND}
 ${ZONE_GLSL}
 
 float ease(float x) { x = clamp(x, 0.0, 1.0); return x * x * (3.0 - 2.0 * x); }
@@ -133,10 +139,7 @@ Spot formed(int f, vec4 place, int m, int id) {
   s.light = clamp(0.75 + p.z * 1.1, 0.16, 1.3);
 
   if (m == 1) {
-    // Wind: the higher, the more; the roots stand still.
-    float h = max(0.0, a.y);
-    p.x += h * h * 0.035 * sin(time * 0.55 + a.x * 2.2) + h * 0.004 * sin(time * 1.7 + a.x * 21.0 + a.y * 17.0);
-    p.y += h * 0.004 * sin(time * 1.3 + a.x * 17.0);
+    p.xy += breeze(a.xyz, time);
     float born = ease((grow - a.w) / 0.42);
     // Before its hour a light hangs in the air as mist, sinking slowly, and the crown is only guessed.
     float fall = fract(seed.x + time * (0.012 + 0.016 * seed.y));
@@ -150,7 +153,9 @@ Spot formed(int f, vec4 place, int m, int id) {
     float hazy = sin(fall * 3.14159) * mix(0.17, 0.8, ember);
     float spark = born * (1.0 - born) * 4.0;
     float settled = mix(1.0, 0.86 + 0.24 * sin(time * (0.5 + seed.x) + seed.y * TAU), 0.55);
-    s.light = mix(hazy, s.light * settled, born) + spark * 0.55;
+    // On the solid tree they are only its glints; fruit and seeds keep their full light.
+    float bare = mix(1.0, a.w < 4.0 ? 0.42 : 1.0, solid);
+    s.light = mix(hazy, s.light * settled * bare, born) + spark * 0.55;
     s.size = mix(mix(0.85, 1.6, ember), s.size, born) * (1.0 + spark * 0.7);
     s.stretch = mix(1.0, s.stretch, born * born);
     s.tint = mix(0.9, s.tint, born);
@@ -211,19 +216,10 @@ Spot formed(int f, vec4 place, int m, int id) {
       p.y += surface(p.x, time, wave, phase);
       s.light *= 0.55 + 0.55 * sin(p.x * 60.0 + phase + own * TAU) + 0.35 * min(wave, 1.0);
     } else {
-      // Crown and roots: held at the trunk, free at the tips.
-      float free_ = min(1.0, length(p.xy) * 2.2);
-      float air = above * p.y;
-      p.x += air * air * 0.05 * sin(time * 0.5 + p.x * 3.0) * (1.0 + wave * 0.8) + air * 0.006 * sin(time * 1.6 + p.x * 23.0);
-      p.x += (1.0 - above) * p.y * 0.05 * sin(time * 0.35 + p.y * 9.0) * (1.0 + wave * 0.5);
-      p.y += (1.0 - above) * surface(p.x, time, wave * 0.35, phase);
-      p.y *= 1.0 + 0.17 * feelC.x * above * free_;
-      p.x *= 1.0 - 0.10 * feelC.x * above * free_;
-      vec2 from = p.xy - c0;
-      float close_ = exp(-dot(from, from) * 9.0);
-      p.xy -= from * pull * (0.10 + 0.16 * close_) * free_;
-      p.xy += normalize(from + 1e-4) * feelB.w * 0.055 * close_ * free_;
-      p.xy += feelB.y * 0.0042 * vec2(sin(time * 37.0 + seed.x * 60.0), cos(time * 41.0 + seed.y * 60.0)) * (0.4 + free_);
+      // Crown and roots.
+      float close_;
+      p.xy = felt(p.xy, time, seed.xy, close_);
+      if (kind < 3.0) s.light *= mix(1.0, 0.55, solid); // glints on the solid tree
       if (kind == 1.0 && seed.w > 0.62 && drift < 0.0) {
         // Leaves let go, fall and go on sinking under the surface.
         float t = fract(seed.x + time * 0.035 * (0.6 + 0.8 * seed.y));
@@ -412,6 +408,8 @@ export class LightEngine {
   private readonly u: ReturnType<typeof uniforms>;
   private readonly backdrop: BackdropPass | null;
   private readonly lantern: LanternPass | null;
+  private tree: TreePass | null = null;
+  private waterTree: TreePass | null = null;
   private readonly rows: number;
   private readonly seeds: WebGLBuffer;
   private readonly texture: WebGLTexture;
@@ -465,6 +463,12 @@ export class LightEngine {
     }
   }
 
+  /** Wood and blossoms for `Scene.tree` or `Scene.waterTree`; without them the lights alone draw the tree. */
+  setTree(mesh: TreeMesh, water: boolean) {
+    this[water ? "waterTree" : "tree"] = TreePass.create(this.gl, mesh, water);
+    this.gl.bindBuffer(this.gl.ARRAY_BUFFER, this.seeds);
+  }
+
   resize(width: number, height: number, dpr: number) {
     const { gl } = this;
     this.width = width;
@@ -491,6 +495,9 @@ export class LightEngine {
     }
     if (s.backdrop) this.backdrop?.draw(s.backdrop, { count: zones, rects: this.zoneRects, looks: this.zoneLooks, behind: this.zoneBehind }, this.width, this.height, this.dpr, s.time);
     if (s.lamp && s.lamp.solid > 0) this.lantern?.draw(s.lamp, this.width, this.height, this.dpr, s.time);
+    const quiet = { count: zones, rects: this.zoneRects, looks: this.zoneLooks };
+    if (s.tree) this.tree?.draw(s.tree, quiet, this.width, this.height, this.dpr, s.time);
+    if (s.waterTree) this.waterTree?.draw(s.waterTree, quiet, this.width, this.height, this.dpr, s.time, s.feeling);
 
     gl.useProgram(this.program);
     gl.bindVertexArray(null);
@@ -500,6 +507,7 @@ export class LightEngine {
     gl.uniform1f(this.u("dpr"), this.dpr);
     gl.uniform1f(this.u("time"), s.time);
     gl.uniform1f(this.u("grow"), s.grow);
+    gl.uniform1f(this.u("solid"), (s.tree && this.tree) || (s.waterTree && this.waterTree) ? 1 : 0);
     gl.uniform1f(this.u("scroll"), s.scroll);
     gl.uniform1f(this.u("rise"), s.rise);
     gl.uniform1f(this.u("dot1"), s.dot);
@@ -545,6 +553,8 @@ export class LightEngine {
     const { gl } = this;
     this.backdrop?.dispose();
     this.lantern?.dispose();
+    this.tree?.dispose();
+    this.waterTree?.dispose();
     gl.deleteBuffer(this.seeds);
     gl.deleteTexture(this.texture);
     gl.deleteProgram(this.program);

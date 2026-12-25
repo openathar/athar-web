@@ -1,7 +1,9 @@
+import { moonPhaseAt } from "@openathar/athan-core-ts";
 import { STAGE, type Motion } from "~/lib/emotion-map";
 import { GIRIH_CELL } from "~/lib/light-forms";
 import { FLAME_Y, HOOK_Y } from "~/lib/light-lantern";
 import type { RamadanMoment } from "~/lib/ramadan-soon";
+import { visitorNow } from "~/lib/visitor-now";
 import type { Backdrop } from "./backdrop-pass";
 import { FEEL, REST, type Feel } from "./feeling-motion";
 import { Slot, type FormsReply, type FormsRequest } from "./forms-slots";
@@ -10,13 +12,13 @@ import { LightEngine, Mode, type Group, type Scene, type Target, type Zone } fro
 
 /**
  * The start page's one swarm. When the page opens it gathers to the Ramadan lantern; brass and glass close around
- * it, the flame is lit, and out of it the lights go on: around the moon, down through the page, into the olive tree
- * that grows with the chapters, into the picture of each chapter, into the eight-fold pattern, and at last into the
- * tree at the waterline, where every feeling is one light. Positions come from the page itself (`data-light` marks),
- * so the layout stays in charge.
+ * it, the flame is lit, and out of it the lights go on: around the moon, down through the page, onto the stage where
+ * the olive tree grows under tonight's moon (tree-pass.ts gives it wood and blossoms), into the picture of each
+ * chapter, into the eight-fold pattern, and at last into the tree at the waterline, where every feeling is one light.
+ * Positions come from the page itself (`data-light` marks), so the layout stays in charge.
  *
- * Desktop: two groups. The first stays with the tree at the side, the second visits the chapters' pictures.
- * Phone: one group; the tree has its own stage before the chapters (lp.css, `.lp-grow-side`).
+ * Desktop: two groups. From the stage the tree moves to the side of the chapters and the first group stays with it;
+ * the second visits the chapters' pictures. Phone: one group; the tree stays on its stage.
  *
  * `still` (reduced motion): one unmoving picture of the hero that scrolls with the page; everything below it is
  * shown by the still images.
@@ -24,7 +26,7 @@ import { LightEngine, Mode, type Group, type Scene, type Target, type Zone } fro
 
 /** Text the lights dim behind; Qur'an, du'a and names of Allah, where they go out. */
 const DIM =
-  ".lp-header, .lp-hero2-text > *, .lp-facts, .lp-chap, .lp-grow-body .reveal, .lp-grow-body .lp-sub-block, .lp-grow-names, .lp-grow-hint, .lp-mymoon-facts, .lp-mymoon-label, .fl-head, .fl-panel, .fl-find, .fl-foot, .lp-appband, .lp-closing2-text, .lp-footer";
+  ".lp-header, .lp-hero2-text > *, .lp-facts, .lp-chap, .lp-grow-body .reveal, .lp-grow-body .lp-sub-block, .lp-grow-names, .lp-birth-text, .lp-mymoon-facts, .lp-mymoon-label, .fl-head, .fl-panel, .fl-find, .fl-foot, .lp-appband, .lp-closing2-text, .lp-footer";
 /** The names standing in the tree. */
 const NAMES = ".fl-name:not(.is-back)";
 const DARK = ".lp-ayah, .dd, .lp-name, .quran:not(.fl-ar)";
@@ -44,6 +46,7 @@ export function startHomeSwarm(host: HTMLElement, page: HTMLElement, moment: Ram
   const mark = (name: string) => page.querySelector<HTMLElement>(`[data-light="${name}"]`);
   const treeBox = mark("tree");
   const grow = page.querySelector<HTMLElement>(".lp-grow");
+  const birth = mark("birth");
   const body = page.querySelector<HTMLElement>(".lp-grow-body");
   const moon = page.querySelector<HTMLElement>(".lp-hero2-moon .lp-scene");
   const pattern = mark("girih");
@@ -52,7 +55,7 @@ export function startHomeSwarm(host: HTMLElement, page: HTMLElement, moment: Ram
   const lampBox = mark("lamp");
   const after = page.querySelector(".fl-foot");
   const slots = (["rings", "branches", "sphere", "twins"] as const).map(mark);
-  if (!treeBox || !grow || !body || !moon || !pattern || !calm || !lake || !lampBox || !after || slots.some((s) => !s)) return null;
+  if (!treeBox || !birth || !grow || !body || !moon || !pattern || !calm || !lake || !lampBox || !after || slots.some((s) => !s)) return null;
 
   const phone = window.matchMedia("(max-width: 860px)");
   const small = phone.matches;
@@ -70,8 +73,9 @@ export function startHomeSwarm(host: HTMLElement, page: HTMLElement, moment: Ram
   const work = () => {
     worker = new Worker(new URL("./forms-worker.ts", import.meta.url));
     worker.onmessage = (e: MessageEvent<FormsReply>) => {
-      const { slot, first, form, last } = e.data;
+      const { slot, first, form, last, mesh } = e.data;
       engine.setForm(slot, form, first);
+      if (mesh) engine.setTree(mesh, slot === Slot.Water);
       if (slot === Slot.Lamp) begin();
       if (!last) return;
       grownUp = true;
@@ -105,14 +109,30 @@ export function startHomeSwarm(host: HTMLElement, page: HTMLElement, moment: Ram
   const released: Target = { mode: Mode.Sky, x: 0, y: 0, scale: 1, level: 1, share: small ? 0.32 : 0.3 };
   const sky: Target = { mode: Mode.Sky, x: 0, y: 0, scale: 1, level: 0.5, share: 0.045 };
 
+  /** 0 on the stage, 1 beside the chapters. */
+  const aside = () => (small ? 0 : smooth(height, 0.42 * height, grow.getBoundingClientRect().top));
   const treeAt = (): Target => {
-    const box = treeBox.getBoundingClientRect();
-    const text = body.getBoundingClientRect();
-    // Beside the text the crown may use the margin of the page, too.
-    const room = small ? width : (rtl ? width - text.right : text.left) - 12;
-    const scale = Math.min(box.height, room / 0.98, 820);
-    const x = small ? box.left + box.width / 2 : rtl ? width - Math.min(room - scale * 0.48, room / 2 + 40) : Math.min(room - scale * 0.48, room / 2 + 40);
-    return { mode: Mode.Tree, form: Slot.Tree, x, y: box.top + (box.height - scale) / 2 + scale * 0.79, scale, turn: 0.12 * Math.sin(time * 0.07) + turnBy, level: small ? 1 : clamp(scale / 560, 0.6, 1.25), share: 1 };
+    const stage = birth.getBoundingClientRect();
+    const k = aside();
+    // On the stage: held in the window while the stage passes; on the phone it leaves with it.
+    const scale0 = small ? Math.min(width * 1.16, height * 0.66) : Math.min(height * 0.88, width * 0.62);
+    const x0 = small ? width / 2 : width * (rtl ? 0.36 : 0.64);
+    const y0 = height * (small ? 0.83 : 0.82) + Math.max(0, stage.top) + (small ? Math.min(0, stage.bottom - height) : 0);
+    let [x, y, scale] = [x0, y0, scale0];
+    if (k > 0) {
+      const box = treeBox.getBoundingClientRect();
+      const text = body.getBoundingClientRect();
+      const held = treeBox.parentElement!.getBoundingClientRect().top;
+      // Beside the text the crown may use the margin of the page, too.
+      const room = (rtl ? width - text.right : text.left) - 12;
+      const scale1 = Math.min(box.height, room / 0.98, 820);
+      const in1 = Math.min(room - scale1 * 0.48, room / 2 + 40);
+      const y1 = box.top - Math.max(0, held) + (box.height - scale1) / 2 + scale1 * 0.79;
+      x += ((rtl ? width - in1 : in1) - x) * k;
+      y += (y1 - y) * k;
+      scale += (scale1 - scale) * k;
+    }
+    return { mode: Mode.Tree, form: Slot.Tree, x, y, scale, turn: 0.12 * Math.sin(time * 0.07) + turnBy, level: clamp(scale / 560, 0.6, 1.25), share: 1 };
   };
   const slotAt = (el: HTMLElement, form: number, level: number, turn: () => number) => (): Target => {
     const r = el.getBoundingClientRect();
@@ -218,7 +238,7 @@ export function startHomeSwarm(host: HTMLElement, page: HTMLElement, moment: Ram
     feeling.phase += dt * (0.5 + 2.1 * feeling.feel.chop);
   };
   const toSky: Stop = { el: calm, start: 0.9, end: 0.35, edge: "top", target: () => sky };
-  const toTree: Stop = { el: grow, start: 0.95, end: 0.25, edge: "top", target: treeAt };
+  const toTree: Stop = { el: birth, start: 0.95, end: 0.1, edge: "top", target: treeAt };
   const toGirih: Stop = { el: pattern, start: 1.0, end: 0.52, edge: "middle", target: girihAt };
   const toWater: Stop = { el: lake, start: small ? 0.95 : 1.0, end: 0.38, edge: "top", target: waterAt };
   const toEnd: Stop = { el: after, start: 0.45, end: 0, edge: "top", target: () => sky };
@@ -233,6 +253,8 @@ export function startHomeSwarm(host: HTMLElement, page: HTMLElement, moment: Ram
     ? [[first, toSky, toTree, ...pictures, toGirih, toWater, toEnd]]
     : [[first, toSky, toTree, toGirih, toWater, toEnd], [first, toSky, toTree, ...pictures, toGirih, toWater, toEnd]];
   const place = routes.map(() => -1);
+  /** The tree's place in the first route. */
+  const TREE = routes[0].indexOf(toTree);
 
   /** Position along a route: 2.4 = 40 % of the way from stop 2 to stop 3. */
   const along = (stops: Stop[]) => {
@@ -247,16 +269,73 @@ export function startHomeSwarm(host: HTMLElement, page: HTMLElement, moment: Ram
     return 0;
   };
 
-  /** How far the tree has grown, 0–6.5: each chapter grows its own part while it comes in. */
-  const chapters = [...body.children];
+  /** The way through the stage, 0–1: first the light falls, then the tree grows out of the place where it landed. */
+  const FALL = 0.12;
+  /** On the desktop the grown tree stands alone for this many screens after the words have gone (lp.css, `.lp-birth`). */
+  const ALONE = 0.8;
+  const staged = () => {
+    const r = birth.getBoundingClientRect();
+    return clamp((0.12 * height - r.top) / Math.max(1, r.height - ((small ? 0 : ALONE) + 0.88) * height));
+  };
+  /** How far the tree has grown, 0–6.5: to the open crown on the stage; fruit and seeds come with their chapters. */
+  const late = [...body.children].slice(-2);
   const grown = () => {
-    if (small) {
-      const r = grow.querySelector(".lp-grow-side")!.getBoundingClientRect();
-      return 5.4 * clamp((0.35 * height - r.top) / Math.max(1, r.height - 0.95 * height));
-    }
-    let g = 0;
-    for (const c of chapters) g += clamp((0.7 * height - c.getBoundingClientRect().top) / (0.8 * height)) * 1.08;
+    let g = 4.15 * clamp((staged() - FALL) / 0.72);
+    if (small) return g * 1.25;
+    for (const c of late) g += clamp((0.7 * height - c.getBoundingClientRect().top) / (0.8 * height)) * 1.18;
     return g;
+  };
+
+  /* ---------- The solid tree ---------- */
+
+  const phase = (moonPhaseAt(visitorNow()).phaseAngle * Math.PI) / 180;
+  const touch = { x: 0, y: 0, age: -1 };
+  const parts: [number, number, number, number] = [0, 0, 0, 0];
+  let fallen = 0;
+  let landed = -1;
+  let treePlace: Target | undefined;
+  /** `there`: how much of the first group stands in the tree. */
+  const treeScene = (dt: number, there: number, pinned: boolean): Scene["tree"] => {
+    if (there <= 0) {
+      treePlace = undefined;
+      touch.age = -1;
+      return undefined;
+    }
+    const at = treeAt();
+    treePlace = at;
+    const p = staged();
+    // The light falls in its own time, never faster than the eye can follow.
+    fallen = growth > 0.4 ? 1 : clamp(fallen + clamp(p / FALL - fallen, -2 * dt, 0.55 * dt));
+    landed = fallen < 1 ? -1 : landed < 0 && growth > 0.4 ? 9 : Math.max(0, landed) + dt;
+    if (touch.age >= 0) touch.age = touch.age > 9 ? -1 : touch.age + dt;
+    // The chapter being read lights its part of the tree (tree-grow.tsx).
+    const focus = aside() > 0.6 ? Number(treeBox.dataset.focus ?? -1) : -1;
+    for (const i of [0, 1, 2, 3] as const) parts[i] += ((focus === i ? 1 : 0) - parts[i]) * (1 - Math.exp(-dt * 2.5));
+    const away = small ? 0 : aside();
+    const up = smooth(FALL, 0.95, p);
+    const side = rtl ? -1 : 1;
+    return {
+      x: at.x,
+      y: at.y,
+      scale: at.scale,
+      turn: at.turn ?? 0,
+      grow: growth,
+      there: pinned ? 1 : there,
+      seed: fallen,
+      landed,
+      moon: { x: side * (0.06 + 0.13 * up), y: -0.42 + 0.97 * up, r: small ? 0.3 : 0.335, level: (1 - away) * there, phase },
+      hand: [(pointer.x - at.x) / at.scale, (at.y - pointer.y + top) / at.scale, pointer.strength],
+      touch: [touch.x, touch.y, touch.age],
+      parts,
+    };
+  };
+  /** A tap on the tree: a ring of light runs through it, and blossoms fly. Links and buttons keep their own meaning. */
+  const onClick = (e: MouseEvent) => {
+    if (!treePlace || growth < 3 || (e.target as Element).closest("a, button, input, select, summary")) return;
+    const x = (e.clientX - treePlace.x) / treePlace.scale;
+    const y = (treePlace.y - e.clientY) / treePlace.scale;
+    if (Math.abs(x) > 0.55 || y < -0.05 || y > 0.86) return;
+    Object.assign(touch, { x, y, age: 0 });
   };
 
   /* ---------- Quiet zones ---------- */
@@ -353,9 +432,9 @@ export function startHomeSwarm(host: HTMLElement, page: HTMLElement, moment: Ram
     names = onScreen(lake) ? [...lake.querySelectorAll(NAMES)] : [];
 
     // The scroll position leads; the lights follow in their own time.
-    const want = grown();
+    const want = fallen < 1 && place[0] < TREE + 0.5 ? 0 : grown();
     const step = want - growth;
-    growth = Math.abs(step) > 5 ? want : growth + clamp(step, -2.4 * dt, 1.15 * dt);
+    growth = Math.abs(step) > 5 || place[0] > TREE + 0.5 ? want : growth + clamp(step, -2.4 * dt, 1.15 * dt);
     turnBy += (clamp((scroll - lastScroll) * 0.0009, -0.06, 0.06) * (lastScroll < 0 ? 0 : 1) - turnBy * 0.8) * Math.min(1, dt * 2);
     lastScroll = scroll;
 
@@ -386,17 +465,33 @@ export function startHomeSwarm(host: HTMLElement, page: HTMLElement, moment: Ram
 
     // The water is there as long as the first group stands in or near it.
     const stops = routes[0];
+    // The tree is there from the first lights that reach it, and goes when they move on.
+    const arrived = clamp((place[0] - TREE + 0.75) / 0.5);
+    const tree = treeScene(dt, arrived * (1 - clamp((place[0] - TREE) * 1.5)), place[0] <= TREE);
+    if (tree) busyUntil = Math.max(busyUntil, now + 100);
     const w = stops.length - 2;
     const there = clamp(place[0] - w + 1) * (1 - clamp(place[0] - w) * 0.75);
     if (there > 0) {
       if (feeling.feel.shake > 0.1 || feeling.feel.wave > 1) busyUntil = now + 100;
       const at = waterAt();
       const f = feeling.feel;
-      paint(groups, scroll, { water: { x: at.x, y: at.y, scale: at.scale, depth: stage.down + 0.1, level: smooth(0, 1, there), wave: f.wave, phase: feeling.phase, mirror: f.mirror } });
-    } else paint(groups, scroll, thrown(scroll));
+      paint(groups, scroll, { water: { x: at.x, y: at.y, scale: at.scale, depth: stage.down + 0.1, level: smooth(0, 1, there), wave: f.wave, phase: feeling.phase, mirror: f.mirror } }, tree, {
+        x: at.x,
+        y: at.y,
+        scale: at.scale,
+        turn: 0,
+        grow: 6.5,
+        there: clamp((place[0] - w + 0.6) / 0.5) * (1 - clamp((place[0] - w) * 1.2)),
+        seed: 1,
+        landed: -1,
+        hand: [(pointer.x - at.x) / at.scale, (at.y - pointer.y + top) / at.scale, pointer.strength],
+        touch: [0, 0, -1],
+        parts: [0.6 * f.flow, 0.6 * f.flow, 0.6 * f.flow, 0],
+      });
+    } else paint(groups, scroll, thrown(scroll), tree);
   };
 
-  const paint = (groups: Group[], scroll: number, backdrop: Backdrop | undefined) => {
+  const paint = (groups: Group[], scroll: number, backdrop: Backdrop | undefined, tree?: Scene["tree"], waterTree?: Scene["waterTree"]) => {
     const m = moon.getBoundingClientRect();
     // Looked up every time: the 3D moon replaces its placeholder once three.js has loaded.
     const disc = (moon.querySelector(".lp-moon")?.getBoundingClientRect().height || m.width * 0.88) / 2;
@@ -425,6 +520,8 @@ export function startHomeSwarm(host: HTMLElement, page: HTMLElement, moment: Ram
       kindle: 0,
       backdrop,
       lamp,
+      tree,
+      waterTree,
       feeling,
     });
   };
@@ -440,12 +537,13 @@ export function startHomeSwarm(host: HTMLElement, page: HTMLElement, moment: Ram
   const sizes = new ResizeObserver(still ? paintStill : measure);
   const stop = () => {
     // dispose() loses the context itself; by then another swarm may be running.
-    canvas.removeEventListener("webglcontextlost", stop);
+    canvas.removeEventListener("webglcontextlost", lost);
     worker?.terminate();
     cancelAnimationFrame(raf);
     sizes.disconnect();
     window.removeEventListener("pointermove", onPointer);
     window.removeEventListener("pointerdown", tap);
+    window.removeEventListener("click", onClick);
     document.documentElement.removeEventListener("pointerleave", onLeave);
     page.removeAttribute("data-swarm");
     host.classList.remove("is-still");
@@ -457,7 +555,11 @@ export function startHomeSwarm(host: HTMLElement, page: HTMLElement, moment: Ram
     page.setAttribute("data-swarm", "on"); // hides the still images (light.css)
     raf = requestAnimationFrame(frame);
   };
-  canvas.addEventListener("webglcontextlost", stop);
+  const lost = () => {
+    stop();
+    page.dataset.swarm = "off"; // the still images step in
+  };
+  canvas.addEventListener("webglcontextlost", lost);
   host.append(canvas);
   if (still) {
     host.classList.add("is-still");
@@ -469,6 +571,7 @@ export function startHomeSwarm(host: HTMLElement, page: HTMLElement, moment: Ram
   sizes.observe(canvas);
   window.addEventListener("pointermove", onPointer, { passive: true });
   window.addEventListener("pointerdown", tap, { passive: true });
+  window.addEventListener("click", onClick);
   document.documentElement.addEventListener("pointerleave", onLeave);
   work();
   return stop;

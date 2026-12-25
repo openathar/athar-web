@@ -11,6 +11,8 @@ leiten ebenfalls auf `/`. Live auf openathar.org.
 - Texte von Hand je Sprache: `lib/landing-copy.ts` (Inhalte), `lib/lp-copy.ts`
   (Kapitel, Gefühle). Kapitelnamen sachlich halten (Rechnen,
   Funktionen, Idee, Kalender, API, Mitmachen).
+- Baum-Bühne (25.12.2026): `components/lp/tree-stage.tsx`, Holz und Blüten in
+  `components/light/tree-pass.ts`, auch für den Baum der Gefühle.
 - Baum und Kapitelbilder: eigener Lichterschwarm (`components/light/`, Formen in
   `lib/light-forms.ts`), Standbilder aus `scripts/render-light.mjs`. Die
   Template-Medien mit ungeklärter Lizenz sind entfernt.

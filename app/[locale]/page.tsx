@@ -16,7 +16,8 @@ import { MoonStage } from "~/components/lp/moon-lazy";
 import { TreeGrow } from "~/components/lp/tree-grow";
 import { CosmosTabs } from "~/components/cosmos-tabs";
 import { MoonFaces } from "~/components/lp/moon-faces";
-import { NumberedList, pad } from "~/components/lp/parts";
+import { TreeStage } from "~/components/lp/tree-stage";
+import { pad } from "~/components/lp/parts";
 import { Reveal } from "~/components/reveal";
 import { DailySign } from "~/components/daily-sign";
 import { DayDuas } from "~/components/lp/day-duas/day-duas";
@@ -41,9 +42,10 @@ const CHAPTERS = ["roots", "trunk", "branches", "crown", "fruit", "seeds"] as co
  * Startseite — "Baum unter dem Mond" (frueher Variante 2).
  *
  * Hero: der echte Mond (heutige Phase); aus der Ramadan-Laterne steigen Lichter
- * zu ihm auf. Danach waechst aus ihnen der Baum, und jedes Kapitel ist ein Teil
+ * zu ihm auf. Danach waechst aus ihnen auf eigener Buehne der Baum, und jedes Kapitel ist ein Teil
  * von ihm: Wurzeln (rechnet lokal), Stamm (was traegt), Aeste (zueinander),
  * Krone (Kalender), Fruechte (API), Samen (mitmachen); die Navigation nennt sie sachlich.
+ * Was die Seite selbst kann, steht im Stamm-Kapitel; was es nur in der App gibt (Tasbih, Qibla …), im App-Abschnitt.
  */
 export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -69,10 +71,10 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   const moonLabels = { ...t.cosmos.moonView, hijri: t.dates.label };
   const iso = new Date().toISOString();
   const app = appCopy[l];
-  const appShot = screenshotsFor(l).find((s) => s.key === "moon");
+  const appShot = screenshotsFor(l).find((s) => s.key === "tasbih");
 
   const Head = ({ i }: { i: number }) => (
-    <header className="lp-chap" data-chapter={i}>
+    <header className="lp-chap" id={`chapter-${CHAPTERS[i]}`} data-chapter={i}>
       <p className="lp-chap-n mono">
         {pad(i + 1, l)} · {ch[CHAPTERS[i]].name}
       </p>
@@ -145,7 +147,9 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       </section>
 
       {/* ---------- Bittgebete durch den Tag ---------- */}
-      <DayDuas locale={l} />
+      <div id="duas">
+        <DayDuas locale={l} />
+      </div>
 
       {/* ---------- Name des Tages ---------- */}
       <section className="lp-wrap lp-pair-sec">
@@ -162,8 +166,9 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       </section>
 
       {/* ---------- Der Baum waechst ---------- */}
+      <TreeStage copy={p.v2.birth} alt={c.treeAlt} />
       <div className="lp-wrap">
-        <TreeGrow names={CHAPTERS.map((k) => ch[k].name)} alt={c.treeAlt} hint={p.v2.growHint}>
+        <TreeGrow chapters={CHAPTERS.map((k) => ({ id: `chapter-${k}`, name: ch[k].name }))} alt={c.treeAlt} label={c.menu}>
           {/* 1 Wurzeln: die Erde rechnet, der Mond zaehlt */}
           <section className="lp-chapter lp-cosmos">
             <Head i={0} />
@@ -179,12 +184,26 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
             </div>
           </section>
 
-          {/* 2 Stamm: was traegt */}
+          {/* 2 Stamm: was die Seite selbst kann */}
           <section className="lp-chapter">
             <Head i={1} />
             <LightForm form="rings" alt={c.what.imgAlt} />
             <Reveal>
-              <NumberedList items={c.what.items} locale={l} />
+              <ul className="lp-here">
+                {c.what.items.map((it) => (
+                  <li key={it.title}>
+                    <Link href={it.href.startsWith("#") ? it.href : `/${l}${it.href}`}>
+                      <h3>{it.title}</h3>
+                      <p>{it.body}</p>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+              <p className="lp-here-more">
+                <a href="#app" className="lp-link">
+                  {c.what.elsewhere} <span aria-hidden>↓</span>
+                </a>
+              </p>
             </Reveal>
           </section>
 
@@ -285,7 +304,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                   <li key={card.title}>
                     <h3>{card.title}</h3>
                     <p>{card.body}</p>
-                    <Link href={i === 0 ? `/${l}` : i === 1 ? GITHUB_ORG : `/${l}/developers`} className="lp-link">
+                    <Link href={i === 0 ? `/${l}/app` : i === 1 ? GITHUB_ORG : `/${l}/developers`} className="lp-link">
                       {card.cta}
                     </Link>
                   </li>
@@ -300,7 +319,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       <Girih />
 
       {/* ---------- Gefuehle: der Baum an der Wasserlinie ---------- */}
-      <section className="lp-wrap fl-sec" aria-labelledby="fl-title">
+      <section className="lp-wrap fl-sec" id="feelings" aria-labelledby="fl-title">
         <div className="fl-head">
           <p className="lp-eyebrow mono">{p.v3.emotions.eyebrow}</p>
           <h2 className="title-l" id="fl-title">{p.v3.emotions.title}</h2>
@@ -309,13 +328,21 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         <Feelings copy={p.v3.emotions} locale={l} />
       </section>
 
-      {/* ---------- Die App ---------- */}
-      <section className="lp-wrap" aria-labelledby="lp-appband-title">
+      {/* ---------- Nur in der App ---------- */}
+      <section className="lp-wrap" id="app" aria-labelledby="lp-appband-title">
         <div className="lp-appband">
           <div>
             <p className="lp-eyebrow mono">{app.band.eyebrow}</p>
             <h2 className="title-l" id="lp-appband-title">{app.band.title}</h2>
             <p className="lp-lead">{app.band.lead}</p>
+            <dl className="lp-only">
+              {app.band.only.map((it) => (
+                <div key={it.title}>
+                  <dt>{it.title}</dt>
+                  <dd>{it.body}</dd>
+                </div>
+              ))}
+            </dl>
             <StoreButtons locale={l} />
             <p className="lp-appband-more">
               <Link href={`/${l}/app`} className="lp-link">
@@ -323,7 +350,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
               </Link>
             </p>
           </div>
-          {appShot && <Phone shot={appShot} alt={app.shots.moon} />}
+          {appShot && <Phone shot={appShot} alt={app.shots.tasbih} />}
         </div>
       </section>
 

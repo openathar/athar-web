@@ -52,7 +52,7 @@ export function HomeLight() {
     <>
       <div ref={host} className="light-sky" aria-hidden />
       <noscript>
-        <style>{".lp-lamp img { display: block !important }"}</style>
+        <style>{".lp-lamp img, .lp-birth-tree { display: block !important } .lp-birth, .lp-birth-hold { position: static !important; height: auto !important; padding-block-end: 0 !important } .lp-birth-hint { display: none }"}</style>
       </noscript>
     </>
   );

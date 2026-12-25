@@ -170,24 +170,60 @@ html .lp .brand-logo { background-color: var(--lp-accent); }
 .lp-scene .lp-moon { position: absolute; inset-block-start: 0; inset-inline: 6%; width: auto; aspect-ratio: 1; }
 .lp-ayah-sec { padding-block: clamp(3rem, 7vw, 5rem) 0; }
 
-.lp-grow { display: grid; grid-template-columns: minmax(0, 16rem) minmax(0, 1fr); gap: 0 clamp(2rem, 5vw, 5rem); align-items: start; margin-top: clamp(3rem, 7vw, 5rem); border-top: 1px solid var(--lp-rule); }
+.lp-grow { display: grid; grid-template-columns: minmax(0, 16rem) minmax(0, 1fr); gap: 0 clamp(2rem, 5vw, 5rem); align-items: start; }
 .lp-grow-side { align-self: stretch; }
 .lp-grow-sticky { position: sticky; top: 0; height: 100svh; display: flex; flex-direction: column; justify-content: center; gap: 1.25rem; padding-block: 1.5rem; }
 .lp-grow-tree { position: relative; width: 100%; flex: 1 1 auto; min-height: 0; max-height: 46rem; }
-.lp-grow-real { clip-path: inset(calc((1 - var(--p, 1)) * 100%) 0 0 0); }
 .lp-grow-names { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column-reverse; gap: 0.15rem; border-inline-start: 1px solid var(--lp-rule); }
-.lp-grow-names li { padding: 0.1rem 0.9rem; margin-inline-start: -1px; border-inline-start: 2px solid transparent; color: var(--lp-mute); font-size: 0.95rem; transition: color 0.3s ease; }
-.lp-grow-names li.is-active { color: var(--lp-accent); border-color: var(--lp-accent); font-weight: 600; }
-.lp-grow-hint { margin: 0; color: var(--lp-mute); font-size: 0.72rem; }
+.lp-grow-names li { margin-inline-start: -1px; border-inline-start: 2px solid transparent; }
+.lp-grow-names a { display: block; padding: 0.15rem 0.9rem; color: var(--lp-mute); font-size: 0.95rem; transition: color 0.3s ease; }
+.lp-grow-names a:hover { color: var(--lp-ink); }
+.lp-grow-names li.is-active { border-color: var(--lp-accent); }
+.lp-grow-names li.is-active a { color: var(--lp-accent); font-weight: 600; }
 .lp-grow-body { min-width: 0; }
 @media (max-width: 860px) {
   .lp-grow { grid-template-columns: minmax(0, 1fr); }
-  /* Telefon: erst waechst der Baum auf seiner eigenen Buehne, dann kommen die Kapitel. */
-  .lp-grow-side { height: 210svh; }
-  .lp-grow-names { display: none; }
-  .lp-grow-hint { text-align: center; }
-  .lp-chapter:first-child { border-top: 1px solid var(--lp-rule); }
+  /* Telefon: der Baum bleibt auf seiner Buehne, danach kommen die Kapitel. */
+  .lp-grow-side { display: none; }
 }
+/* ---------- Die Buehne des Baums (tree-stage.tsx): der Weg ist lang, gehalten wird ein Fenster. ---------- */
+/* Unten Luft: der Text geht, der Baum steht einen Moment allein und wandert dann zur Seite (ALONE in swarm-home.ts). */
+.lp-birth { box-sizing: border-box; height: 440svh; padding-block-end: 80svh; margin-top: clamp(4rem, 10vw, 8rem); }
+.lp-birth-hold { position: sticky; top: 0; height: 100svh; display: flex; align-items: center; }
+.lp-birth-row { width: 100%; }
+.lp-birth-text { width: min(100%, 21rem); }
+.lp-birth-text .title-l { margin-block-end: 1.5rem; text-wrap: balance; }
+.lp-birth-text .lp-lead { color: var(--lp-mute); }
+.lp-birth-hint { margin: 2rem 0 0; font-size: 0.9rem; color: var(--lp-accent); }
+.lp-birth-tree { display: none; }
+/* Ohne Schwarm: ein Bild, ein Bildschirm. */
+.lp:is([data-swarm="off"], [data-swarm="still"]) .lp-birth { height: auto; padding-block-end: 0; }
+.lp:is([data-swarm="off"], [data-swarm="still"]) .lp-birth-hold { position: static; height: auto; }
+.lp:is([data-swarm="off"], [data-swarm="still"]) .lp-birth-row { display: grid; grid-template-columns: 21rem minmax(0, 1fr); gap: 3rem; align-items: center; }
+.lp:is([data-swarm="off"], [data-swarm="still"]) .lp-birth-tree { display: block; max-width: 44rem; }
+.lp:is([data-swarm="off"], [data-swarm="still"]) .lp-birth-hint { display: none; }
+@media (max-width: 860px) {
+  .lp-birth { height: 300svh; padding-block-end: 0; }
+  .lp-birth-hold { align-items: flex-start; padding-block-start: 1.5rem; }
+  .lp-birth-text .title-l { font-size: 2.1rem; margin-block-end: 0.75rem; }
+  .lp-birth-text .lp-lead { font-size: 1rem; margin: 0; }
+  .lp-birth-hint { margin-block-start: 0.75rem; }
+  .lp:is([data-swarm="off"], [data-swarm="still"]) .lp-birth-row { grid-template-columns: minmax(0, 1fr); }
+}
+/* Anker: Luft ueber der Ueberschrift. */
+.lp :is(.lp-chap, #duas, #feelings, #app, #cosmos) { scroll-margin-block-start: 3rem; }
+
+/* Was die Seite kann: ganze Zeilen als Weg dorthin. */
+.lp-here { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--lp-rule); }
+.lp-here a { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 0.4rem 2rem; align-items: baseline; padding-block: 1.4rem; border-top: 1px solid var(--lp-rule); transition: border-color 0.25s ease; }
+.lp-here h3 { font-size: 1.35rem; font-weight: 600; letter-spacing: -0.01em; transition: color 0.25s ease; }
+html[lang="ar"] .lp-here h3 { font-weight: 700; letter-spacing: 0; }
+.lp-here p { margin: 0; color: var(--lp-mute); }
+.lp-here a:is(:hover, :focus-visible) { border-color: var(--lp-accent); }
+.lp-here a:is(:hover, :focus-visible) h3 { color: var(--lp-accent); }
+.lp-here-more { margin: 1.75rem 0 0; }
+@media (max-width: 760px) { .lp-here a { grid-template-columns: minmax(0, 1fr); } }
+
 .lp-chapter { padding-block: clamp(2.5rem, 5vw, 4rem); border-top: 1px solid var(--lp-rule); display: flex; flex-direction: column; gap: 1.75rem; }
 .lp-chapter:first-child { border-top: 0; padding-top: 2.5rem; }
 .lp-chap-n { margin: 0 0 1rem; color: var(--lp-accent); text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.75rem; }
@@ -254,8 +290,7 @@ html[lang="ar"] .lp-aside-title { text-transform: none; letter-spacing: 0; font-
 /* ---------- Der Baum neben den Kapiteln ---------- */
 .lp-olive { position: relative; width: 100%; aspect-ratio: 900 / 933; }
 .lp-olive img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
-.lp-grow-ghost, .lp-grow-real { position: absolute; inset-block: 0; inset-inline: -2.25rem; width: auto; height: 100%; aspect-ratio: auto; }
-.lp-grow-ghost { opacity: 0.16; }
+.lp-grow-tree .lp-olive { position: absolute; inset-block: 0; inset-inline: -2.25rem; width: auto; height: 100%; aspect-ratio: auto; }
 
 /* Kapitel: klarer Abstand, Untergruppen mit eigener Trennlinie */
 .lp-chapter { gap: 2.75rem; padding-block: clamp(3.5rem, 7vw, 5.5rem); }
@@ -453,7 +488,7 @@ html[lang="ar"] .lp-app-points li { line-height: 1.95; }
 .lp-app-closing .title-l { max-width: 14ch; }
 html[lang="ar"] .lp-app-closing .title-l { max-width: 22ch; }
 .lp-app-closing-cta { display: flex; flex-direction: column; align-items: flex-start; gap: 2rem; }
-@media (prefers-reduced-motion: reduce) { .lp-app-arrow { transition: none; } .lp-grow-side { height: auto; } .lp-grow-real { clip-path: none; } }
+@media (prefers-reduced-motion: reduce) { .lp-app-arrow { transition: none; } }
 @media (max-width: 420px) { .lp-logo .brand-logo { height: 2.6rem; } .lp-header-nav { gap: 0.5rem; } .lp-pills a { padding: 0.25rem 0.4rem; } }
 
 /* ---------- Store-QR-Codes ---------- */
@@ -471,5 +506,9 @@ html[lang="ar"] .lp-app-closing .title-l { max-width: 22ch; }
 .lp-appband .title-l { margin-bottom: 1.25rem; }
 .lp-appband .lp-lead { margin-bottom: 2rem; }
 .lp-appband-more { margin: 1.5rem 0 0; }
-.lp-appband .lp-phone { width: min(15rem, 100%); margin-inline: auto; }
+.lp-only { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 2.5rem; margin: 0 0 2.5rem; }
+.lp-only dt { font-size: 1.1rem; font-weight: 600; }
+.lp-only dd { margin: 0.25rem 0 0; color: var(--lp-mute); line-height: 1.6; }
+@media (max-width: 520px) { .lp-only { grid-template-columns: minmax(0, 1fr); } }
+.lp-appband .lp-phone { width: min(19rem, 100%); margin-inline: auto; }
 @media (max-width: 760px) { .lp-appband { grid-template-columns: 1fr; } .lp-appband .lp-phone { width: min(12rem, 60%); } }

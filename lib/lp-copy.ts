@@ -26,7 +26,7 @@ export type LpCopy = {
     tryIt: string;
   };
   v1: { eyebrow: string; title: [string, string]; lead: string; featTitle: string; codeTitle: string; codeLead: string; };
-  v2: { eyebrow: string; title: [string, string]; lead: string; factsTitle: string; datesTitle: string; featTitle: string; growHint: string; faces: { title: string; hint: string; inDays: string; today: string; days: string }; chapters: Record<"roots" | "trunk" | "branches" | "crown" | "fruit" | "seeds", { name: string; title: string }> };
+  v2: { eyebrow: string; title: [string, string]; lead: string; factsTitle: string; datesTitle: string; featTitle: string; birth: { title: string; lead: string; hint: string }; faces: { title: string; hint: string; inDays: string; today: string; days: string }; chapters: Record<"roots" | "trunk" | "branches" | "crown" | "fruit" | "seeds", { name: string; title: string }> };
   v3: { emotions: EmotionCopy; eyebrow: string; title: [string, string]; lead: string; word: string; ayahLabel: string; waysTitle: string; commitLabel: string };
 };
 
@@ -95,11 +95,11 @@ export const lpCopy: Record<Locale, LpCopy> = {
       factsTitle: "Tonight",
       datesTitle: "What's coming",
       featTitle: "Five things meant to last.",
-      growHint: "Scroll, and the tree grows.",
+      birth: { title: "One light grows into a tree.", lead: "Athar means trace: something that stays, and keeps growing long after you have moved on.", hint: "Scroll, and the tree grows. Tap it, and it answers." },
       faces: { title: "Eight faces of one moon", hint: "Pick one: when does it come back?", inDays: "in", today: "tonight", days: "days" },
       chapters: {
         roots: { name: "Calculation", title: "Calculated on your device." },
-        trunk: { name: "Features", title: "What's inside." },
+        trunk: { name: "Features", title: "Here on this site." },
         branches: { name: "Idea", title: "Read, pray, pass it on." },
         crown: { name: "Calendar", title: "Dates and signs of the day." },
         fruit: { name: "API", title: "Build on it." },
@@ -195,11 +195,11 @@ export const lpCopy: Record<Locale, LpCopy> = {
       factsTitle: "Heute Nacht",
       datesTitle: "Was ansteht",
       featTitle: "Fünf Dinge, die bleiben sollen.",
-      growHint: "Scroll, und der Baum wächst.",
+      birth: { title: "Aus einem Licht wächst ein Baum.", lead: "Athar heißt Spur: etwas, das bleibt und weiterwächst, auch wenn du längst weitergegangen bist.", hint: "Scroll, und der Baum wächst. Tipp ihn an, und er antwortet." },
       faces: { title: "Acht Gesichter eines Mondes", hint: "Wähl eins: wann kommt es wieder?", inDays: "in", today: "heute Nacht", days: "Tagen" },
       chapters: {
         roots: { name: "Rechnen", title: "Gerechnet auf deinem Gerät." },
-        trunk: { name: "Funktionen", title: "Was drinsteckt." },
+        trunk: { name: "Funktionen", title: "Hier auf der Seite." },
         branches: { name: "Idee", title: "Lesen, beten, weitergeben." },
         crown: { name: "Kalender", title: "Daten und Zeichen des Tages." },
         fruit: { name: "API", title: "Darauf bauen." },
@@ -295,11 +295,11 @@ export const lpCopy: Record<Locale, LpCopy> = {
       factsTitle: "الليلة",
       datesTitle: "ما هو قادم",
       featTitle: "خمسة أشياء أُريد لها أن تبقى.",
-      growHint: "مرّر الصفحة وشاهد الشجرة تنمو.",
+      birth: { title: "من نورٍ واحد تنمو شجرة.", lead: "الأثر ما يبقى بعدك، ويظل ينمو وإن مضيت في طريقك.", hint: "مرّر الصفحة لتنمو الشجرة، والمسها لتستجيب لك." },
       faces: { title: "ثمانية وجوه لقمر واحد", hint: "اختر وجهًا لترى متى يعود.", inDays: "بعد", today: "الليلة", days: "يومًا" },
       chapters: {
         roots: { name: "الحساب", title: "يُحسب على جهازك." },
-        trunk: { name: "الميزات", title: "ما بداخله." },
+        trunk: { name: "الميزات", title: "هنا في الموقع." },
         branches: { name: "الفكرة", title: "اقرأ، صلِّ، شارِك." },
         crown: { name: "التقويم", title: "تواريخ اليوم وآياته." },
         fruit: { name: "الواجهة البرمجية", title: "ابنِ عليها." },

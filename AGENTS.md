@@ -61,12 +61,21 @@ chapter names plain — no poetic metaphors). Server constants (locales,
   (`lib/light-kit.ts`, `light-forms.ts`, `light-lantern.ts`, `light-water.ts`),
   grown in `forms-worker.ts`; after changing them run
   `node scripts/render-light.mjs` (stills for reduced motion, no WebGL, no JS).
-  In the same context: `lantern-pass.ts` (the solid lantern) and
+  In the same context: `lantern-pass.ts` (the solid lantern), `tree-pass.ts` (wood
+  and blossoms of both trees in the app's colours, tonight's moon behind the first;
+  its shape comes from the same functions, `lib/light-tree-body.ts`) and
   `backdrop-pass.ts` (the pattern it throws, the water of the feelings). The
   web's lantern is its own; the app's lives in `mobile/`.
   Where it gathers is marked with `data-light` in the markup. Limits:
   no letterforms, no figures; text blocks are quiet zones, and Qur'an, du'a
   and the names of Allah (`DARK` in `swarm-home.ts`) stay free of lights.
+- **The tree's stage** (`components/lp/tree-stage.tsx`): the tree grows there, then
+  moves beside the chapters; the part of the chapter being read glows, a tap sends
+  light through it. No counting: tasbih belongs to the app. Its still images come
+  from the live page: `scripts/capture-trees.js`.
+- **Site or app:** what works on the site is listed in `lib/landing-copy.ts`
+  (`what`), what needs the phone in `lib/app-copy.ts` (`band.only`). Never list a
+  feature that neither has.
 - **Preview a date:** `?ramadan=2027-02-20` (or `…T17:31`) on `/` and
   `/ramadan`, development builds only (`lib/visitor-now.ts`).
 - **Media:** record the licence of every image in `public/light/CREDITS.md`;
