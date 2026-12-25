@@ -34,6 +34,7 @@ function Moon({ elongationDeg, reduced }: { elongationDeg: number; reduced: bool
   const tex = useLoader(THREE.TextureLoader, "/textures/2k_moon.jpg");
   useEffect(() => {
     tex.colorSpace = THREE.SRGBColorSpace;
+    tex.needsUpdate = true; // it may be uploaded already
   }, [tex]);
   const sun = sunPosition(elongationDeg, CAMERA);
   useFrame((_, dt) => {

@@ -2,20 +2,20 @@
 
 import { useEffect, useState } from "react";
 import { getPrayerTimesForCoords, nextPrayerKey, type PrayerKey } from "~/lib/prayer-times";
+import { placeFromTimezone, type Place } from "~/lib/timezones";
 import type { Locale } from "~/lib/i18n";
 
 /**
- * Countdown zur nächsten Gebetszeit. Holt den Standort per Browser-Geolocation
- * (mit stiller Ablehnung) und fällt sonst auf Mekka zurück. Die Zeiten werden
- * lokal berechnet (@openathar/athan-core-ts via lib/prayer-times), kein Netz.
+ * Countdown to the next prayer. The place comes from the time zone (lib/timezones.ts); the visitor is never asked for a
+ * position here. Worked out on the device (@openathar/athan-core-ts via lib/prayer-times), no request.
  */
 
 const PRAYER_NAME: Record<PrayerKey, Record<Locale, string>> = {
-  fajr: { en: "Fajr", de: "Fajr", ar: "الفجر" },
+  fajr: { en: "Fajr", de: "Fadschr", ar: "الفجر" },
   dhuhr: { en: "Dhuhr", de: "Dhuhr", ar: "الظهر" },
   asr: { en: "Asr", de: "Asr", ar: "العصر" },
   maghrib: { en: "Maghrib", de: "Maghrib", ar: "المغرب" },
-  isha: { en: "Isha", de: "Isha", ar: "العشاء" },
+  isha: { en: "Isha", de: "Ischa", ar: "العشاء" },
 };
 
 const MECCA = { lat: 21.4225, lon: 39.8262, city: "Makkah" };
@@ -36,17 +36,12 @@ function fmtCountdown(ms: number, l: Locale): string {
 
 export function PrayerCountdown({ locale }: { locale: Locale }) {
   const [now, setNow] = useState<Date>(() => new Date());
-  const [loc, setLoc] = useState(MECCA);
+  const [loc, setLoc] = useState<Place>(MECCA);
 
   useEffect(() => {
     const t = setInterval(() => setNow(new Date()), 1000);
-    if (typeof navigator !== "undefined" && "geolocation" in navigator) {
-      navigator.geolocation.getCurrentPosition(
-        (pos) => setLoc({ lat: pos.coords.latitude, lon: pos.coords.longitude, city: "" }),
-        () => {},
-        { timeout: 4000, maximumAge: 300000 },
-      );
-    }
+    const here = placeFromTimezone(Intl.DateTimeFormat().resolvedOptions().timeZone);
+    if (here) setLoc(here);
     return () => clearInterval(t);
   }, []);
 

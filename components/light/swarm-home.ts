@@ -54,14 +54,14 @@ export function startHomeSwarm(host: HTMLElement, page: HTMLElement, moment: Ram
   const lake = mark("water");
   const lampBox = mark("lamp");
   const after = page.querySelector(".fl-foot");
-  const slots = (["rings", "branches", "sphere", "twins"] as const).map(mark);
+  const slots = (["rings", "sphere", "twins"] as const).map(mark);
   if (!treeBox || !birth || !grow || !body || !moon || !pattern || !calm || !lake || !lampBox || !after || slots.some((s) => !s)) return null;
 
   const phone = window.matchMedia("(max-width: 860px)");
   const small = phone.matches;
   const canvas = document.createElement("canvas");
   const count = small ? 5000 : 14000;
-  const engine = LightEngine.create(canvas, count, still ? 1 : 8, true);
+  const engine = LightEngine.create(canvas, count, still ? 1 : 7, true);
   if (!engine) return null;
   const visitors = small ? 0 : 8400; // index of the first light that visits the pictures
   const rtl = document.documentElement.dir === "rtl";
@@ -115,7 +115,7 @@ export function startHomeSwarm(host: HTMLElement, page: HTMLElement, moment: Ram
     const stage = birth.getBoundingClientRect();
     const k = aside();
     // On the stage: held in the window while the stage passes; on the phone it leaves with it.
-    const scale0 = small ? Math.min(width * 1.16, height * 0.66) : Math.min(height * 0.88, width * 0.62);
+    const scale0 = small ? Math.min(width * 1.12, height * 0.6) : Math.min(height * 0.88, width * 0.62);
     const x0 = small ? width / 2 : width * (rtl ? 0.36 : 0.64);
     const y0 = height * (small ? 0.83 : 0.82) + Math.max(0, stage.top) + (small ? Math.min(0, stage.bottom - height) : 0);
     let [x, y, scale] = [x0, y0, scale0];
@@ -244,7 +244,6 @@ export function startHomeSwarm(host: HTMLElement, page: HTMLElement, moment: Ram
   const toEnd: Stop = { el: after, start: 0.45, end: 0, edge: "top", target: () => sky };
   const pictures = ([
     [Slot.Rings, 1.25, () => 0.1 * Math.sin(time * 0.1)],
-    [Slot.Branches, 1, () => 0.16 * Math.sin(time * 0.12)],
     [Slot.Sphere, 1, () => time * 0.05],
     [Slot.Twins, 1.5, () => 0.1 * Math.sin(time * 0.09)],
   ] as const).map(([form, level, turn], i): Stop => ({ el: slots[i]!, start: 1.12, end: 0.62, edge: "middle", target: slotAt(slots[i]!, form, level, turn) }));

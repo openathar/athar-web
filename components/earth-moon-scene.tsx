@@ -4,11 +4,12 @@ import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { Canvas, useFrame, useLoader, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 import { ZoomableControls, type ZoomApi } from "~/components/cosmos-controls";
-import { CITIES } from "~/lib/cities";
+import { GlobeCities, onGlobe } from "~/components/globe-cities";
+import type { Locale } from "~/lib/i18n";
 import { useReducedMotion } from "~/lib/use-reduced-motion";
 
 /**
- * Erde + Mond, immer vollstaendig im Bild, sehr zurueckhaltende Eigenbewegung.
+ * Erde und Mond, sehr zurueckhaltende Eigenbewegung.
  *
  * Bewegung respektiert Reduced-Motion (dann steht alles still) und pausiert
  * zudem, solange der Zeiger die Szene bedient — die Oberflaeche wandert beim
@@ -31,16 +32,17 @@ import { useReducedMotion } from "~/lib/use-reduced-motion";
 
 const EARTH_R = 1.3;
 const MOON_R = EARTH_R / 3.67; // echtes Groessenverhaeltnis
-const MOON_DIST = EARTH_R * 2.4; // kuenstlerisch verkuerzt (echt ~30 Erddurchmesser)
-// Orbit-Ebene um ~30° gegen die Kamera gekippt: Der Mond rutscht am hinteren
+const MOON_DIST = EARTH_R * 1.65; // kuenstlerisch verkuerzt (echt ~30 Erddurchmesser)
+// Orbit-Ebene um ~40° gegen die Kamera gekippt: Der Mond rutscht am hinteren
 // Bahnpunkt sichtbar ueber den Erdrand, statt sich zu verdecken — wie eine
 // schraege Sicht auf die Ekliptik.
-const ORBIT_TILT = (30 * Math.PI) / 180;
+const ORBIT_TILT = (40 * Math.PI) / 180;
 // Ein Umlauf in ~4 Minuten — stark beschleunigt, aber die echte Richtung.
 const ORBIT_RATE = (Math.PI * 2) / 240;
 
-const SCENE_HALF_WIDTH = MOON_DIST + MOON_R;
-const SCENE_HALF_HEIGHT = Math.max(EARTH_R, MOON_DIST * Math.sin(ORBIT_TILT) + MOON_R);
+// Die Erde fuellt das Bild; der Mond darf an den Seiten kurz hinausziehen, im schmalen Fenster ganz.
+const HALF_WIDTH = { wide: EARTH_R * 1.62, tall: EARTH_R * 1.12 };
+const SCENE_HALF_HEIGHT = EARTH_R * 1.2;
 
 const TEX = {
   earthDay: "/textures/2k_earth_daymap.jpg",
@@ -69,7 +71,7 @@ const EARTH_FRAG = /* glsl */ `
   uniform sampler2D uNight;
   uniform sampler2D uSpecular;
   uniform vec3 uSunDir;
-  uniform float uNightBoost;
+  uniform float uTime;
   varying vec2 vUv;
   varying vec3 vWorldNormal;
   varying vec3 vWorldPosition;
@@ -85,12 +87,15 @@ const EARTH_FRAG = /* glsl */ `
     // Weiche Daemmerung ueber den Terminator (Sonnenhoehe ~ -12° bis +20°).
     float dayFactor = smoothstep(-0.15, 0.25, d);
 
-    // Nachtseite: Staedtelichter aus der echten Nachtkarte, aufgehellt — der
-    // Boost folgt der Helligkeit der Webseite (hellles Theme = lesbare Nacht).
-    // Im hellen Theme (Boost > 5) bleibt die Nachtseite als gedaempftes Tagbild
-    // lesbar, statt auf dem Papier ein schwarzer Ball zu sein.
-    float nightDay = mix(0.22, 0.62, step(5.0, uNightBoost));
-    vec3 color = mix(night * uNightBoost + day * nightDay, day, dayFactor);
+    // Nachtseite: Staedtelichter aus der echten Nachtkarte, aufgehellt, und das Land noch eben zu ahnen.
+    // Die Lichter der Staedte flimmern leicht, jedes fuer sich.
+    vec2 cell = floor(vUv * vec2(900.0, 450.0));
+    float own = fract(sin(dot(cell, vec2(127.1, 311.7))) * 43758.5453);
+    night *= 1.0 + 0.45 * sin(uTime * (0.8 + 2.2 * own) + own * 40.0) * smoothstep(0.12, 0.5, night.r);
+    vec3 color = mix(night * 3.0 + day * 0.32, day, dayFactor);
+
+    // Wo gerade die Sonne auf- oder untergeht, liegt ein warmer Saum.
+    color += vec3(1.0, 0.42, 0.16) * exp(-pow((d - 0.05) / 0.11, 2.0)) * 0.06;
 
     // Ozean-Glanz nur auf der Tagseite (specular map = Meere).
     vec3 viewDir = normalize(cameraPosition - vWorldPosition);
@@ -108,32 +113,39 @@ const EARTH_FRAG = /* glsl */ `
 // Mitte hin blendet sie aus. Sieht nach Raum aus statt nach Folie.
 const ATMO_VERT = /* glsl */ `
   varying vec3 vNormal;
+  varying vec3 vWorld;
   void main() {
+    vWorld = normalize(mat3(modelMatrix) * normal);
     vNormal = normalize(normalMatrix * normal);
     gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
   }
 `;
 
 const ATMO_FRAG = /* glsl */ `
+  uniform vec3 uSunDir;
   varying vec3 vNormal;
+  varying vec3 vWorld;
   void main() {
-    float intensity = pow(0.62 - dot(vNormal, vec3(0.0, 0.0, 1.0)), 3.5);
+    float intensity = pow(max(0.0, 0.62 - dot(vNormal, vec3(0.0, 0.0, 1.0))), 3.5);
+    intensity *= 0.35 + 0.9 * smoothstep(-0.35, 0.6, dot(normalize(vWorld), normalize(uSunDir)));
     gl_FragColor = vec4(0.38, 0.62, 1.0, 1.0) * intensity;
   }
 `;
 
 function Earth({
   sunDir,
-  nightBoost,
   onPick,
   pickedMarker,
   reduced,
+  labels,
+  locale,
 }: {
   sunDir: [number, number, number];
-  nightBoost: number;
   onPick: (p: Pick) => void;
   pickedMarker: Pick;
   reduced: boolean;
+  labels: React.RefObject<HTMLDivElement | null>;
+  locale: Locale;
 }) {
   const earthGroup = useRef<THREE.Group>(null);
   const cloudsRef = useRef<THREE.Mesh>(null);
@@ -208,7 +220,11 @@ function Earth({
   ]);
 
   useEffect(() => {
-    for (const t of [day, night, clouds, specular]) t.colorSpace = THREE.SRGBColorSpace;
+    // Die Texturen koennen schon auf der Karte sein: ohne needsUpdate bliebe die Erde dann taghell.
+    for (const t of [day, night, clouds, specular]) {
+      t.colorSpace = THREE.SRGBColorSpace;
+      t.needsUpdate = true;
+    }
   }, [day, night, clouds, specular]);
 
   const material = useMemo(
@@ -219,7 +235,7 @@ function Earth({
           uNight: { value: night },
           uSpecular: { value: specular },
           uSunDir: { value: new THREE.Vector3(...sunDir) },
-          uNightBoost: { value: nightBoost },
+          uTime: { value: 0 },
         },
         vertexShader: EARTH_VERT,
         fragmentShader: EARTH_FRAG,
@@ -227,15 +243,12 @@ function Earth({
     [day, night, specular],
   );
 
-  useEffect(() => {
-    material.uniforms.uNightBoost.value = nightBoost;
-  }, [material, nightBoost]);
-
   // Echte Atmosphaere als Fresnel-Glow (BackSide, additiv): leuchtet nur an
   // der Planetenkante, wo der Blick die Lufthuelle streift.
   const atmoMaterial = useMemo(
     () =>
       new THREE.ShaderMaterial({
+        uniforms: { uSunDir: { value: new THREE.Vector3(1, 0, 0) } },
         vertexShader: ATMO_VERT,
         fragmentShader: ATMO_FRAG,
         side: THREE.BackSide,
@@ -260,7 +273,8 @@ function Earth({
 
   useEffect(() => {
     material.uniforms.uSunDir.value.set(sunDir[0], sunDir[1], sunDir[2]);
-  }, [material, sunDir]);
+    atmoMaterial.uniforms.uSunDir.value.set(sunDir[0], sunDir[1], sunDir[2]);
+  }, [material, atmoMaterial, sunDir]);
 
   // Beim Laden so drehen, dass der Sub-Sonnenpunkt in Richtung Sonne zeigt —
   // die Tag/Nacht-Grenze liegt damit geografisch richtig auf den Kontinenten.
@@ -292,11 +306,10 @@ function Earth({
   }
 
   useFrame((_, delta) => {
-    // Zurueckhaltende, aber deutlich sichtbare Eigendrehung — steht still bei
-    // Reduced-Motion und waehrend der Zeiger die Szene bedient.
-    const spinning = !reduced && !pausedRef.current;
-    if (earthGroup.current && spinning) earthGroup.current.rotation.y += delta * 0.025;
-    if (cloudsRef.current && spinning) cloudsRef.current.rotation.y += delta * 0.035;
+    // Die Erde selbst bleibt stehen, sonst wanderte die Tag/Nacht-Grenze ueber die falschen Laender;
+    // herum faehrt die Kamera (cosmos-controls.tsx).
+    if (!reduced) material.uniforms.uTime.value += delta;
+    if (cloudsRef.current && !reduced && !pausedRef.current) cloudsRef.current.rotation.y += delta * 0.006;
 
     if (markerRef.current && pickedMarker && earthGroup.current) {
       const lat = (pickedMarker.lat * Math.PI) / 180;
@@ -346,14 +359,11 @@ function Earth({
         />
       </mesh>
       {/* Atmosphaere als Fresnel-Glow — nur die Kante leuchtet */}
-      {/* Hell: der additive Glow wuerde auf Papier als grauer Ring stehen. */}
-      {nightBoost < 5 && <mesh material={atmoMaterial} scale={1.06}>
+      <mesh material={atmoMaterial} scale={1.06}>
         <sphereGeometry args={[EARTH_R, 64, 64]} />
-      </mesh>}
+      </mesh>
 
-      {/* Schwebende Stadt-Marker — kleine goldene Punkte, die sanft ueber
-          der Oberflaeche schweben und mit der Erde mitrotieren. */}
-      <FloatingCities />
+      <GlobeCities radius={EARTH_R} place={pickedMarker} labels={labels} locale={locale} reduced={reduced} />
 
       {/* Markierung fuer den gewaehlten Ort — minimaler pulsierender Punkt */}
       <group ref={markerRef} visible={false}>
@@ -364,47 +374,6 @@ function Earth({
           <ringGeometry args={[0.04, 0.05, 32]} />
         </mesh>
       </group>
-    </group>
-  );
-}
-
-/** Die zehn Städte als schwebende goldene Punkte — jede mit eigenem Takt,
- *  alle in Erdkoordinaten (rotieren mit der Erde mit). */
-function FloatingCities() {
-  const group = useRef<THREE.Group>(null);
-  const cityMeshes = useMemo(
-    () =>
-      Object.values(CITIES).map(({ lat, lon }) => {
-        const la = (lat * Math.PI) / 180;
-        const lo = (lon * Math.PI) / 180;
-        const r = EARTH_R * 1.012;
-        return new THREE.Vector3(
-          r * Math.cos(la) * Math.cos(lo),
-          r * Math.sin(la),
-          -r * Math.cos(la) * Math.sin(lo),
-        );
-      }),
-    [],
-  );
-
-  useFrame(() => {
-    if (!group.current) return;
-    const t = performance.now() * 0.0012;
-    group.current.children.forEach((child, i) => {
-      // Radiales Atmen um die Basisposition — jede Stadt in eigenem Takt.
-      const bob = 1 + 0.012 * (0.5 + 0.5 * Math.sin(t * 1.6 + i * 1.7));
-      child.position.copy(cityMeshes[i]).multiplyScalar(bob);
-    });
-  });
-
-  return (
-    <group ref={group}>
-      {cityMeshes.map((p, i) => (
-        <mesh key={i} position={p}>
-          <sphereGeometry args={[0.014, 8, 8]} />
-          <meshBasicMaterial color="#d4a95f" />
-        </mesh>
-      ))}
     </group>
   );
 }
@@ -430,6 +399,7 @@ function Moon({
 
   useEffect(() => {
     moonTex.colorSpace = THREE.SRGBColorSpace;
+    moonTex.needsUpdate = true;
   }, [moonTex]);
 
   // Startwinkel: Winkel der Sonnenrichtung in der Orbit-Ebene + Elongation.
@@ -475,28 +445,28 @@ function Moon({
 function Scene({
   sunDir,
   moonPhaseAngle,
-  nightBoost,
-  ambient,
   reduced,
   onPick,
   pickedMarker,
+  labels,
+  locale,
 }: {
   sunDir: [number, number, number];
   moonPhaseAngle: number;
-  nightBoost: number;
-  ambient: number;
   reduced: boolean;
   onPick: (p: Pick) => void;
   pickedMarker: Pick;
+  labels: React.RefObject<HTMLDivElement | null>;
+  locale: Locale;
 }) {
   return (
     <>
       {/* Eine Sonne fuer beide Koerper — deshalb stimmt die Mondphase. */}
       <directionalLight position={[sunDir[0] * 12, sunDir[1] * 12, sunDir[2] * 12]} intensity={2.4} color="#fff6e8" />
-      <ambientLight intensity={ambient} />
+      <ambientLight intensity={0.05} />
       {/* Fixsterne weit draussen — rotieren nicht mit, geben Parallaxe */}
       <SceneStars />
-      <Earth sunDir={sunDir} nightBoost={nightBoost} onPick={onPick} pickedMarker={pickedMarker} reduced={reduced} />
+      <Earth sunDir={sunDir} onPick={onPick} pickedMarker={pickedMarker} reduced={reduced} labels={labels} locale={locale} />
       <Moon sunDir={sunDir} moonPhaseAngle={moonPhaseAngle} reduced={reduced} />
     </>
   );
@@ -536,15 +506,8 @@ export function SceneStars() {
 }
 
 /**
- * Setzt die Kameradistanz so, dass Erde UND Mond bei jeder Canvas-Groesse
- * vollstaendig sichtbar bleiben — berechnet aus dem tatsaechlichen
- * Seitenverhaeltnis, nicht aus einem geratenen Fixwert. Reagiert auf
- * Groessenaenderungen (Fenster/Viewport).
- */
-/**
- * Setzt die Kameradistanz so, dass Erde UND Mond bei jeder Canvas-Groesse
- * vollstaendig sichtbar bleiben — berechnet aus dem tatsaechlichen
- * Seitenverhaeltnis, nicht aus einem geratenen Fixwert.
+ * Setzt die Kameradistanz so, dass die Erde bei jeder Canvas-Groesse das Bild fuellt — berechnet aus dem
+ * tatsaechlichen Seitenverhaeltnis, nicht aus einem geratenen Fixwert.
  *
  * Passt die Kamera nur beim ersten Einhängen und bei echten
  * Groessenaenderungen an (Schlüssel aus Breite x Höhe): Ein Re-Render des
@@ -566,13 +529,13 @@ function FitCamera({ homeRef }: { homeRef: React.MutableRefObject<THREE.Vector3 
     const vFovRad = (cam.fov * Math.PI) / 180;
     const hFovRad = 2 * Math.atan(Math.tan(vFovRad / 2) * aspect);
 
-    // Margin (1.12x), damit die Koerper formatfuellend wirken, aber bei
-    // jeder Canvas-Groesse vollstaendig im Bild bleiben
-    const distForWidth = (SCENE_HALF_WIDTH * 1.12) / Math.tan(hFovRad / 2);
-    const distForHeight = (SCENE_HALF_HEIGHT * 1.12) / Math.tan(vFovRad / 2);
+    const distForWidth = (aspect < 0.95 ? HALF_WIDTH.tall : HALF_WIDTH.wide) / Math.tan(hFovRad / 2);
+    const distForHeight = (SCENE_HALF_HEIGHT * 1.04) / Math.tan(vFovRad / 2);
     const dist = Math.max(distForWidth, distForHeight);
 
-    camera.position.set(0, dist * 0.09, dist);
+    // Die Richtung behalten, falls die Kamera schon zu einem Ort gefahren ist.
+    if (homeRef.current) camera.position.setLength(dist);
+    else camera.position.set(0, dist * 0.09, dist);
     camera.lookAt(0, 0, 0);
     cam.updateProjectionMatrix();
     homeRef.current = camera.position.clone();
@@ -584,15 +547,16 @@ export function EarthMoonScene({
   onPick,
   moonPhaseAngle,
   pickedMarker,
-  theme,
   apiRef,
+  locale,
 }: {
   onPick: (p: Pick) => void;
   moonPhaseAngle: number;
   pickedMarker: Pick;
-  theme: "light" | "dark";
   apiRef: React.MutableRefObject<ZoomApi | null>;
+  locale: Locale;
 }) {
+  const labels = useRef<HTMLDivElement>(null);
   const homeRef = useRef<THREE.Vector3 | null>(null);
   const hostRef = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
@@ -603,7 +567,7 @@ export function EarthMoonScene({
     if (!hostRef.current) return;
     const obs = new IntersectionObserver(
       (entries) => { if (entries[0].isIntersecting) setVisible(true); },
-      { threshold: 0.2 },
+      { rootMargin: "300px 0px" },
     );
     obs.observe(hostRef.current);
     return () => obs.disconnect();
@@ -618,10 +582,24 @@ export function EarthMoonScene({
     return () => { cancelled = true; };
   }, [visible]);
 
-  // Beleuchtung in Proportion zur Webseite: helles Theme = hellere Nachtseite
-  // und mehr Umgebungslicht, dunkles Theme = dramatische Kontraste.
-  const nightBoost = theme === "light" ? 7.5 : 3.0;
-  const ambient = theme === "light" ? 0.5 : 0.05;
+  // Ein neuer Ort dreht den Globus zu sich, ein wenig zur Sonne hin, damit auch die Tagseite ins Bild kommt.
+  // Die Erde ist zur Sonne gedreht (siehe Earth), deshalb dieselbe Drehung hier.
+  const [lat, lon] = [pickedMarker?.lat, pickedMarker?.lon];
+  useEffect(() => {
+    if (!visible || lat === undefined || lon === undefined) return;
+    const spin = Math.atan2(-sunDir[2], sunDir[0]) - Math.atan2(sunDir[2], sunDir[0]);
+    const to = onGlobe(lat, lon, 1).applyAxisAngle(new THREE.Vector3(0, 1, 0), spin);
+    const sun = new THREE.Vector3(...sunDir);
+    const turn = Math.atan2(to.z * sun.x - to.x * sun.z, to.x * sun.x + to.z * sun.z);
+    to.applyAxisAngle(new THREE.Vector3(0, 1, 0), THREE.MathUtils.clamp(turn, -0.2, 0.2));
+    // Die Steuerung haengt sich erst mit der Szene ein.
+    let tries = 0;
+    const timer = setInterval(() => {
+      if (apiRef.current) apiRef.current.face(to);
+      if (apiRef.current || ++tries > 60) clearInterval(timer);
+    }, 100);
+    return () => clearInterval(timer);
+  }, [visible, lat, lon, sunDir, apiRef]);
 
   // Memoized: Ein inline-Objekt bekäme bei jedem Re-Render (z.B. nach einer
   // Ortswahl) eine neue Identität — R3F würde die Kameraposition daraufhin
@@ -633,26 +611,25 @@ export function EarthMoonScene({
   );
 
   return (
-    <div ref={hostRef} className="h-[68vh] max-h-[760px] min-h-[460px] w-full cursor-grab active:cursor-grabbing">
+    <div ref={hostRef} className="relative h-[min(108vw,72svh)] w-full cursor-grab active:cursor-grabbing sm:h-[84svh] sm:max-h-[860px] sm:min-h-[460px]">
       {visible && (
-        // fov klein + Distanz gross: beide Koerper bleiben bei jeder Fensterbreite
-        // vollstaendig im Bild; Zoom ist erlaubt, bleibt aber gekappt.
         <Canvas camera={cameraSettings} dpr={[1, 1.5]}>
           <FitCamera homeRef={homeRef} />
           <Suspense fallback={null}>
             <Scene
               sunDir={sunDir}
               moonPhaseAngle={moonPhaseAngle}
-              nightBoost={nightBoost}
-              ambient={ambient}
               reduced={reduced}
               onPick={onPick}
               pickedMarker={pickedMarker}
+              labels={labels}
+              locale={locale}
             />
           </Suspense>
-          <ZoomableControls apiRef={apiRef} homeRef={homeRef} min={2.8} max={26} />
+          <ZoomableControls apiRef={apiRef} homeRef={homeRef} min={2.8} max={26} drift={!reduced} />
         </Canvas>
       )}
+      <div ref={labels} className="gl-names" dir="ltr" aria-hidden />
     </div>
   );
 }

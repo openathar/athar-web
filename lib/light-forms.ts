@@ -197,64 +197,6 @@ export function rings(n: number, seed = 5): Form {
   return pack(out, n, r);
 }
 
-/* ---------- Branches: two that reach each other ---------- */
-
-/** Two olive branches from either side, meeting in the middle. Reference size = the width. */
-export function branches(n: number, seed = 23): Form {
-  const r = rngOf(seed);
-  const out: Light[] = [];
-  for (const flip of [1, -1] as const) {
-    const wood: Seg[] = [];
-    const leaves: Light[] = [];
-    const fruit: Light[] = [];
-    const STEP = 0.0085;
-    const grow = (p: V3, angle: number, length: number, radius: number, bend: number, born: number, twigs: boolean): V3 => {
-      const steps = Math.round(length / STEP);
-      let at = p;
-      let a = angle;
-      let next = twigs ? 7 : 2;
-      for (let i = 0; i < steps; i++) {
-        const t = i / steps;
-        a += bend / steps + bell(r) * 0.05;
-        const q = add(at, [Math.cos(a) * flip, Math.sin(a), bell(r) * 0.06], STEP);
-        const rad = radius * (1 - t * 0.88);
-        const b = born + (1 - born) * t * 0.8;
-        wood.push({ p: at, q, r: rad, birth: b, end: b + 0.02, stretch: 3.4, size: 0.6 + rad * 60, tint: 0.85, weight: 0.3 + rad * 190 });
-        if (i === next || i === steps - 1) {
-          next += 4 + Math.floor(r() * 2.6);
-          // Olive leaves stand opposite each other, long and narrow, the last pair closing over the tip.
-          for (const side of [1, -1]) {
-            const la = a + side * (i === steps - 1 ? between(r, 0.1, 0.25) : between(r, 0.35, 0.85));
-            const ld = norm([Math.cos(la) * flip, Math.sin(la), bell(r) * 0.6]);
-            const size = between(r, 0.045, 0.07) * (1 - t * 0.3);
-            const tint = side > 0 ? between(r, 1.7, 2) : between(r, 1.35, 1.7);
-            for (let k = 0; k < 11; k++) {
-              const w = Math.sin(((k + 0.7) / 11.4) * Math.PI);
-              leaves.push({ p: add(add(q, ld, size * ((k + 0.4) / 11)), [-ld[1], ld[0], 0], bell(r) * 0.0052 * w), birth: b + 0.1, d: ld, stretch: 3, size: 0.4 + 0.75 * w, tint });
-            }
-          }
-          if (r() < 0.16) fruit.push({ p: add(q, [bell(r) * 0.008, -0.019, 0]), birth: 0.95, d: [0, 1, 0], stretch: 1.3, size: between(r, 3, 3.8), tint: 1 });
-        }
-        if (twigs && i > steps * 0.14 && i < steps * 0.8 && i % 10 === 3) {
-          const side = Math.floor(i / 10) % 2 ? 1 : -1;
-          grow(q, a + side * between(r, 0.45, 0.8), length * between(r, 0.34, 0.52) * (1.15 - t), rad * 0.5, -side * between(r, 0.2, 0.8), b, false);
-        }
-        at = q;
-      }
-      return at;
-    };
-    const end = flip === 1 ? grow([0, 0, 0], -0.62, 0.53, 0.0085, 0.95, 0, true) : grow([0, 0, 0], 0.5, 0.52, 0.0085, -0.85, 0, true);
-    // The tips almost touch: move the whole branch so that they do.
-    const shift: V3 = [-0.02 * flip - end[0], 0.012 * flip - end[1], 0];
-    const half: Light[] = [];
-    spread(wood, Math.round(n * 0.14), r, half);
-    pick(fruit, fruit.length, half);
-    pick(leaves, Math.round(n / 2) - half.length, half);
-    for (const l of half) out.push({ ...l, p: add(l.p, shift) });
-  }
-  return pack(out, n, r);
-}
-
 /* ---------- Crown: a net around the sky ---------- */
 
 /** A sphere of fine branches between bright knots; turns slowly. Reference size = its diameter. */

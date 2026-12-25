@@ -41,6 +41,7 @@ export function MoonBody({ elongationDeg, theme, reduced }: { elongationDeg: num
   // eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(() => {
     tex.colorSpace = THREE.SRGBColorSpace;
+    tex.needsUpdate = true; // it may be uploaded already
   }, [tex]);
 
   // Sonnenrichtung aus Mondsicht: Bei Neumond (Elongation 0°) steht die Sonne

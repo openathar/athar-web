@@ -15,6 +15,7 @@ import { TreeGrow } from "~/components/lp/tree-grow";
 import { CosmosTabs } from "~/components/cosmos-tabs";
 import { MoonOrbit } from "~/components/lp/scenes/moon-orbit";
 import { Windows } from "~/components/lp/scenes/windows";
+import { OliveBranches } from "~/components/lp/scenes/olive-branches";
 import { Acts } from "~/components/lp/scenes/acts";
 import { Kindle } from "~/components/lp/scenes/kindle";
 import { YearWheel } from "~/components/lp/scenes/year-wheel";
@@ -199,7 +200,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           {/* 3 Aeste: Lesen. Beten. Weitergeben. */}
           <section className="lp-chapter">
             <Head i={2} />
-            <LightForm form="branches" alt={c.ways.imgAlt} />
+            <OliveBranches alt={c.ways.imgAlt} />
             <Acts words={c.ways.words} bodies={c.ways.bodies} />
             <Reveal>
               <Kindle locale={l} />
