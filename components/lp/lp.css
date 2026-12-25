@@ -113,7 +113,6 @@ html[lang="ar"] .lp-times-flag { text-transform: none; letter-spacing: 0; font-s
 .lp-points { list-style: none; padding: 0; margin: 0 0 1.5rem; }
 .lp-points li { padding-block: 0.6rem; border-top: 1px solid var(--lp-rule); color: var(--lp-mute); }
 .lp-points li:last-child { border-bottom: 1px solid var(--lp-rule); }
-.lp-code { margin: 0; padding: 1.5rem 0 1.5rem 1.5rem; border-inline-start: 3px solid var(--lp-accent); overflow-x: auto; font-size: 0.9rem; line-height: 1.8; white-space: pre; }
 
 /* ---------- V2: Mond ---------- */
 .lp-hero2 { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 2rem 3rem; padding-block: clamp(2rem, 5vw, 4rem) 0; align-items: center; }
@@ -128,15 +127,7 @@ html[lang="ar"] .lp-facts dt { font-family: var(--font-ar-body); text-transform:
 .lp-facts-hijri dd { font-size: 1.9rem; color: var(--lp-accent); }
 @media (max-width: 860px) { .lp-hero2 { grid-template-columns: minmax(0, 1fr); } .lp-moon { max-height: 26rem; } }
 
-.lp-dates { list-style: none; margin: 0; padding: 0; }
-.lp-dates li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.4fr); gap: 0.5rem 2rem; border-top: 1px solid var(--lp-rule); padding-block: 1.5rem; align-items: baseline; }
-.lp-dates li:last-child { border-bottom: 1px solid var(--lp-rule); }
-.lp-dates h3 { font-size: 1.5rem; font-weight: 300; letter-spacing: -0.02em; }
-html[lang="ar"] .lp-dates h3 { font-weight: 700; letter-spacing: 0; }
-.lp-dates p { margin: 0; color: var(--lp-mute); }
-.lp-dates-when { color: var(--lp-accent) !important; }
 .lp-dates-more { margin: 1.75rem 0 0; }
-@media (max-width: 760px) { .lp-dates li { grid-template-columns: 1fr; } }
 
 /* ---------- V3: Wort ---------- */
 .lp-hero3 { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: 1rem 3rem; align-items: center; padding-block: clamp(2rem, 5vw, 4rem) 0; }
@@ -213,16 +204,7 @@ html .lp .brand-logo { background-color: var(--lp-accent); }
 /* Anker: Luft ueber der Ueberschrift. */
 .lp :is(.lp-chap, #duas, #feelings, #app, #cosmos) { scroll-margin-block-start: 3rem; }
 
-/* Was die Seite kann: ganze Zeilen als Weg dorthin. */
-.lp-here { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--lp-rule); }
-.lp-here a { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 0.4rem 2rem; align-items: baseline; padding-block: 1.4rem; border-top: 1px solid var(--lp-rule); transition: border-color 0.25s ease; }
-.lp-here h3 { font-size: 1.35rem; font-weight: 600; letter-spacing: -0.01em; transition: color 0.25s ease; }
-html[lang="ar"] .lp-here h3 { font-weight: 700; letter-spacing: 0; }
-.lp-here p { margin: 0; color: var(--lp-mute); }
-.lp-here a:is(:hover, :focus-visible) { border-color: var(--lp-accent); }
-.lp-here a:is(:hover, :focus-visible) h3 { color: var(--lp-accent); }
 .lp-here-more { margin: 1.75rem 0 0; }
-@media (max-width: 760px) { .lp-here a { grid-template-columns: minmax(0, 1fr); } }
 
 .lp-chapter { padding-block: clamp(2.5rem, 5vw, 4rem); border-top: 1px solid var(--lp-rule); display: flex; flex-direction: column; gap: 1.75rem; }
 .lp-chapter:first-child { border-top: 0; padding-top: 2.5rem; }
@@ -237,16 +219,10 @@ html[lang="ar"] .lp-chap-n { text-transform: none; letter-spacing: 0; font-size:
 .lp-sub { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 300; letter-spacing: -0.02em; margin-bottom: 1rem !important; }
 .lp-chapter .lp-arc { margin-bottom: 1.5rem; }
 .lp-chapter .lp-times-time { font-size: clamp(1.2rem, 2.6vw, 2.2rem); }
-.lp-chapter .lp-code { margin-block: 1.25rem; }
 
 .lp-closing2 { margin-top: clamp(3rem, 6vw, 5rem); padding-block: clamp(3rem, 7vw, 5rem) 0; border-top: 1px solid var(--lp-rule); margin-inline: auto; max-width: 72rem; }
 .lp-closing2-text { padding-inline: clamp(1.25rem, 4vw, 2.5rem); }
 .lp-closing2-text .title-xl { margin: 0 0 2rem; max-width: 14ch; }
-.lp-words { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 2rem; border-top: 1px solid var(--lp-rule); }
-.lp-words li { padding-block: 1.5rem; }
-.lp-words h3 { font-size: clamp(1.7rem, 3vw, 2.4rem) !important; color: var(--lp-accent); margin-bottom: 0.6rem; }
-.lp-words p { margin: 0; color: var(--lp-mute); }
-@media (max-width: 760px) { .lp-words { grid-template-columns: 1fr; } .lp-words li { border-bottom: 1px solid var(--lp-rule); } }
 .lp-badges { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 1.5rem; }
 .lp-badges li { color: var(--lp-accent); }
 .lp-day .lp-promise { margin-top: 1rem; }
@@ -259,18 +235,6 @@ html[lang="ar"] .lp-chap-n { text-transform: none; letter-spacing: 0; font-size:
 /* ---------- Roots: Erde und Mond ---------- */
 .lp-cosmos .stage-fade { margin-inline: -1rem; }
 .lp-cosmos [role="tab"] { cursor: pointer; }
-.lp-faces { margin-top: 1rem; }
-.lp-faces-row { list-style: none; margin: 0 0 1.25rem; padding: 0; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 0.5rem; }
-.lp-faces-row button { all: unset; box-sizing: border-box; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 0.5rem; width: 100%; padding: 0.5rem 0.25rem; border-bottom: 2px solid transparent; color: var(--lp-mute); font-size: 0.72rem; text-align: center; line-height: 1.25; transition: color 0.2s ease, transform 0.2s ease; }
-.lp-faces-row button:hover { color: var(--lp-ink); transform: translateY(-3px); }
-.lp-faces-row button[aria-pressed="true"] { color: var(--lp-accent); border-bottom-color: var(--lp-accent); }
-.lp-faces-row button:focus-visible { outline: 2px solid var(--lp-accent); outline-offset: 2px; }
-.lp-faces-row svg { width: 100%; max-width: 4.5rem; height: auto; }
-.lp-face-shadow { fill: #0b0f17; fill-opacity: 0.9; }
-.lp-faces-answer { margin: 0; min-height: 3.4rem; display: flex; flex-direction: column; gap: 0.35rem; font-size: 1.3rem; font-weight: 300; }
-.lp-faces-answer b { font-weight: 600; color: var(--lp-accent); }
-.lp-faces-answer .mono { color: var(--lp-mute); font-size: 0.75rem; }
-@media (max-width: 640px) { .lp-faces-row { grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: 1rem; } }
 
 
 

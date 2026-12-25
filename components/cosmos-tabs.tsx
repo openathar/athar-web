@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import dynamic from "next/dynamic";
 import { EarthMoonSection } from "~/components/earth-moon-section";
 import type { ZoomLabels } from "~/components/cosmos-controls";
-import type { CosmosPlace } from "~/components/prayer-strip";
+import type { CosmosPlace } from "~/components/cosmos-place";
 import { placeFromTimezone } from "~/lib/timezones";
 import type { Dict } from "~/lib/dictionaries";
 import type { Locale } from "~/lib/i18n";

@@ -15,7 +15,14 @@ import { LpShell, GITHUB_ORG } from "~/components/lp/shell";
 import { MoonStage } from "~/components/lp/moon-lazy";
 import { TreeGrow } from "~/components/lp/tree-grow";
 import { CosmosTabs } from "~/components/cosmos-tabs";
-import { MoonFaces } from "~/components/lp/moon-faces";
+import { MoonOrbit } from "~/components/lp/scenes/moon-orbit";
+import { Windows } from "~/components/lp/scenes/windows";
+import { Words } from "~/components/lp/scenes/words";
+import { Kindle } from "~/components/lp/scenes/kindle";
+import { YearWheel } from "~/components/lp/scenes/year-wheel";
+import { LiveApi } from "~/components/lp/scenes/live-api";
+import { Sprout } from "~/components/lp/scenes/sprout";
+import "~/components/lp/scenes/scenes.css";
 import { TreeStage } from "~/components/lp/tree-stage";
 import { pad } from "~/components/lp/parts";
 import { Reveal } from "~/components/reveal";
@@ -180,7 +187,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
             </Reveal>
             <CosmosTabs locale={l} cosmos={t.cosmos} earth={t.earth} map={t.map} zoom={c.cosmos} showMoon={false} />
             <div className="lp-sub-block">
-              <MoonFaces locale={l} labels={p.v2.faces} phaseNames={t.earth.phaseNames} />
+              <MoonOrbit locale={l} phaseNames={t.earth.phaseNames} />
             </div>
           </section>
 
@@ -189,16 +196,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
             <Head i={1} />
             <LightForm form="rings" alt={c.what.imgAlt} />
             <Reveal>
-              <ul className="lp-here">
-                {c.what.items.map((it) => (
-                  <li key={it.title}>
-                    <Link href={it.href.startsWith("#") ? it.href : `/${l}${it.href}`}>
-                      <h3>{it.title}</h3>
-                      <p>{it.body}</p>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
+              <Windows items={c.what.items} locale={l} />
               <p className="lp-here-more">
                 <a href="#app" className="lp-link">
                   {c.what.elsewhere} <span aria-hidden>↓</span>
@@ -212,14 +210,10 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
             <Head i={2} />
             <LightForm form="branches" alt={c.ways.imgAlt} />
             <Reveal>
-              <ol className="lp-words">
-                {c.ways.words.map((w, i) => (
-                  <li key={w}>
-                    <h3 className="title-l">{w}</h3>
-                    <p>{c.ways.bodies[i]}</p>
-                  </li>
-                ))}
-              </ol>
+              <Words words={c.ways.words} bodies={c.ways.bodies} />
+            </Reveal>
+            <Reveal>
+              <Kindle locale={l} />
             </Reveal>
           </section>
 
@@ -229,18 +223,14 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
             <Reveal>
               <p className="lp-lead">{t.dates.intro}</p>
             </Reveal>
-            <LightForm form="sphere" alt={c.cosmosOrbAlt} />
+            {/* Ohne Reveal: dessen Flaeche daempft die Lichter, hier steht aber ihre Kugel. */}
+            <YearWheel
+                locale={l}
+                dates={dates.map((d) => ({ key: d.key, name: d.name, note: d.note, when: d.gregorian ? fmt.format(d.gregorian) : "", iso: d.gregorian?.toISOString() ?? "", month: d.hijri.month, day: d.hijri.day }))}
+              >
+                <LightForm form="sphere" alt={c.cosmosOrbAlt} />
+              </YearWheel>
             <Reveal>
-              <p className="lp-eyebrow mono">{t.dates.label}</p>
-              <ol className="lp-dates">
-                {dates.map((d) => (
-                  <li key={d.key}>
-                    <h3>{d.name}</h3>
-                    <p className="lp-dates-when mono">{d.gregorian ? fmt.format(d.gregorian) : ""}</p>
-                    <p>{d.note}</p>
-                  </li>
-                ))}
-              </ol>
               <p className="lp-dates-more">
                 <Link href={`/${l}/ramadan`} className="lp-link">
                   {ramadanLink} <span aria-hidden className="lp-app-arrow">→</span>
@@ -266,12 +256,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
             <Head i={4} />
             <Reveal>
               <p className="lp-lead">{c.dev.lead}</p>
-              <pre className="lp-code mono" dir="ltr" lang="en">
-                <code>{`curl "${API_BASE_URL}/v1/prayer-times\\
-  ?lat=52.52&lon=13.405\\
-  &date=2026-09-14\\
-  &method=MWL&utcOffset=2"`}</code>
-              </pre>
+              <LiveApi base={API_BASE_URL} locale={l} />
               <p>
                 <Link href={`/${l}/developers`} className="lp-link">
                   {c.dev.cta}
@@ -302,11 +287,14 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
               <ol className="lp-ways lp-ways--stack">
                 {c.take.cards.map((card, i) => (
                   <li key={card.title}>
-                    <h3>{card.title}</h3>
-                    <p>{card.body}</p>
-                    <Link href={i === 0 ? `/${l}/app` : i === 1 ? GITHUB_ORG : `/${l}/developers`} className="lp-link">
-                      {card.cta}
-                    </Link>
+                    <Sprout step={i} />
+                    <div>
+                      <h3>{card.title}</h3>
+                      <p>{card.body}</p>
+                      <Link href={i === 0 ? `/${l}/app` : i === 1 ? GITHUB_ORG : `/${l}/developers`} className="lp-link">
+                        {card.cta}
+                      </Link>
+                    </div>
                   </li>
                 ))}
               </ol>

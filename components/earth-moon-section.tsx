@@ -7,7 +7,8 @@ import { nearestPlace, timezoneForCoords } from "~/lib/timezones";
 import { toArabicDigits } from "~/lib/prayer-times";
 import { useTheme } from "~/lib/use-theme";
 import { ZoomButtons, type ZoomApi, type ZoomLabels } from "~/components/cosmos-controls";
-import { PrayerStrip, type CosmosPlace, type StripLabels } from "~/components/prayer-strip";
+import type { CosmosPlace, StripLabels } from "~/components/cosmos-place";
+import { SunDay } from "~/components/lp/scenes/sun-day";
 import { PlacePicker, type PickerLabels } from "~/components/place-picker";
 import type { Locale } from "~/lib/i18n";
 
@@ -87,7 +88,7 @@ export function EarthMoonSection({
       </div>
 
       <PlacePicker locale={locale} labels={labels} place={place} onPlace={onPlace} />
-      <PrayerStrip place={place} locale={locale} labels={labels} />
+      <SunDay place={place} locale={locale} labels={labels} />
       <p className="mono mt-4 text-xs text-muted">
         {labels.pickHint} · {labels.dayNight} · {labels.moonPhase}: {labels.phaseNames[phase.key]}
       </p>

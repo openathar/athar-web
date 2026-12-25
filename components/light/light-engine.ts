@@ -456,6 +456,7 @@ export class LightEngine {
   /** Puts a form into a slot, for the lights from `first` on. */
   setForm(slot: number, form: Form, first = 0) {
     const { gl } = this;
+    gl.bindTexture(gl.TEXTURE_2D, this.texture); // the moon of tree-pass.ts may have loaded in between
     for (const [k, data] of [form.a, form.b].entries()) {
       const rows = new Float32Array(WIDTH * this.rows * 4);
       rows.set(data.subarray(0, (this.count - first) * 4), first * 4);

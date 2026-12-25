@@ -73,6 +73,12 @@ chapter names plain — no poetic metaphors). Server constants (locales,
   moves beside the chapters; the part of the chapter being read glows, a tap sends
   light through it. No counting: tasbih belongs to the app. Its still images come
   from the live page: `scripts/capture-trees.js`.
+- **Chapter scenes** (`components/lp/scenes/`, texts in `lib/scene-copy.ts`): every
+  chapter has one, and it shows something true: the sun's day with the shadow that
+  sets the prayer times, the moon's orbit, windows on the site's features, the
+  Hijri year around the sphere, an API answer worked out in the browser. Qur'an
+  stays out of them and never moves. The wheel must not sit in a `Reveal` (a quiet
+  zone for the lights).
 - **Site or app:** what works on the site is listed in `lib/landing-copy.ts`
   (`what`), what needs the phone in `lib/app-copy.ts` (`band.only`). Never list a
   feature that neither has.

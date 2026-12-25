@@ -2,7 +2,7 @@
 
 import { useCallback, useState } from "react";
 import { CITIES, type CityKey } from "~/lib/cities";
-import type { CosmosPlace } from "~/components/prayer-strip";
+import type { CosmosPlace } from "~/components/cosmos-place";
 import type { Locale } from "~/lib/i18n";
 
 export type PickerLabels = {
