@@ -1,0 +1,39 @@
+/* Two books: the picture, and the deck that lies on its lower edge. */
+.sc { position: relative; display: block; overflow: hidden; }
+.sc canvas, .sc img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+.bk-intro { max-width: 46rem !important; }
+.bk { position: relative; margin-block-start: 2.5rem; --card: #121926; }
+.bk-picture { height: clamp(16rem, 46vh, 27rem); border-radius: 1.25rem; -webkit-mask-image: linear-gradient(#000 62%, transparent); mask-image: linear-gradient(#000 62%, transparent); }
+.bk-deck { position: relative; width: min(100% - 2.5rem, 44rem); margin: -5.5rem auto 0; padding-block-end: 1.5rem; touch-action: pan-y pinch-zoom; }
+.bk-ghost { position: absolute; inset: 0 0 1.5rem; border: 1px solid var(--lp-rule); border-radius: 1.25rem; background: var(--card); transform-origin: bottom; }
+.bk-ghost:nth-of-type(1) { transform: translateY(1.4rem) scale(0.92); opacity: 0.45; }
+.bk-ghost:nth-of-type(2) { transform: translateY(0.7rem) scale(0.96); opacity: 0.75; }
+.bk-card { position: relative; perspective: 90rem; cursor: pointer; }
+.bk-turn { display: grid; transform-style: preserve-3d; transition: transform 0.8s cubic-bezier(0.5, 0, 0.2, 1); }
+.bk-turn[data-turned] { transform: rotateY(180deg); }
+[dir="rtl"] .bk-turn[data-turned] { transform: rotateY(-180deg); }
+.bk-face { position: relative; grid-area: 1 / 1; min-width: 0; display: flex; flex-direction: column; gap: 1rem; padding: clamp(1.25rem, 3.5vw, 2rem); border: 1px solid #2c3749; border-radius: 1.25rem; background: var(--card); overflow: hidden; -webkit-backface-visibility: hidden; backface-visibility: hidden; transition: visibility 0s 0.4s; }
+.bk-face[aria-hidden="true"] { visibility: hidden; }
+.bk-back { transform: rotateY(180deg); }
+.bk-face > * { position: relative; margin: 0; }
+.bk-face header { display: flex; justify-content: space-between; gap: 1rem; font-size: 0.9rem; color: var(--lp-mute); font-variant-numeric: tabular-nums; }
+.bk-face header b { color: var(--lp-accent); font-weight: 600; }
+.bk-face .bk-mark { position: absolute; inset-block-end: 2.6rem; inset-inline-end: -0.5rem; font-size: clamp(5rem, 15vw, 9rem); font-weight: 600; line-height: 1; letter-spacing: -0.05em; color: #1a2333; pointer-events: none; user-select: none; }
+.bk-verse { font-size: clamp(1.6rem, 3.1vw, 2.35rem); line-height: 2.05; text-wrap: pretty; }
+.bk-meaning { max-width: 36rem; font-size: 1.05rem; line-height: 1.65; color: #b6bcc9; }
+.bk-face .bk-observation { margin-block: auto; padding-block: 1rem; max-width: 34rem; font-size: clamp(1.2rem, 2.2vw, 1.55rem); font-weight: 300; line-height: 1.55; text-wrap: pretty; }
+html[lang="ar"] .bk-observation { font-weight: 400; line-height: 1.9; }
+.bk-fine { font-size: 0.8rem; line-height: 1.6; color: var(--lp-mute); }
+.bk-fine a { text-decoration: underline; text-underline-offset: 3px; }
+.bk-fine a:hover { color: var(--lp-ink); }
+.bk-notes { white-space: pre-line; }
+.bk-foot { display: flex; align-items: center; justify-content: space-between; margin-block-start: auto !important; padding-block-start: 0.5rem; border-block-start: 1px solid var(--lp-rule); font-size: 0.9rem; color: var(--lp-mute); font-variant-numeric: tabular-nums; }
+.bk-foot button { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; color: var(--lp-accent); font-weight: 500; }
+.bk-foot svg { width: 1.05rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.6s ease; }
+.bk-foot button:hover svg { transform: rotate(120deg); }
+.bk-next { all: unset; cursor: pointer; position: absolute; z-index: 1; inset-block-start: 1rem; inset-inline-end: 1rem; padding: 0.6rem 1.15rem; border-radius: 999px; background: rgb(11 15 23 / 0.78); color: var(--lp-ink); font-size: 0.95rem; font-weight: 500; transition: background 0.25s ease, color 0.25s ease; }
+.bk-next:hover { background: var(--lp-accent); color: var(--lp-on-accent); }
+.bk :is(.bk-foot button, .bk-next):focus-visible { outline: 2px solid var(--lp-accent); outline-offset: 3px; }
+@media (max-width: 640px) { .bk-deck { width: calc(100% - 1rem); margin-block-start: -4rem; } .bk-picture { height: 17rem; } }
+@media (prefers-reduced-motion: reduce) { .bk-turn, .bk-face, .bk-foot svg { transition: none; } }

@@ -26,7 +26,7 @@ import { LightEngine, Mode, type Group, type Scene, type Target, type Zone } fro
 
 /** Text the lights dim behind; Qur'an, du'a and names of Allah, where they go out. */
 const DIM =
-  ".lp-header, .lp-hero2-text > *, .lp-facts, .lp-chap, .lp-grow-body .reveal, .lp-grow-body .lp-sub-block, .lp-grow-names, .lp-birth-text, .lp-mymoon-facts, .lp-mymoon-label, .fl-head, .fl-panel, .fl-find, .fl-foot, .lp-appband, .lp-closing2-text, .lp-footer";
+  ".lp-header, .lp-hero2-text > *, .lp-facts, .lp-chap, .lp-grow-body .reveal, .lp-grow-body .lp-sub-block, .lp-grow-names, .lp-birth-text, .fl-head, .fl-panel, .fl-find, .fl-foot, .lp-appband, .lp-closing2-text, .lp-footer";
 /** The names standing in the tree. */
 const NAMES = ".fl-name:not(.is-back)";
 const DARK = ".lp-ayah, .dd, .lp-name, .quran:not(.fl-ar)";

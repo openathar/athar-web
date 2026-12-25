@@ -59,15 +59,12 @@ export type Dict = {
     source: string;
   };
   signs: {
-    label: string;
     heading: string;
     intro: string;
     revealed: string;
     observed: string;
     draft: string;
     next: string;
-    loading: string;
-    source: string;
   };
   campaign: {
     label: string;
@@ -178,7 +175,6 @@ export const dictionaries: Record<Locale, Dict> = {
       source: "source",
     },
     signs: {
-      label: "revelation & creation",
       heading: "The Written Book and the Witnessed Book",
       intro:
         "Islamic tradition calls the Qur'an 'the inscribed Book' and the universe 'the witnessed Book' — one truth, two books. In Arabic, the word ayah means both 'verse' and 'sign'; neither book is offered to prove the other.",
@@ -186,8 +182,6 @@ export const dictionaries: Record<Locale, Dict> = {
       observed: "Observation",
       draft: "drafted with {model}, running locally · editorially reviewed",
       next: "Another sign",
-      loading: "loading …",
-      source: "Source",
     },
     dates: {
       label: "the islamic calendar",
@@ -338,7 +332,6 @@ export const dictionaries: Record<Locale, Dict> = {
       source: "Quelle",
     },
     signs: {
-      label: "Offenbarung & Schöpfung",
       heading: "Das geschriebene Buch und das sichtbare Buch",
       intro:
         "Die islamische Tradition nennt den Koran „das geschriebene Buch“ und die Schöpfung „das sichtbare Buch“ — eine Wahrheit, zwei Bücher. Im Arabischen meint das Wort Aya zugleich „Vers“ und „Zeichen“; keines der beiden Bücher soll das andere beweisen.",
@@ -346,8 +339,6 @@ export const dictionaries: Record<Locale, Dict> = {
       observed: "Beobachtung",
       draft: "Entwurf mit {model}, lokal erzeugt · redaktionell geprüft",
       next: "Ein weiteres Zeichen",
-      loading: "lädt …",
-      source: "Quelle",
     },
     dates: {
       label: "der islamische Kalender",
@@ -498,7 +489,6 @@ export const dictionaries: Record<Locale, Dict> = {
       source: "المصدر",
     },
     signs: {
-      label: "الوحي والكون",
       heading: "الكتاب المسطور والكتاب المنظور",
       intro:
         "يسمّي التراث الإسلامي القرآنَ «الكتاب المسطور» والكونَ «الكتاب المنظور» — حقيقة واحدة في كتابين. وفي العربية، تحمل كلمة «آية» معنى النصّ والعلامة معًا؛ فلا يدّعي أحد الكتابين إثبات الآخر.",
@@ -506,8 +496,6 @@ export const dictionaries: Record<Locale, Dict> = {
       observed: "المشاهدة",
       draft: "مسوّدة بنموذج {model} يعمل محلياً · روجعت تحريرياً",
       next: "إشارة أخرى",
-      loading: "جارٍ التحميل …",
-      source: "المصدر",
     },
     dates: {
       label: "التقويم الإسلامي",

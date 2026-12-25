@@ -1,6 +1,7 @@
 /**
  * Brings "Du'as through the day" over from the mobile app, word for word: the du'as and the Qur'anic dhikr, the
- * logic of the six times, the app's strings for it, its tests, and the 73 drawn scenes (SkSL, translated to GLSL).
+ * logic of the six times, the app's strings for it, its tests, and the 73 drawn scenes (SkSL, translated to GLSL);
+ * and the scenes of "Two books", one per verse.
  * Nothing of this is edited here: change it in the app and run
  *
  *   node scripts/sync-day-duas.mjs [path/to/mobile]
@@ -193,6 +194,15 @@ export const STILL_T = ${still};
     files[`${UI}/scenes/${slot}.ts`] = sceneFile(slot, ids, scenes, left);
   }
   files[`${UI}/scenes/moment.ts`] = sceneFile("a moment (Arafah, the last ten nights, the crescent)", [...left], scenes, left);
+
+  // --- "Two books": one drawn scene per verse, keyed by it ---
+  const books = {};
+  for (const x of ["a", "b", "c"]) Object.assign(books, (await load(`src/components/books/scenes-${x}.ts`))[`SCENES_${x.toUpperCase()}`]);
+  files["components/lp/signs/scenes.ts"] = `${head("src/components/books/scenes-*.ts")}
+/** The picture of each verse of "two books": each defines \`vec3 scene(vec2 q, float asp, float px)\`. */
+export const SCENES: Record<string, string> = {
+${Object.entries(books).map(([verse, src]) => `  ${JSON.stringify(verse)}: ${JSON.stringify(squeeze(skslToGlsl(src)))},\n`).join("")}};
+`;
 
   return { files, sources, scenes: Object.keys(scenes) };
 }

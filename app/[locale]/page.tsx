@@ -8,16 +8,14 @@ import { upcomingIslamicDates } from "~/lib/islamic-dates";
 import { defaultRamadanYear } from "~/lib/ramadan";
 import { fill, ramadanCopy } from "~/lib/ramadan-copy";
 import { toArabicDigits } from "~/lib/prayer-times";
-import { getVerse } from "~/lib/quran";
 import { API_BASE_URL } from "~/lib/api-config";
-import reflections from "~/data/reflections.json";
 import { LpShell, GITHUB_ORG } from "~/components/lp/shell";
 import { MoonStage } from "~/components/lp/moon-lazy";
 import { TreeGrow } from "~/components/lp/tree-grow";
 import { CosmosTabs } from "~/components/cosmos-tabs";
 import { MoonOrbit } from "~/components/lp/scenes/moon-orbit";
 import { Windows } from "~/components/lp/scenes/windows";
-import { Words } from "~/components/lp/scenes/words";
+import { Acts } from "~/components/lp/scenes/acts";
 import { Kindle } from "~/components/lp/scenes/kindle";
 import { YearWheel } from "~/components/lp/scenes/year-wheel";
 import { LiveApi } from "~/components/lp/scenes/live-api";
@@ -26,10 +24,11 @@ import "~/components/lp/scenes/scenes.css";
 import { TreeStage } from "~/components/lp/tree-stage";
 import { pad } from "~/components/lp/parts";
 import { Reveal } from "~/components/reveal";
-import { DailySign } from "~/components/daily-sign";
+import { TwoBooks } from "~/components/lp/signs/two-books";
+import { DRAFT_MODEL, signsFor } from "~/components/lp/signs/signs";
+import "~/components/lp/signs/two-books.css";
 import { DayDuas } from "~/components/lp/day-duas/day-duas";
 import { NameOfDay } from "~/components/lp/name-of-day";
-import { YourMoon } from "~/components/lp/your-moon";
 import { PrayerCountdown } from "~/components/lp/prayer-countdown";
 import { RamadanSoon } from "~/components/lp/ramadan-soon";
 import { ramadanMoment } from "~/lib/ramadan-soon";
@@ -72,8 +71,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   const fmt = new Intl.DateTimeFormat(dateTag(l), {
     weekday: "short", day: "numeric", month: "long", year: "numeric", timeZone: "UTC",
   });
-  const dayIndex = Math.floor(Date.now() / 86_400_000) % reflections.entries.length;
-  const verses = await Promise.all(reflections.entries.map((e) => getVerse(e.verse, l)));
+  const signs = await signsFor(l);
   const stat = c.hero.stats[0];
   const moonLabels = { ...t.cosmos.moonView, hijri: t.dates.label };
   const iso = new Date().toISOString();
@@ -165,13 +163,6 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         </Reveal>
       </section>
 
-      {/* ---------- Dein Mond ---------- */}
-      <section className="lp-wrap lp-mymoon-sec">
-        <Reveal>
-          <YourMoon locale={l} phaseNames={t.earth.phaseNames} />
-        </Reveal>
-      </section>
-
       {/* ---------- Der Baum waechst ---------- */}
       <TreeStage copy={p.v2.birth} alt={c.treeAlt} />
       <div className="lp-wrap">
@@ -186,7 +177,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
               <p className="lp-lead">{t.cosmos.intro}</p>
             </Reveal>
             <CosmosTabs locale={l} cosmos={t.cosmos} earth={t.earth} map={t.map} zoom={c.cosmos} showMoon={false} />
-            <div className="lp-sub-block">
+            <div className="lp-sub-block" id="moon">
               <MoonOrbit locale={l} phaseNames={t.earth.phaseNames} />
             </div>
           </section>
@@ -209,9 +200,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           <section className="lp-chapter">
             <Head i={2} />
             <LightForm form="branches" alt={c.ways.imgAlt} />
-            <Reveal>
-              <Words words={c.ways.words} bodies={c.ways.bodies} />
-            </Reveal>
+            <Acts words={c.ways.words} bodies={c.ways.bodies} />
             <Reveal>
               <Kindle locale={l} />
             </Reveal>
@@ -237,18 +226,16 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                 </Link>
               </p>
             </Reveal>
-            <Reveal>
-              <p className="lp-eyebrow mono">{t.signs.label}</p>
+            <div className="lp-sub-block" id="signs">
               <h3 className="lp-sub">{t.signs.heading}</h3>
-              <DailySign
-                entries={reflections.entries}
-                verses={verses}
+              <p className="lp-lead bk-intro">{t.signs.intro}</p>
+              <TwoBooks
+                signs={signs}
                 locale={l}
-                labels={t.signs}
-                model={reflections.provenance.draftModel}
-                initialDayIndex={dayIndex}
+                labels={{ revealed: t.signs.revealed, observed: t.signs.observed, draft: t.signs.draft.replace("{model}", DRAFT_MODEL), next: t.signs.next }}
+                first={Math.floor(Date.now() / 86_400_000) % signs.length}
               />
-            </Reveal>
+            </div>
           </section>
 
           {/* 5 Fruechte: API und Versprechen */}

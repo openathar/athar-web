@@ -4,10 +4,11 @@ import type { PrayerKey } from "./prayer-times";
 /** Texte der Kapitel-Szenen (components/lp/scenes). Von Hand je Sprache; das Arabische braucht noch Ahmads Gegenlesen. */
 export type SceneCopy = {
   sun: { drag: string; now: string; high: string; low: string; shadow: string; none: string; why: Record<PrayerKey, string>; bright: string };
-  orbit: { title: string; drag: string; today: string; inDays: string; sun: string; earth: string; seen: string };
+  orbit: { title: string; drag: string; pick: string; lit: string; back: string };
   wheel: { drag: string; days: string; day: string; today: string };
   api: { city: string; answer: string; took: string };
   kindle: { hint: string; again: string };
+  books: { turn: string };
 };
 
 export const sceneCopy: Record<Locale, SceneCopy> = {
@@ -28,10 +29,11 @@ export const sceneCopy: Record<Locale, SceneCopy> = {
       },
       bright: "So tief sinkt die Sonne hier heute nicht. Dann gilt eine Regel für helle Nächte.",
     },
-    orbit: { title: "Warum der Mond sein Gesicht ändert", drag: "Zieh den Mond um die Erde", today: "Heute", inDays: "in {n} Tagen", sun: "Sonnenlicht", earth: "Erde", seen: "So siehst du ihn" },
+    orbit: { title: "Warum der Mond sein Gesicht ändert", drag: "Zieh den Mond um die Erde", pick: "Oder wähl ein Datum: deinen Geburtstag oder jeden Tag, der zählt.", lit: "{n} % beleuchtet", back: "Zurück zu heute" },
     wheel: { drag: "Wähl einen Termin, und das Jahr dreht sich dorthin.", days: "noch {n} Tage", day: "morgen", today: "heute" },
     api: { city: "Stadt", answer: "Antwort", took: "Gerade in deinem Browser gerechnet, in {n} ms. Die API rechnet nach denselben Regeln." },
     kindle: { hint: "Tipp ein Licht an. Es gibt weiter und wird dabei nicht weniger.", again: "Noch einmal" },
+    books: { turn: "Karte wenden" },
   },
   en: {
     sun: {
@@ -50,10 +52,11 @@ export const sceneCopy: Record<Locale, SceneCopy> = {
       },
       bright: "The sun does not sink that low here today, so a rule for bright nights applies.",
     },
-    orbit: { title: "Why the moon changes its face", drag: "Drag the moon around the Earth", today: "Today", inDays: "in {n} days", sun: "Sunlight", earth: "Earth", seen: "How you see it" },
+    orbit: { title: "Why the moon changes its face", drag: "Drag the moon around the Earth", pick: "Or pick a date: the day you were born, or any day that matters.", lit: "{n}% lit", back: "Back to today" },
     wheel: { drag: "Pick a date, and the year turns to it.", days: "{n} days to go", day: "tomorrow", today: "today" },
     api: { city: "City", answer: "Response", took: "Calculated in your browser just now, in {n} ms. The API follows the same rules." },
     kindle: { hint: "Tap a light. It passes on what it has and loses nothing.", again: "Once more" },
+    books: { turn: "Turn the card" },
   },
   ar: {
     sun: {
@@ -72,9 +75,10 @@ export const sceneCopy: Record<Locale, SceneCopy> = {
       },
       bright: "لا تنزل الشمس هنا اليوم إلى هذا الحد، فتُطبَّق قاعدة الليالي المضيئة.",
     },
-    orbit: { title: "لماذا يتغيّر وجه القمر", drag: "حرّك القمر حول الأرض", today: "اليوم", inDays: "بعد {n} يومًا", sun: "ضوء الشمس", earth: "الأرض", seen: "هكذا تراه" },
+    orbit: { title: "لماذا يتغيّر وجه القمر", drag: "حرّك القمر حول الأرض", pick: "أو اختر تاريخًا: يوم ميلادك أو أي يوم يهمّك.", lit: "{n}٪ مضاء", back: "العودة إلى اليوم" },
     wheel: { drag: "اختر مناسبة فتدور السنة إليها.", days: "الأيام المتبقية: {n}", day: "غدًا", today: "اليوم" },
     api: { city: "المدينة", answer: "الجواب", took: "حُسب الآن في متصفحك خلال {n} ملّي ثانية. والواجهة البرمجية تتبع القواعد نفسها." },
     kindle: { hint: "المس نورًا، فيُعطي غيره ولا ينقص.", again: "مرة أخرى" },
+    books: { turn: "اقلب البطاقة" },
   },
 };

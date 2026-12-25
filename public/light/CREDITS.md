@@ -5,6 +5,9 @@
   `node scripts/render-light.mjs` rendert sie.
 - `tree.webp`, `water.webp`, `water-tall.webp`: eigene Werke, Bilder der beiden
   Baeume aus `components/light/tree-pass.ts` (`scripts/capture-trees.js`).
+- `window-*.webp`, `act-*.webp`: eigene Werke, Bilder der Szenen aus
+  `components/lp/scenes/window-scenes.ts`; `window-hours` ist eine Szene der App,
+  `window-moon` nutzt die Mondkarte aus `public/textures/` (Lizenz dort).
 - `lantern.webp`: eigenes Werk, ein Bild der Laterne aus
   `components/light/lantern-pass.ts`. Alle: keine Vorlagen, kein fremdes
   Material. Lizenz wie das Repository.

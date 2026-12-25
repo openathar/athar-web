@@ -87,7 +87,7 @@ export const landingCopy: Record<Locale, LandingCopy> = {
       items: [
         { title: "Gebetszeiten", body: "Für jede Stadt, gerechnet in deinem Browser. Wähl einen Ort am Globus.", href: "#chapter-roots" },
         { title: "Bittgebete durch den Tag", body: "Vom Aufwachen bis in die Nacht, jedes mit seiner Quelle und einem Bild im Licht seiner Stunde.", href: "#duas" },
-        { title: "Mond und Hijri-Kalender", body: "Die Mondphase von heute, der Mond eines Tages, der dir wichtig ist, und die nächsten Termine.", href: "#cosmos" },
+        { title: "Mond und Hijri-Kalender", body: "Die Mondphase von heute, der Mond eines Tages, der dir wichtig ist, und die nächsten Termine.", href: "#moon" },
         { title: "Ramadan", body: "Der Zeitplan für den ganzen Monat und eine Karte, wo die Sichel voraussichtlich zu sehen ist.", href: "/ramadan" },
         { title: "Gefühle", body: "Ein Baum mit 133 Gefühlen nach dem Modell von Amin Sabry. Such deins.", href: "#feelings" },
         { title: "Offene API", body: "Kostenlos und ohne Account: Gebetszeiten, Qibla, Hijri-Kalender, Mondphase und Städtesuche.", href: "/developers" },
@@ -178,7 +178,7 @@ export const landingCopy: Record<Locale, LandingCopy> = {
       items: [
         { title: "Prayer times", body: "For any city, calculated in your browser. Pick a place on the globe.", href: "#chapter-roots" },
         { title: "Du’as through the day", body: "From waking to the middle of the night, each with its source and a picture in the light of its hour.", href: "#duas" },
-        { title: "Moon and Hijri calendar", body: "Tonight’s phase, the moon of a day that matters to you, and the dates coming up.", href: "#cosmos" },
+        { title: "Moon and Hijri calendar", body: "Tonight’s phase, the moon of a day that matters to you, and the dates coming up.", href: "#moon" },
         { title: "Ramadan", body: "The timetable for the whole month, and a map of where the crescent is likely to be seen.", href: "/ramadan" },
         { title: "Feelings", body: "A tree with 133 feelings, after the model of Amin Sabry. Find yours.", href: "#feelings" },
         { title: "Open API", body: "Free and without an account: prayer times, Qibla, Hijri calendar, moon phase and city lookup.", href: "/developers" },
@@ -269,7 +269,7 @@ export const landingCopy: Record<Locale, LandingCopy> = {
       items: [
         { title: "مواقيت الصلاة", body: "لأي مدينة، تُحسب في متصفحك. اختر مكانًا على الكرة الأرضية.", href: "#chapter-roots" },
         { title: "أدعية اليوم والليلة", body: "من الاستيقاظ إلى جوف الليل، ولكل دعاء مصدره وصورة بضوء ساعته.", href: "#duas" },
-        { title: "القمر والتقويم الهجري", body: "طور القمر الليلة، وقمر يومٍ يهمّك، والمناسبات القادمة.", href: "#cosmos" },
+        { title: "القمر والتقويم الهجري", body: "طور القمر الليلة، وقمر يومٍ يهمّك، والمناسبات القادمة.", href: "#moon" },
         { title: "رمضان", body: "إمساكية الشهر كله، وخريطة تبيّن أين يُتوقَّع أن يُرى الهلال.", href: "/ramadan" },
         { title: "المشاعر", body: "شجرة فيها ١٣٣ شعورًا وفق نموذج أمين صبري. ابحث عن شعورك.", href: "#feelings" },
         { title: "واجهة برمجية مفتوحة", body: "مجانية وبلا حساب: مواقيت وقبلة وتقويم هجري وطور القمر والبحث عن المدن.", href: "/developers" },

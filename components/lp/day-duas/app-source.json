@@ -19,7 +19,10 @@
     "src/components/duas/scenes-5.ts": "de24a795dc76ab35",
     "src/components/duas/scenes-6.ts": "d5055486443d6a32",
     "src/components/duas/scenes-7.ts": "90cc6b8d6a8d4aeb",
-    "src/components/dua-shaders.ts": "4cdc93173b41fbde"
+    "src/components/dua-shaders.ts": "4cdc93173b41fbde",
+    "src/components/books/scenes-a.ts": "99d3a8987a26b6fa",
+    "src/components/books/scenes-b.ts": "7cb95076aa066dc5",
+    "src/components/books/scenes-c.ts": "f676b45b770e8954"
   },
   "files": {
     "data/duas.ts": "1b835b0c4835582f",
@@ -37,6 +40,7 @@
     "components/lp/day-duas/scenes/evening.ts": "1143003409812be1",
     "components/lp/day-duas/scenes/sleep.ts": "eafcf25540916d91",
     "components/lp/day-duas/scenes/night.ts": "999aa694ed122a34",
-    "components/lp/day-duas/scenes/moment.ts": "5719762d7fa7f84f"
+    "components/lp/day-duas/scenes/moment.ts": "5719762d7fa7f84f",
+    "components/lp/signs/scenes.ts": "83269c6869924e39"
   }
 }
