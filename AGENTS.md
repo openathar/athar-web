@@ -74,12 +74,18 @@ chapter names plain — no poetic metaphors). Server constants (locales,
   light through it. No counting: tasbih belongs to the app. Its still images come
   from the live page: `scripts/capture-trees.js`.
 - **Chapter scenes** (`components/lp/scenes/`, texts in `lib/scene-copy.ts`): every
-  chapter has one, and it shows something true: the sun's day with the shadow that
-  sets the prayer times, the moon's orbit, windows on the site's features, the
-  words "Read. Pray. Pass it on." whose letters open onto a picture, the Hijri year
+  chapter has one, and it shows something true: the globe with the cities' own time
+  and the great circle to Makkah from each (`components/globe-cities.tsx`; the Earth
+  stands to the sun, only the camera moves), the sun's day with the shadow that
+  sets the prayer times, the moon's orbit, windows on the site's features, two
+  olive branches that grow together, the words "Read. Pray. Pass it on." whose letters open onto a picture, the Hijri year
   around the sphere, an API answer worked out in the browser. The visitor's own moon
   (a birthday) is part of the orbit, not a section. The wheel must not sit in a `Reveal` (a quiet
   zone for the lights).
+- **No position without a tap:** the page never asks for the location by itself; times
+  start from the time zone (`lib/timezones.ts`), only "use my location" asks.
+- **Safari on the iPhone:** check it in the simulator before a release. `mix-blend-mode`
+  on a canvas inside a transformed box fails there; use a mask instead.
 - **Painted pictures** (`components/lp/scenes/painter.ts`, `scene.tsx`): one WebGL 2
   context for all windows, words and verses, copied onto 2D canvases; the scenes are
   GLSL in `window-scenes.ts` and share the app's helpers. The places of the feelings in

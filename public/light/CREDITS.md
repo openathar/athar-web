@@ -1,6 +1,8 @@
 # Bildnachweise
 
-- `rings.webp`, `branches.webp`, `sphere.webp`, `twins.webp`: eigene Werke. Die
+- `branches.webp`: eigenes Werk, ein Bild aus
+  `components/lp/scenes/olive-branches.tsx`.
+- `rings.webp`, `sphere.webp`, `twins.webp`: eigene Werke. Die
   Formen entstehen aus Rechenregeln in `lib/light-*.ts`,
   `node scripts/render-light.mjs` rendert sie.
 - `tree.webp`, `water.webp`, `water-tall.webp`: eigene Werke, Bilder der beiden

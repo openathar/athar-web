@@ -9,7 +9,7 @@
  */
 import { mkdirSync } from "node:fs";
 import sharp from "sharp";
-import { branches, rings, sphere, twins } from "../lib/light-forms.ts";
+import { rings, sphere, twins } from "../lib/light-forms.ts";
 
 const dir = process.argv[2] ?? "public/light";
 mkdirSync(dir, { recursive: true });
@@ -65,6 +65,5 @@ async function render(name, form, { w, h, scale, cx, cy, dot, level = 1.5 }) {
 }
 
 await render("rings", rings(6000), { w: 1200, h: 694, scale: 1130, cx: 600, cy: 347, dot: 1.15 });
-await render("branches", branches(6000), { w: 1200, h: 522, scale: 1160, cx: 600, cy: 262, dot: 1.15 });
 await render("sphere", sphere(6000), { w: 900, h: 900, scale: 880, cx: 450, cy: 450, dot: 1.1 });
 await render("twins", twins(7000), { w: 1200, h: 600, scale: 1120, cx: 600, cy: 372, dot: 1.05 });

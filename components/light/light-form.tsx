@@ -2,7 +2,6 @@ import "./light.css";
 
 const FORMS = {
   rings: { width: 1200, height: 694 },
-  branches: { width: 1200, height: 522 },
   sphere: { width: 900, height: 900 },
   twins: { width: 1200, height: 600 },
 } as const;

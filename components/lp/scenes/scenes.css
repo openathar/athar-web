@@ -44,7 +44,7 @@
 .mo-disc svg, .mo-disc .sc { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 50%; }
 .mo-map { position: relative; }
 .mo-map .mo-orbit { display: block; }
-.mo-map .mo-earth { position: absolute; inset-block-start: 50%; inset-inline-start: 50%; width: 22%; aspect-ratio: 1; transform: translate(-50%, -50%); mix-blend-mode: screen; pointer-events: none; }
+.mo-map .mo-earth { position: absolute; inset-block-start: 50%; inset-inline-start: 50%; width: 22%; aspect-ratio: 1; transform: translate(-50%, -50%); -webkit-mask-image: radial-gradient(closest-side, #000 84%, transparent 97%); mask-image: radial-gradient(closest-side, #000 84%, transparent 97%); pointer-events: none; }
 .mo-pick { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; margin-top: 1.25rem; }
 .mo-pick label { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; color: var(--lp-mute); }
 .mo-pick input { background: transparent; color: var(--lp-ink); border: 1px solid var(--lp-rule); border-radius: 0.75rem; padding: 0.6rem 1rem; font: inherit; color-scheme: dark; }
@@ -75,6 +75,19 @@ html[lang="ar"] .wn h3 { font-weight: 700; }
 .wn p { margin: 0.4rem 0 0; color: var(--lp-mute); font-size: 0.95rem; line-height: 1.6; }
 @media (max-width: 1100px) { .wn { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 520px) { .wn { gap: 2.25rem 1.25rem; } .wn p { font-size: 0.88rem; } .wn h3 { font-size: 1.05rem; overflow-wrap: anywhere; hyphens: auto; } }
+/* The two branches: the stems come out of the dark at either side. */
+.ob { margin-inline: calc(-1 * clamp(0rem, 2vw, 2rem)); -webkit-mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent); mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent); }
+.ob canvas { display: block; width: 100%; aspect-ratio: 1000 / 470; }
+.ob img { display: block; width: 100%; height: auto; }
+@media (max-width: 640px) { .ob { margin-inline: -1.25rem; -webkit-mask-image: none; mask-image: none; } .ob canvas { aspect-ratio: 5 / 4; } }
+
+/* The names of the cities on the globe. */
+.gl-names { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.gl-names span { position: absolute; top: 0; left: 0; display: flex; align-items: baseline; gap: 0.4rem; white-space: nowrap; font-size: 0.82rem; line-height: 1.3; opacity: 0; transition: opacity 0.35s ease; text-shadow: 0 0 6px #05080e, 0 0 6px #05080e, 0 1px 14px #05080e; }
+.gl-names b { font-weight: 600; color: #fff6e2; }
+.gl-names i { font-style: normal; font-variant-numeric: tabular-nums; color: #e3c184; }
+html[lang="ar"] .gl-names span { font-size: 0.95rem; }
+
 /* Read. Pray. Pass it on. `--open` 0: the picture shows through the letters only; 1: it fills the stage. */
 .ac { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(2.5rem, 6vw, 4.5rem); }
 .ac-stage { --open: 1; position: relative; aspect-ratio: 2 / 1; container-type: inline-size; isolation: isolate; mix-blend-mode: screen; background: #000; }
@@ -85,7 +98,7 @@ html[lang="ar"] .wn h3 { font-weight: 700; }
 .ac h3 { color: #fffaf0; opacity: calc(0.16 + 0.84 * var(--open)); text-shadow: 0 0 0.35em rgb(5 10 20 / calc(0.75 * var(--open))); }
 html[lang="ar"] :is(.ac-mask, .ac h3) { font-family: var(--font-ar-display); font-size: 17cqi; letter-spacing: 0; line-height: 1.6; }
 .ac p { margin: 1.25rem 0 0; max-width: 38rem; color: var(--lp-mute); }
-@media (max-width: 640px) { .ac-stage { aspect-ratio: 3 / 2; } }
+@media (max-width: 640px) { .ac-stage { aspect-ratio: 1; margin-inline: -1.25rem; } .ac-mask, .ac h3 { font-size: 15cqi; } }
 .kd canvas { display: block; width: 100%; height: clamp(15rem, 34vh, 20rem); cursor: pointer; touch-action: pan-y; }
 .kd button { all: unset; cursor: pointer; padding-block: 0.6rem; color: var(--lp-ink); border-block-end: 1px solid var(--lp-accent); }
 .kd button:hover { color: var(--lp-accent); }

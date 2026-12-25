@@ -6,4 +6,4 @@ export type FormsRequest = { count: number; visitors: number; small: boolean; co
 export type FormsReply = { slot: number; first: number; form: Form; last: boolean; /** With the two trees: wood and blossoms. */ mesh?: TreeMesh };
 
 /** Slots of the forms in the texture. */
-export const Slot = { Tree: 0, Rings: 1, Branches: 2, Sphere: 3, Twins: 4, Girih: 5, Lamp: 6, Water: 7 } as const;
+export const Slot = { Tree: 0, Rings: 1, Sphere: 2, Twins: 3, Girih: 4, Lamp: 5, Water: 6 } as const;

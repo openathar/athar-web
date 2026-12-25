@@ -25,6 +25,8 @@ export function Scene({ picture, still, className = "", fps = 60 }: { picture: P
     const canvas = ref.current!;
     const g = canvas.getContext("2d")!;
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    // On a phone several pictures share the screen: an even 30 looks calmer than a changing 60.
+    const pace = window.matchMedia("(pointer: coarse)").matches ? Math.min(fps, 30) : fps;
     const before = document.createElement("canvas");
     let [raf, last, t, fade] = [0, 0, 0, 1];
     let seen = false;
@@ -34,7 +36,7 @@ export function Scene({ picture, still, className = "", fps = 60 }: { picture: P
       raf = 0;
       if (!seen) return;
       const dt = (now - last) / 1000;
-      if (dt < 1 / fps - 0.004) return next();
+      if (dt < 1 / pace - 0.004) return next();
       last = now;
       const p = painter();
       const want = wanted.current;

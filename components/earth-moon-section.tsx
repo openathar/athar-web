@@ -5,7 +5,6 @@ import dynamic from "next/dynamic";
 import { moonPhaseAt } from "@openathar/athan-core-ts";
 import { nearestPlace, timezoneForCoords } from "~/lib/timezones";
 import { toArabicDigits } from "~/lib/prayer-times";
-import { useTheme } from "~/lib/use-theme";
 import { ZoomButtons, type ZoomApi, type ZoomLabels } from "~/components/cosmos-controls";
 import type { CosmosPlace, StripLabels } from "~/components/cosmos-place";
 import { SunDay } from "~/components/lp/scenes/sun-day";
@@ -17,7 +16,7 @@ const Scene = dynamic(
   {
     ssr: false,
     loading: () => (
-      <div className="flex h-[68vh] max-h-[760px] min-h-[460px] items-center justify-center text-muted">…</div>
+      <div className="flex h-[min(108vw,72svh)] items-center sm:h-[84svh] sm:max-h-[860px] sm:min-h-[460px] justify-center text-muted">…</div>
     ),
   },
 );
@@ -48,7 +47,6 @@ export function EarthMoonSection({
   onPlace: (p: CosmosPlace) => void;
 }) {
   const phase = moonPhaseAt(new Date());
-  const theme = useTheme();
   const apiRef = useRef<ZoomApi | null>(null);
   const rtl = locale === "ar";
   const num = (v: number | string) => (rtl ? toArabicDigits(v) : String(v));
@@ -76,8 +74,8 @@ export function EarthMoonSection({
             onPick={onPick}
             moonPhaseAngle={phase.phaseAngle}
             pickedMarker={place ? { lat: place.lat, lon: place.lon } : null}
-            theme={theme}
             apiRef={apiRef}
+            locale={locale}
           />
         </div>
         <ZoomButtons
