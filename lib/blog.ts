@@ -10,6 +10,8 @@ import type { Locale } from "./i18n";
  * Schlüssel per Self-Service), Datenschutz wie in lib/privacy-copy.ts.
  * App-Artikel (2026-11-20): gegen athar-mobile-app 1.0 geprüft (Tasbih-Baum,
  * lokale Alarme, einzige Netzanfrage = Städtesuche an api.openathar.org).
+ * Ramadan-Artikel (2026-12-25): gegen lib/crescent.ts + Test (6. Feb. 2027 nirgends,
+ * 7. Feb. sichtbar), lib/ramadan*.ts, api.openathar.org und App 1.2.0 im App Store geprüft.
  * Ändert sich eines davon, muss der betroffene Artikel mit.
  *
  * Texte je Sprache handgeschrieben, keine Maschinenübersetzung.
@@ -274,7 +276,7 @@ export const blogPosts: BlogPost[] = [
           {
             h: "What is not there yet",
             p: [
-              "Qur'an and adhkar content is not in the API yet. We want a text source whose licence clearly allows free redistribution before we publish it, and we would rather wait than guess.",
+              "Since December the API also serves the Qur'an text with translations, each with its source and licence. Adhkar are not in the API yet. We want a text source whose licence clearly allows free redistribution before we publish them, and we would rather wait than guess.",
               "The developer portal on openathar.org lists every endpoint with examples and a playground. If something you need is missing, open an issue on GitHub. That is how the roadmap is decided.",
             ],
           },
@@ -307,7 +309,7 @@ export const blogPosts: BlogPost[] = [
           {
             h: "Was noch fehlt",
             p: [
-              "Koran- und Adhkar-Inhalte sind noch nicht in der API. Wir wollen eine Textquelle, deren Lizenz die freie Weitergabe klar erlaubt, bevor wir sie veröffentlichen, und warten lieber, als zu raten.",
+              "Seit Dezember liefert die API auch den Korantext mit Übersetzungen, jeweils mit Quelle und Lizenz. Adhkar sind noch nicht in der API. Wir wollen eine Textquelle, deren Lizenz die freie Weitergabe klar erlaubt, bevor wir sie veröffentlichen, und warten lieber, als zu raten.",
               "Das Entwicklerportal auf openathar.org listet jeden Endpunkt mit Beispielen und einer Testumgebung. Fehlt etwas, das du brauchst, öffne ein Issue auf GitHub. So entsteht die Roadmap.",
             ],
           },
@@ -340,7 +342,7 @@ export const blogPosts: BlogPost[] = [
           {
             h: "ما لم يُنجز بعد",
             p: [
-              "محتوى القرآن والأذكار ليس في الواجهة بعد. نريد مصدرًا للنص تسمح رخصته بوضوح بإعادة النشر المجاني قبل أن ننشره، ونفضّل الانتظار على التخمين.",
+              "منذ كانون الأول تقدّم الواجهة نص القرآن مع ترجمات، ومع كلٍّ منها مصدره ورخصته. أما الأذكار فليست في الواجهة بعد. نريد مصدرًا للنص تسمح رخصته بوضوح بإعادة النشر المجاني قبل أن ننشره، ونفضّل الانتظار على التخمين.",
               "بوابة المطوّرين على openathar.org تعرض كل نقطة وصول مع أمثلة وبيئة تجربة. وإن كان شيء تحتاجه ناقصًا، افتح طلبًا (issue) على GitHub؛ هكذا تُرسم خارطة الطريق.",
             ],
           },
@@ -475,6 +477,177 @@ export const blogPosts: BlogPost[] = [
               "أندرويد يلحق به. تطلب Google من حسابات المطوّرين الجديدة اختبارًا مغلقًا أولًا مع اثني عشر مختبِرًا على الأقل لأربعة عشر يومًا. إن كان لديك هاتف أندرويد وتودّ أن تكون منهم، افتح طلبًا (issue) على GitHub في openathar/athar وسنضيفك.",
             ],
             store: true,
+          },
+        ],
+      },
+    },
+  },
+  {
+    slug: "where-will-the-crescent-be-seen",
+    date: "2026-12-25",
+    text: {
+      en: {
+        title: "Where will the crescent be seen?",
+        description:
+          "Ramadan 1448 is about six weeks away. Athar now has a crescent map, a timetable for your city and a countdown in the app, and says clearly what a calculation cannot decide.",
+        sections: [
+          {
+            p: [
+              "Every year the same evening. Families wait, phones light up, and one question goes around: has it been seen?",
+              "By calculation, the first fast of Ramadan 1448 is Monday, 8 February 2027. The crescent is sought on the evening of Saturday, 6 February, the 29th of Sha'ban. We used the weeks before it to prepare Athar for that evening.",
+            ],
+          },
+          {
+            h: "A map for one evening",
+            p: [
+              "The Ramadan page on openathar.org now has a world map. It shows where the new crescent could be visible after sunset: easily with the naked eye, only with binoculars, or not at all. Tap any place and you see when the sun sets there, how long the moon stays after it, and the best time to look.",
+              "For 6 February the map is empty. The new moon is at 15:56 UTC, and in Amman and Makkah the sun has already set by then. Our calculation finds no place on the map where the crescent could be seen that evening.",
+              "One evening later it looks different. On 7 February the moon stays about 49 minutes after sunset in Amman. Binoculars should find it, and in a perfectly clear sky perhaps the eye alone. In Dakar it should be easy to see.",
+            ],
+          },
+          {
+            h: "What the map does not decide",
+            p: [
+              "It is a prediction from astronomy, not a sighting. The month begins with the actual sighting, or with the decision of the authority you follow. Calculated calendars such as Umm al-Qura follow their own rule and can differ from the map.",
+              "That is why the timetable has a switch: one day earlier, as calculated, one day later. Your community decides, and Athar follows.",
+            ],
+          },
+          {
+            h: "The timetable for your city",
+            p: [
+              "Above the map is the imsakiyya: when suhur ends and when to break the fast, for every day of the month. Pick your city and the calculation method your mosque uses, then print the page or subscribe to it in your calendar.",
+              "The times are calculated in your browser. If you subscribe, your calendar app fetches them from our server, and the address contains the place rounded to about one kilometre. We would rather tell you that than let you find it.",
+            ],
+          },
+          {
+            h: "In the app",
+            p: [
+              "Version 1.2 for iPhone and iPad is in the App Store. From the first of Sha'ban it counts down to Ramadan and can remind you of the evening of the sighting. During the month it shows the time left until suhur ends and until iftar, and which day of the fast it is.",
+              "A Hijri calendar with the Sunnah fasting days is new as well, and so are 46 du'as which the Qur'an quotes from 13 prophets. The app is still free, without ads and without an account.",
+            ],
+            store: true,
+          },
+          {
+            h: "For developers",
+            p: [
+              "The same timetable is in the public API, as data and as a calendar feed. The API now also serves the Qur'an text and translations, and every answer names its source, version and licence. Adhkar are still missing there.",
+            ],
+          },
+          {
+            h: "Before Sha'ban begins",
+            p: [
+              "Choose your city once and send the timetable to someone who still keeps the paper one on the fridge. Print it for them if you have to. On the evening of the 29th, go outside anyway, even when the map says there is nothing to see. People looked up long before there were maps.",
+            ],
+          },
+        ],
+      },
+      de: {
+        title: "Wo wird der Hilal zu sehen sein?",
+        description:
+          "Ramadan 1448 ist noch etwa sechs Wochen entfernt. Athar hat jetzt eine Hilal-Karte, einen Zeitplan für deine Stadt und einen Countdown in der App und sagt klar, was eine Berechnung nicht entscheiden kann.",
+        sections: [
+          {
+            p: [
+              "Jedes Jahr derselbe Abend. Familien warten, Telefone leuchten auf, und eine Frage geht herum: Wurde er gesehen?",
+              "Laut Berechnung ist der erste Fastentag des Ramadan 1448 Montag, der 8. Februar 2027. Gesucht wird der Hilal am Abend des 6. Februar, einem Samstag, dem 29. Scha'ban. Die Wochen davor haben wir genutzt, um Athar auf diesen Abend vorzubereiten.",
+            ],
+          },
+          {
+            h: "Eine Karte für einen Abend",
+            p: [
+              "Die Ramadan-Seite auf openathar.org hat jetzt eine Weltkarte. Sie zeigt, wo die neue Mondsichel nach Sonnenuntergang sichtbar sein könnte: gut mit bloßem Auge, nur mit Fernglas oder gar nicht. Tippe auf einen Ort, und du siehst, wann dort die Sonne untergeht, wie lange der Mond danach noch steht und wann die beste Zeit zum Schauen ist.",
+              "Für den 6. Februar ist die Karte leer. Neumond ist um 15:56 UTC, und in Amman und Mekka ist die Sonne dann schon untergegangen. Unsere Rechnung findet auf der Karte keinen Ort, an dem die Sichel an diesem Abend zu sehen wäre.",
+              "Einen Abend später sieht es anders aus. Am 7. Februar steht der Mond in Amman nach Sonnenuntergang noch etwa 49 Minuten am Himmel. Mit dem Fernglas sollte er zu finden sein, bei völlig klarem Himmel vielleicht auch mit bloßem Auge. In Dakar sollte er gut zu sehen sein.",
+            ],
+          },
+          {
+            h: "Was die Karte nicht entscheidet",
+            p: [
+              "Sie ist eine astronomische Vorhersage, keine Sichtung. Der Monat beginnt mit der tatsächlichen Sichtung oder mit der Entscheidung der Stelle, der du folgst. Berechnete Kalender wie Umm al-Qura haben ihre eigene Regel und können von der Karte abweichen.",
+              "Deshalb hat der Zeitplan einen Schalter: einen Tag früher, wie berechnet, einen Tag später. Deine Gemeinde entscheidet, Athar richtet sich danach.",
+            ],
+          },
+          {
+            h: "Der Zeitplan für deine Stadt",
+            p: [
+              "Über der Karte steht die Imsakiyya: wann der Suhur endet und wann das Fasten gebrochen wird, für jeden Tag des Monats. Wähle deine Stadt und die Berechnungsmethode deiner Moschee, dann drucke die Seite aus oder abonniere sie im Kalender.",
+              "Gerechnet wird in deinem Browser. Beim Abo holt deine Kalender-App die Zeiten von unserem Server, und die Adresse enthält den Ort auf etwa einen Kilometer gerundet. Das sagen wir dir lieber selbst, als dass du es findest.",
+            ],
+          },
+          {
+            h: "In der App",
+            p: [
+              "Version 1.2 für iPhone und iPad ist im App Store. Ab dem 1. Scha'ban zählt sie die Tage bis Ramadan und kann dich an den Abend der Sichtung erinnern. Im Monat selbst zeigt sie die Zeit bis zum Ende des Suhur und bis zum Iftar und den wievielten Fastentag du hast.",
+              "Neu sind auch ein Hijri-Kalender mit den Fastentagen der Sunnah und 46 Du'as, die der Koran von 13 Propheten überliefert. Die App bleibt kostenlos, ohne Werbung und ohne Konto.",
+            ],
+            store: true,
+          },
+          {
+            h: "Für Entwickler",
+            p: [
+              "Derselbe Zeitplan steht in der öffentlichen API, als Daten und als Kalender-Feed. Sie liefert jetzt auch den Korantext und Übersetzungen, und jede Antwort nennt Quelle, Version und Lizenz. Adhkar fehlen dort noch.",
+            ],
+          },
+          {
+            h: "Bevor Scha'ban beginnt",
+            p: [
+              "Wähle einmal deine Stadt und schick den Zeitplan jemandem, bei dem noch der aus Papier am Kühlschrank hängt. Druck ihn aus, wenn es sein muss. Und geh am Abend des 29. trotzdem hinaus, auch wenn die Karte sagt, dass nichts zu sehen ist. Menschen haben lange vor jeder Karte nach oben geschaut.",
+            ],
+          },
+        ],
+      },
+      ar: {
+        title: "أين سيُرى الهلال؟",
+        description:
+          "بقي على رمضان ١٤٤٨ نحو ستة أسابيع. في أثر الآن خريطة للهلال، وإمساكية لمدينتك، وعدّ تنازلي في التطبيق، مع كلام واضح عمّا لا يستطيع الحساب أن يحسمه.",
+        sections: [
+          {
+            p: [
+              "المساء نفسه كل عام. العائلة تنتظر، والهواتف تضيء، وسؤال واحد يدور بين الجميع: هل رُئي؟",
+              "بالحساب، أول أيام الصيام في رمضان ١٤٤٨ هو الاثنين ٨ شباط (فبراير) ٢٠٢٧، ويُتحرّى الهلال بعد غروب شمس السبت ٦ شباط، وهو التاسع والعشرون من شعبان. وقد أمضينا الأسابيع الماضية نهيّئ أثر لذلك المساء.",
+            ],
+          },
+          {
+            h: "خريطة لمساء واحد",
+            p: [
+              "في صفحة رمضان على openathar.org خريطة للعالم تبيّن أين يمكن أن يُرى الهلال بعد الغروب: بسهولة بالعين المجردة، أو بالمنظار فقط، أو لا يُرى أبدًا. انقر أي مكان لتعرف متى تغرب الشمس فيه، وكم يمكث القمر بعدها، وما أفضل وقت للنظر.",
+              "في مساء ٦ شباط تبقى الخريطة خالية. يقع الاقتران في الساعة ١٥:٥٦ بالتوقيت العالمي، وتكون الشمس قد غربت في عمّان ومكة قبل ذلك. ولا يجد حسابنا على الخريطة مكانًا يمكن أن يُرى فيه الهلال في تلك الليلة.",
+              "وبعد ليلة واحدة تتغيّر الصورة. ففي ٧ شباط يمكث القمر في عمّان نحو ٤٩ دقيقة بعد الغروب، فيُنتظر أن يُرى بالمنظار، وربما بالعين وحدها إن صفت السماء تمامًا. أما في داكار فيُنتظر أن تكون رؤيته سهلة.",
+            ],
+          },
+          {
+            h: "ما لا تحسمه الخريطة",
+            p: [
+              "هذا توقّع فلكي وليس رؤية. يبدأ الشهر برؤية الهلال فعلًا، أو بقرار الجهة التي تتبعها. وللتقاويم المحسوبة مثل أم القرى قاعدتها الخاصة، وقد تختلف عن الخريطة.",
+              "لذلك وضعنا في الإمساكية خيارًا بسيطًا: قبل يوم، أو كما في الحساب، أو بعد يوم. القرار لأهل بلدك، وأثر يتبعه.",
+            ],
+          },
+          {
+            h: "إمساكية مدينتك",
+            p: [
+              "فوق الخريطة إمساكية الشهر: متى ينتهي السحور ومتى يحين الإفطار، يومًا بيوم. اختر مدينتك وطريقة الحساب المعتمدة في مسجدك، ثم اطبع الصفحة أو اشترك فيها من تقويمك.",
+              "تُحسب الأوقات في متصفحك. فإن اشتركت، جلبها تطبيق التقويم من خادمنا، وفي عنوان الاشتراك مكانك مقرّبًا إلى نحو كيلومتر واحد. نقولها لك نحن، قبل أن تكتشفها وحدك.",
+            ],
+          },
+          {
+            h: "في التطبيق",
+            p: [
+              "الإصدار ١٫٢ متاح في App Store لأجهزة iPhone وiPad. يبدأ العدّ التنازلي لرمضان من أول شعبان، ويمكنه أن يذكّرك بمساء التحرّي. وفي الشهر نفسه ترى كم بقي على نهاية السحور وعلى الإفطار، وفي أي يوم من الصيام أنت.",
+              "ومن الجديد أيضًا تقويم هجري فيه أيام صيام السنّة، و٤٦ دعاءً حكاها القرآن عن ١٣ نبيًّا. والتطبيق كما كان: مجاني، بلا إعلانات، وبلا حساب.",
+            ],
+            store: true,
+          },
+          {
+            h: "للمطوّرين",
+            p: [
+              "الإمساكية نفسها متاحة في الواجهة البرمجية العامة، بياناتٍ وتقويمًا يمكن الاشتراك فيه. وصارت الواجهة تقدّم نص القرآن وترجمات له، ومع كل جواب المصدر ورقم الإصدار والرخصة. أما الأذكار فلم تصل إليها بعد.",
+            ],
+          },
+          {
+            h: "قبل أن يدخل شعبان",
+            p: [
+              "اختر مدينتك مرة واحدة، وأرسل الإمساكية إلى من لا يزال يعلّق الورقية على باب الثلاجة. واطبعها له إن لزم الأمر. وفي مساء التاسع والعشرين اخرج وانظر، حتى إن قالت الخريطة إنه لا شيء يُرى. فالناس رفعوا أبصارهم إلى السماء قبل أن تكون هناك خرائط.",
+            ],
           },
         ],
       },
