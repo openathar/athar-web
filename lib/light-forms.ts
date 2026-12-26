@@ -242,51 +242,6 @@ export function sphere(n: number, seed = 31): Form {
   return pack(out, n, r);
 }
 
-/* ---------- Seeds: two trees that reach each other ---------- */
-
-/** Two young trees, their branches meeting in an arch between them. Reference size = the width. */
-export function twins(n: number, seed = 47): Form {
-  const r = rngOf(seed);
-  const each = Math.round(n * 0.37);
-  const out: Light[] = [];
-  const SCALE = 0.4;
-  for (const [side, s] of [[-1, 71], [1, 90]] as const) {
-    const f = tree(each, s);
-    for (let i = 0; i < each; i++) {
-      const o = i * 4;
-      const look = f.b[o + 3];
-      const d: V3 = [f.b[o] * side, f.b[o + 1], f.b[o + 2]];
-      const stretch = len(d);
-      const lean = f.a[o + 1] > 0 ? f.a[o + 1] * 0.05 : 0;
-      out.push({ p: [side * 0.315 + f.a[o] * side * SCALE - side * lean, f.a[o + 1] * SCALE - 0.115, f.a[o + 2] * SCALE], birth: f.a[o + 3] / 6, d: norm(d), stretch, size: (Math.floor(look) / 32) * 0.86, tint: (look % 1) / 0.48 });
-    }
-  }
-  const arch: Seg[] = [];
-  const leaves: Light[] = [];
-  for (let k = 0; k < 11; k++) {
-    const h0 = between(r, 0.03, 0.14);
-    const h1 = between(r, 0.03, 0.14);
-    const rise = between(r, 0.035, 0.095);
-    const z = bell(r) * 0.05;
-    const wave = between(r, 0.004, 0.014);
-    const at = (t: number): V3 => [mix(-0.235, 0.235, t), mix(h0, h1, t) + rise * 4 * t * (1 - t) + wave * Math.sin(t * 9 + k), z];
-    for (let s = 0; s < 36; s++) {
-      const t = s / 36;
-      const p = at(t);
-      const q = at(t + 1 / 36);
-      const b = 0.55 + 0.4 * (1 - Math.abs(t - 0.5) * 2);
-      arch.push({ p, q, r: 0.0009, birth: b, end: b, stretch: 4, size: 0.72, tint: k % 2 === 0 ? 1.85 : 0.9, weight: 1 });
-      if (r() < 0.42) {
-        const d = norm(add(sub(q, p), onSphere(r), 0.013));
-        leaf(leaves, p, d, between(r, 0.009, 0.014), b, r);
-      }
-    }
-  }
-  spread(arch, Math.round(n * 0.19), r, out);
-  pick(leaves, n - out.length, out);
-  return pack(out, n, r);
-}
-
 /* ---------- The eight-fold pattern ---------- */
 
 export type Line = { x1: number; y1: number; x2: number; y2: number; /** Part of a small star in a square. */ small: boolean };

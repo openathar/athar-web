@@ -2,11 +2,11 @@
 
 - `branches.webp`: eigenes Werk, ein Bild aus
   `components/lp/scenes/olive-branches.tsx`.
-- `rings.webp`, `sphere.webp`, `twins.webp`: eigene Werke. Die
+- `rings.webp`, `sphere.webp`: eigene Werke. Die
   Formen entstehen aus Rechenregeln in `lib/light-*.ts`,
   `node scripts/render-light.mjs` rendert sie.
-- `tree.webp`, `water.webp`, `water-tall.webp`: eigene Werke, Bilder der beiden
-  Baeume aus `components/light/tree-pass.ts` (`scripts/capture-trees.js`).
+- `tree.webp`, `water.webp`, `water-tall.webp`, `twins.webp`, `grove.webp`: eigene
+  Werke, Bilder der Baeume aus `components/light/tree-pass.ts` (`scripts/capture-trees.js`).
 - `window-*.webp`, `act-*.webp`: eigene Werke, Bilder der Szenen aus
   `components/lp/scenes/window-scenes.ts`; `window-hours` ist eine Szene der App,
   `window-moon` nutzt die Mondkarte aus `public/textures/` (Lizenz dort).

@@ -1,11 +1,13 @@
 /*
- * The still images of the two trees (public/light/tree.webp, water.webp, water-tall.webp), taken from the live canvas,
+ * The still images of the trees (public/light/tree.webp, water.webp, water-tall.webp, twins.webp, grove.webp), taken from the live canvas,
  * so reduced motion, no WebGL and no JavaScript show the same trees. Runs in the page, not in Node:
  *
  *   1. Add this file as an init script of the start page (it keeps the drawn frame and leaves out the broad backdrop).
  *   2. tree:       2600 × 1500, scale 2, scrolled to #dev            → await captureTree()
  *      water:      1440 × 1000, scale 2, stage of the feelings in view → await captureWater(1400)
  *      water-tall:  500 × 1200, scale 2, the same                     → await captureWater(780)
+ *      twins:      1440 × 1000, scale 2, in view for 16 seconds         → await captureForm("twins", 1200)
+ *      grove:      1440 × 1000, scale 2, in view for 12 seconds         → await captureForm("grove", 1000)
  *   3. Each call returns a PNG data URL; save it as WebP (quality 66, alpha 60) under the name above.
  */
 (() => {
@@ -23,7 +25,7 @@
   const cut = async (x, y, w, h, width, height) => {
     const box = Element.prototype.getBoundingClientRect;
     Element.prototype.getBoundingClientRect = function () {
-      return this.matches(".lp-chap, .reveal, .lp-sub-block, .lp-grow-names, .lp-header, .fl-head, .fl-panel, .fl-find, .fl-name") ? new DOMRect() : box.call(this);
+      return this.matches(".lp-chap, .reveal, .lp-sub-block, .lp-grow-names, .lp-header, .fl-head, .fl-panel, .fl-find, .fl-name, .lp-closing2-text, .lp-footer") ? new DOMRect() : box.call(this);
     };
     await new Promise((done) => setTimeout(done, 400));
     const from = document.querySelector(".light-sky canvas");
@@ -46,8 +48,10 @@
     const k = scale / 890;
     return cut(x - 450 * k, y - 728 * k, 900 * k, 933 * k, 900, 933);
   };
-  window.captureWater = (width) => {
-    const r = document.querySelector(".fl-stage").getBoundingClientRect();
+  const box = (selector, width) => {
+    const r = document.querySelector(selector).getBoundingClientRect();
     return cut(r.left, r.top, r.width, r.height, width, Math.round((width * r.height) / r.width));
   };
+  window.captureWater = (width) => box(".fl-stage", width);
+  window.captureForm = (form, width) => box(`[data-light="${form}"]`, width);
 })();

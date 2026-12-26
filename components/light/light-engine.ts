@@ -2,6 +2,7 @@ import type { Form } from "~/lib/light-kit";
 import { BackdropPass, type Backdrop } from "./backdrop-pass";
 import type { Feel } from "./feeling-motion";
 import { ZONES, ZONE_GLSL, link, uniforms } from "./gl";
+import { APART } from "./grove";
 import type { TreeMesh } from "~/lib/light-tree-body";
 import { COLOURS, FELT, LAMP, SURFACE, WIND } from "./glsl";
 import { LanternPass, type Lamp } from "./lantern-pass";
@@ -32,6 +33,8 @@ export enum Mode {
   Lamp = 5,
   /** The tree at the waterline, moved by a feeling (feeling-motion.ts); kinds: lib/light-water.ts. */
   Water = 6,
+  /** Between two trees: along threads in the ground and across the gap of their crowns (grove.ts). */
+  Bond = 7,
 }
 
 export type Target = {
@@ -53,6 +56,8 @@ export type Target = {
 export type Group = { first: number; count: number; from: Target; to: Target; mix: number };
 export type Zone = { x: number; y: number; w: number; h: number; keep: number; feather: number; /** What stays of the broad light behind (backdrop). */ behind?: number };
 
+/** How far the threads have grown in from both trees, 0–1; where the running light stands, 0–1, and how strong it is; `both`: it comes from both sides to the middle. */
+export type Bond = { reach: number; head: number; level: number; both: boolean };
 export type Feeling = { feel: Feel; /** Phase of the waves. */ phase: number; at: [number, number]; to: [number, number]; /** Middle of the movement; follows `at` softly. */ centre: [number, number]; /** 0–1: a feeling is chosen; the line to its counterpart. */ chosen: number; thread: number; hover: [number, number] };
 
 export type Scene = {
@@ -79,6 +84,9 @@ export type Scene = {
   /** The solid trees under the lights of Mode.Tree and Mode.Water. */
   tree?: TreeScene;
   waterTree?: TreeScene;
+  /** More trees of the first kind, back to front, and the light between them. */
+  grove?: TreeScene[];
+  bond?: Bond;
   feeling?: Feeling;
 };
 
@@ -101,10 +109,12 @@ uniform vec2 moon;           // radius, has lantern
 uniform vec3 pointer;
 uniform vec4 pair;                // the chosen place and its counterpart, in units
 uniform vec4 choice;              // chosen, thread, hovered place
+uniform vec4 bond;                // reach, head, level, from both sides (Bond)
 out vec4 vColor;
 out vec3 vShape; // cos, sin, stretch
 
 const float TAU = 6.2831853;
+const float APART = ${APART.toFixed(3)};
 ${COLOURS}
 ${LAMP}
 ${SURFACE}
@@ -335,9 +345,62 @@ Spot loose() {
   return s;
 }
 
+/** Thread \`k\` in the ground at \`t\` from the left foot to the right; every other one comes up in the middle, to the young tree. */
+vec2 thread(float k, float t) {
+  float h1 = fract(sin(k * 12.98) * 43758.5), h2 = fract(sin(k * 78.23) * 43758.5);
+  float bow = pow(max(0.0, 4.0 * t * (1.0 - t)), 0.6);
+  float y = -0.006 - (0.022 + 0.08 * h1) * bow + 0.007 * bow * sin(t * (13.0 + 12.0 * h2) + k * 4.0) + 0.0025 * bow * sin(t * 57.0 + k * 9.0);
+  y *= 1.0 - 0.85 * mod(k, 2.0) * exp(-pow((t - 0.5) * 11.0, 2.0));
+  return vec2(mix(-APART - 0.05 * (h2 - 0.5), APART + 0.05 * (h1 - 0.5), t), y);
+}
+/** From crown to crown. */
+vec2 leap(float k, float t) {
+  float h1 = fract(sin(k * 31.7) * 43758.5), h2 = fract(sin(k * 9.13) * 43758.5);
+  return vec2(mix(-0.17 - 0.05 * h1, 0.17 + 0.05 * h2, t), mix(0.20 + 0.10 * h2, 0.20 + 0.10 * h1, t) + (0.05 + 0.05 * h1) * 4.0 * t * (1.0 - t));
+}
+Spot bonded(vec4 place) {
+  Spot s;
+  bool deep = seed.w < 0.62;
+  bool high = !deep && seed.w < 0.78;
+  float k = floor(seed.y * (deep ? 13.0 : 7.0));
+  float own = fract(seed.y * (deep ? 13.0 : 7.0));
+  // Some lights travel, both ways; the others mark the thread.
+  float go = step(0.55, own) * (mod(k, 2.0) < 1.0 ? 1.0 : -1.0);
+  float t = fract(seed.x + go * time * (0.018 + 0.02 * seed.z));
+  vec2 p, q;
+  if (deep || high) {
+    p = deep ? thread(k, t) : leap(k, t);
+    q = deep ? thread(k, t + 0.004) : leap(k, t + 0.004);
+    vec2 d = normalize(q - p);
+    p += vec2(-d.y, d.x) * (seed.z - 0.5) * (deep ? 0.0035 : 0.007);
+    float side = min(t, 1.0 - t) * 2.0;
+    float grown = smoothstep(side - 0.02, side + 0.05, bond.x * 1.07 - 0.05);
+    float run = bond.w > 0.5 ? side - bond.y : (t - bond.y) * 2.0;
+    // Near the trunks the threads run together, so each gives less.
+    float pulse = exp(-run * run * 70.0) * bond.z * mix(0.3, 1.0, smoothstep(0.1, 0.6, side));
+    float ends = smoothstep(0.0, 0.05, t) * smoothstep(1.0, 0.95, t);
+    s.dir = vec2(d.x, -d.y);
+    s.stretch = 2.6;
+    s.light = grown * ends * ((deep ? 0.34 : 0.16) * (0.7 + 0.5 * sin(time * (0.6 + seed.z) + seed.x * TAU)) + (deep ? 0.2 : 0.16) * pulse);
+    s.size = (0.55 + 0.35 * seed.z) * (1.0 + 0.6 * pulse);
+    s.tint = deep ? 0.95 : 1.45;
+  } else {
+    // Dust on the ground around them.
+    p = vec2((seed.x - 0.5) * 1.04, 0.004 * sin(seed.x * 31.0) + 0.012 * (seed.z - 0.5));
+    s.dir = vec2(1.0, 0.0);
+    s.stretch = 1.4;
+    s.light = 0.42 * smoothstep(0.52, 0.3, abs(p.x)) * (0.55 + 0.45 * sin(time * (0.5 + seed.y) + seed.z * TAU));
+    s.size = 0.45 + 0.8 * seed.y * seed.y;
+    s.tint = 0.9;
+  }
+  s.at = place.xy + vec2(p.x, -p.y) * place.z;
+  return s;
+}
+
 Spot find(int m, int f, vec4 place, int id) {
   if (m == 2) return rising();
   if (m == 3) return loose();
+  if (m == 7) return bonded(place);
   return formed(f, place, m, id);
 }
 
@@ -498,6 +561,7 @@ export class LightEngine {
     if (s.lamp && s.lamp.solid > 0) this.lantern?.draw(s.lamp, this.width, this.height, this.dpr, s.time);
     const quiet = { count: zones, rects: this.zoneRects, looks: this.zoneLooks };
     if (s.tree) this.tree?.draw(s.tree, quiet, this.width, this.height, this.dpr, s.time);
+    for (const t of s.grove ?? []) this.tree?.draw(t, quiet, this.width, this.height, this.dpr, s.time);
     if (s.waterTree) this.waterTree?.draw(s.waterTree, quiet, this.width, this.height, this.dpr, s.time, s.feeling);
 
     gl.useProgram(this.program);
@@ -522,6 +586,7 @@ export class LightEngine {
       gl.uniform4f(this.u("lamp"), s.lamp.x, s.lamp.y, s.lamp.scale, s.lamp.pivot);
       gl.uniformMatrix3fv(this.u("lampTurn"), false, s.lamp.turn);
     }
+    if (s.bond) gl.uniform4f(this.u("bond"), s.bond.reach, s.bond.head, s.bond.level, s.bond.both ? 1 : 0);
     if (s.feeling) {
       const { feel: f, at, to, hover } = s.feeling;
       gl.uniform4f(this.u("feelA"), f.wave, f.chop, f.mirror, f.swirl);

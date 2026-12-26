@@ -7,6 +7,7 @@ import { visitorNow } from "~/lib/visitor-now";
 import type { Backdrop } from "./backdrop-pass";
 import { FEEL, REST, type Feel } from "./feeling-motion";
 import { Slot, type FormsReply, type FormsRequest } from "./forms-slots";
+import { GROUND, Grove, Together } from "./grove";
 import type { Lamp } from "./lantern-pass";
 import { LightEngine, Mode, type Group, type Scene, type Target, type Zone } from "./light-engine";
 
@@ -14,7 +15,8 @@ import { LightEngine, Mode, type Group, type Scene, type Target, type Zone } fro
  * The start page's one swarm. When the page opens it gathers to the Ramadan lantern; brass and glass close around
  * it, the flame is lit, and out of it the lights go on: around the moon, down through the page, onto the stage where
  * the olive tree grows under tonight's moon (tree-pass.ts gives it wood and blossoms), into the picture of each
- * chapter, into the eight-fold pattern, and at last into the tree at the waterline, where every feeling is one light.
+ * chapter, between the two trees of "Take part" (grove.ts), into the eight-fold pattern, and at last into the tree at
+ * the waterline, where every feeling is one light. The page closes with a grove under the same moon.
  * Positions come from the page itself (`data-light` marks), so the layout stays in charge.
  *
  * Desktop: two groups. From the stage the tree moves to the side of the chapters and the first group stays with it;
@@ -55,13 +57,14 @@ export function startHomeSwarm(host: HTMLElement, page: HTMLElement, moment: Ram
   const lampBox = mark("lamp");
   const after = page.querySelector(".fl-foot");
   const slots = (["rings", "sphere", "twins"] as const).map(mark);
-  if (!treeBox || !birth || !grow || !body || !moon || !pattern || !calm || !lake || !lampBox || !after || slots.some((s) => !s)) return null;
+  const closing = mark("grove");
+  if (!treeBox || !birth || !grow || !body || !moon || !pattern || !calm || !lake || !lampBox || !after || !closing || slots.some((s) => !s)) return null;
 
   const phone = window.matchMedia("(max-width: 860px)");
   const small = phone.matches;
   const canvas = document.createElement("canvas");
   const count = small ? 5000 : 14000;
-  const engine = LightEngine.create(canvas, count, still ? 1 : 7, true);
+  const engine = LightEngine.create(canvas, count, still ? 1 : 6, true);
   if (!engine) return null;
   const visitors = small ? 0 : 8400; // index of the first light that visits the pictures
   const rtl = document.documentElement.dir === "rtl";
@@ -242,11 +245,14 @@ export function startHomeSwarm(host: HTMLElement, page: HTMLElement, moment: Ram
   const toGirih: Stop = { el: pattern, start: 1.0, end: 0.52, edge: "middle", target: girihAt };
   const toWater: Stop = { el: lake, start: small ? 0.95 : 1.0, end: 0.38, edge: "top", target: waterAt };
   const toEnd: Stop = { el: after, start: 0.45, end: 0, edge: "top", target: () => sky };
-  const pictures = ([
-    [Slot.Rings, 1.25, () => 0.1 * Math.sin(time * 0.1)],
-    [Slot.Sphere, 1, () => time * 0.05],
-    [Slot.Twins, 1.5, () => 0.1 * Math.sin(time * 0.09)],
-  ] as const).map(([form, level, turn], i): Stop => ({ el: slots[i]!, start: 1.12, end: 0.62, edge: "middle", target: slotAt(slots[i]!, form, level, turn) }));
+  const pair = slots[2]!;
+  const between = (): Target => {
+    const r = pair.getBoundingClientRect();
+    return { mode: Mode.Bond, x: r.left + r.width / 2, y: clamp(r.top + GROUND * r.width, -0.6 * height, 1.6 * height), scale: r.width, level: 1.2, share: 1 };
+  };
+  const pictures = [slotAt(slots[0]!, Slot.Rings, 1.25, () => 0.1 * Math.sin(time * 0.1)), slotAt(slots[1]!, Slot.Sphere, 1, () => time * 0.05), between].map(
+    (target, i): Stop => ({ el: slots[i]!, start: 1.12, end: 0.62, edge: "middle", target }),
+  );
   const first: Stop = { el: calm, start: 0, end: 0, edge: "top", target: () => (opening < 6 ? atLamp() : start) };
   const routes = small
     ? [[first, toSky, toTree, ...pictures, toGirih, toWater, toEnd]]
@@ -328,9 +334,35 @@ export function startHomeSwarm(host: HTMLElement, page: HTMLElement, moment: Ram
       parts,
     };
   };
-  /** A tap on the tree: a ring of light runs through it, and blossoms fly. Links and buttons keep their own meaning. */
+  /* ---------- The trees that stand together ---------- */
+
+  const together = new Together();
+  const grove = new Grove();
+  const groveScene = (dt: number): Pick<Scene, "grove" | "bond"> => {
+    if (!grownUp) return {};
+    const hand = { x: pointer.x, y: pointer.y, strength: pointer.strength };
+    // The canvas may start below the top of the window.
+    const box = (r: DOMRect) => ({ left: r.left, top: r.top - top, width: r.width });
+    if (onScreen(pair)) {
+      const r = pair.getBoundingClientRect();
+      const { trees, bond } = together.frame(box(r), clamp((0.95 * height - r.top) / (0.5 * height)), dt, time, hand);
+      return { grove: trees, bond };
+    }
+    if (!onScreen(closing) || closing.getBoundingClientRect().top > 0.8 * height) return {};
+    return { grove: grove.frame(box(closing.getBoundingClientRect()), dt, time, hand, phase) };
+  };
+  const ways = [...body.querySelectorAll(".lp-ways--stack > li")];
+  const onWay = (e: Event) => {
+    const li = (e.target as Element).closest(".lp-ways--stack > li");
+    if (!li || (e instanceof PointerEvent && li.contains(e.relatedTarget as Node | null))) return;
+    together.show(ways.indexOf(li));
+  };
+
+  /** A tap on a tree: a ring of light runs through it, and blossoms fly. Links and buttons keep their own meaning. */
   const onClick = (e: MouseEvent) => {
-    if (!treePlace || growth < 3 || (e.target as Element).closest("a, button, input, select, summary")) return;
+    if ((e.target as Element).closest("a, button, input, select, summary")) return;
+    if ((onScreen(pair) && together.tap(e.clientX, e.clientY - top)) || (onScreen(closing) && grove.tap(e.clientX, e.clientY - top))) return;
+    if (!treePlace || growth < 3) return;
     const x = (e.clientX - treePlace.x) / treePlace.scale;
     const y = (treePlace.y - e.clientY) / treePlace.scale;
     if (Math.abs(x) > 0.55 || y < -0.05 || y > 0.86) return;
@@ -467,14 +499,15 @@ export function startHomeSwarm(host: HTMLElement, page: HTMLElement, moment: Ram
     // The tree is there from the first lights that reach it, and goes when they move on.
     const arrived = clamp((place[0] - TREE + 0.75) / 0.5);
     const tree = treeScene(dt, arrived * (1 - clamp((place[0] - TREE) * 1.5)), place[0] <= TREE);
-    if (tree) busyUntil = Math.max(busyUntil, now + 100);
+    const more = groveScene(dt);
+    if (tree || more.grove) busyUntil = Math.max(busyUntil, now + 100);
     const w = stops.length - 2;
     const there = clamp(place[0] - w + 1) * (1 - clamp(place[0] - w) * 0.75);
     if (there > 0) {
       if (feeling.feel.shake > 0.1 || feeling.feel.wave > 1) busyUntil = now + 100;
       const at = waterAt();
       const f = feeling.feel;
-      paint(groups, scroll, { water: { x: at.x, y: at.y, scale: at.scale, depth: stage.down + 0.1, level: smooth(0, 1, there), wave: f.wave, phase: feeling.phase, mirror: f.mirror } }, tree, {
+      paint(groups, scroll, { water: { x: at.x, y: at.y, scale: at.scale, depth: stage.down + 0.1, level: smooth(0, 1, there), wave: f.wave, phase: feeling.phase, mirror: f.mirror }       }, tree, more, {
         x: at.x,
         y: at.y,
         scale: at.scale,
@@ -487,10 +520,10 @@ export function startHomeSwarm(host: HTMLElement, page: HTMLElement, moment: Ram
         touch: [0, 0, -1],
         parts: [0.6 * f.flow, 0.6 * f.flow, 0.6 * f.flow, 0],
       });
-    } else paint(groups, scroll, thrown(scroll), tree);
+    } else paint(groups, scroll, thrown(scroll), tree, more);
   };
 
-  const paint = (groups: Group[], scroll: number, backdrop: Backdrop | undefined, tree?: Scene["tree"], waterTree?: Scene["waterTree"]) => {
+  const paint = (groups: Group[], scroll: number, backdrop: Backdrop | undefined, tree?: Scene["tree"], more?: Pick<Scene, "grove" | "bond">, waterTree?: Scene["waterTree"]) => {
     const m = moon.getBoundingClientRect();
     // Looked up every time: the 3D moon replaces its placeholder once three.js has loaded.
     const disc = (moon.querySelector(".lp-moon")?.getBoundingClientRect().height || m.width * 0.88) / 2;
@@ -521,6 +554,7 @@ export function startHomeSwarm(host: HTMLElement, page: HTMLElement, moment: Ram
       lamp,
       tree,
       waterTree,
+      ...more,
       feeling,
     });
   };
@@ -543,6 +577,8 @@ export function startHomeSwarm(host: HTMLElement, page: HTMLElement, moment: Ram
     window.removeEventListener("pointermove", onPointer);
     window.removeEventListener("pointerdown", tap);
     window.removeEventListener("click", onClick);
+    body.removeEventListener("pointerover", onWay);
+    body.removeEventListener("focusin", onWay);
     document.documentElement.removeEventListener("pointerleave", onLeave);
     page.removeAttribute("data-swarm");
     host.classList.remove("is-still");
@@ -571,6 +607,8 @@ export function startHomeSwarm(host: HTMLElement, page: HTMLElement, moment: Ram
   window.addEventListener("pointermove", onPointer, { passive: true });
   window.addEventListener("pointerdown", tap, { passive: true });
   window.addEventListener("click", onClick);
+  body.addEventListener("pointerover", onWay);
+  body.addEventListener("focusin", onWay);
   document.documentElement.addEventListener("pointerleave", onLeave);
   work();
   return stop;

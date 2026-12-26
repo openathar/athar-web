@@ -55,6 +55,7 @@ export type LandingCopy = {
     cards: { title: string; body: string; cta: string }[];
     bridgeAlt: string;
   };
+  closingAlt: string;
 };
 
 export const landingCopy: Record<Locale, LandingCopy> = {
@@ -127,7 +128,7 @@ export const landingCopy: Record<Locale, LandingCopy> = {
     take: {
       label: "mitmachen",
       title: "Drei Wege, dabei zu sein.",
-      lead: "Du musst dafür nicht programmieren können.",
+      lead: "Zwei Bäume teilen ihr Licht, und zwischen ihnen wächst ein dritter. So entsteht auch Athar: Was einer beiträgt, hilft dem Nächsten. Programmieren musst du dafür nicht können.",
       cards: [
         {
           title: "Benutzen",
@@ -145,8 +146,9 @@ export const landingCopy: Record<Locale, LandingCopy> = {
           cta: "Zur API →",
         },
       ],
-      bridgeAlt: "Zwei Bäume, deren leuchtende Äste sich über einer Brücke treffen",
+      bridgeAlt: "Zwei Ölbäume, deren Licht sich in den Wurzeln trifft; zwischen ihnen wächst ein dritter Baum",
     },
+    closingAlt: "Der Ölbaum unter dem Mond, um ihn herum ein Hain aus weiteren Bäumen",
   },
 
   en: {
@@ -218,7 +220,7 @@ export const landingCopy: Record<Locale, LandingCopy> = {
     take: {
       label: "join in",
       title: "Three ways to be part of it.",
-      lead: "You don't need to write code.",
+      lead: "Two trees share their light, and a third grows between them. Athar is made the same way: what one person adds helps the next. You don't need to write code.",
       cards: [
         {
           title: "Use it",
@@ -236,8 +238,9 @@ export const landingCopy: Record<Locale, LandingCopy> = {
           cta: "To the API →",
         },
       ],
-      bridgeAlt: "Two trees whose glowing branches meet over a bridge",
+      bridgeAlt: "Two olive trees whose light meets in their roots; a third tree grows between them",
     },
+    closingAlt: "The olive tree under the moon, with a grove of other trees around it",
   },
 
   ar: {
@@ -309,7 +312,7 @@ export const landingCopy: Record<Locale, LandingCopy> = {
     take: {
       label: "شاركنا",
       title: "ثلاث طرق لتكون معنا.",
-      lead: "لا تحتاج أن تكتب شيفرة.",
+      lead: "شجرتان تتقاسمان النور، فتنبت بينهما ثالثة. وهكذا يُبنى «أثر»: ما يضيفه واحد ينفع مَن بعده. ولا تحتاج أن تكتب شيفرة.",
       cards: [
         {
           title: "استخدمها",
@@ -327,7 +330,8 @@ export const landingCopy: Record<Locale, LandingCopy> = {
           cta: "إلى الواجهة البرمجية ←",
         },
       ],
-      bridgeAlt: "شجرتان تلتقي أغصانهما المضيئة فوق جسر",
+      bridgeAlt: "شجرتا زيتون يلتقي نورهما في الجذور، وتنبت بينهما شجرة ثالثة",
     },
+    closingAlt: "شجرة الزيتون تحت القمر، وحولها بستان من الأشجار",
   },
 };
