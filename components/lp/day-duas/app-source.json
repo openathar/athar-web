@@ -9,7 +9,7 @@
     "src/lib/dua-pick.ts": "58fd5781e370cb96",
     "test/dua-day.test.ts": "33de10d578f7adde",
     "test/dua-pick.test.ts": "1e918126b1ce940b",
-    "src/lib/i18n.ts": "ebb35dfda806291c",
+    "src/lib/i18n.ts": "a743e522a9f5c0cc",
     "src/components/source-line.ts": "1de62d8d70595322",
     "src/components/prophet-shaders.ts": "48032bf8bf123c48",
     "src/components/duas/scenes-1.ts": "a316e916e21a5818",

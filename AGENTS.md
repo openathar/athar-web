@@ -73,6 +73,12 @@ chapter names plain — no poetic metaphors). Server constants (locales,
   moves beside the chapters; the part of the chapter being read glows, a tap sends
   light through it. No counting: tasbih belongs to the app. Its still images come
   from the live page: `scripts/capture-trees.js`.
+- **Trees together** (`components/light/grove.ts`): "Take part" shows two trees whose
+  light meets in the roots until a third grows between them; the three ways to help
+  answer in the picture. The page closes with a grove under tonight's moon. All are the
+  one tree of `tree-pass.ts`, drawn again; the lights between them are `Mode.Bond`.
+- **Preview a build:** stop the local server before `npm run build`. A running one
+  writes old pages into the new build (missing scripts, empty "two books").
 - **Chapter scenes** (`components/lp/scenes/`, texts in `lib/scene-copy.ts`): every
   chapter has one, and it shows something true: the globe with the cities' own time
   and the great circle to Makkah from each (`components/globe-cities.tsx`; the Earth
