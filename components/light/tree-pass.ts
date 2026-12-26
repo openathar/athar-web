@@ -34,6 +34,8 @@ export type TreeScene = {
   touch: [number, number, number];
   /** How strongly each chapter's part glows: roots, trunk, branches, crown. */
   parts: [number, number, number, number];
+  /** 0–1: stands farther away, in the haze. */
+  far?: number;
 };
 
 const PLACE = `
@@ -42,6 +44,7 @@ uniform vec4 place; // x, y, scale, turn
 uniform float dpr, time, grow, there;
 uniform vec3 hand, touch;
 uniform vec4 parts;
+const vec3 HAZE = vec3(0.040, 0.078, 0.092);
 float ease(float x) { x = clamp(x, 0.0, 1.0); return x * x * (3.0 - 2.0 * x); }
 #ifdef WATER
 ${SURFACE}
@@ -175,7 +178,9 @@ in vec4 body, look;
 uniform vec2 res;
 uniform float dpr, time, there, grow, crown;
 uniform vec4 parts;
+uniform float far;
 uniform vec2 lightAt; // direction of the moon on the canvas
+const vec3 HAZE = vec3(0.040, 0.078, 0.092);
 #ifdef WATER
 uniform vec4 feelC; // lift, rise, flow, glow
 #endif
@@ -223,12 +228,13 @@ void main() {
   c += mix(GOLD, INK, 0.4) * exp(-max(grow - look.z, 0.0) * 5.0) * (0.35 + 0.5 * round_);
   // The blossoms light the wood under them.
   c += vec3(0.498, 0.941, 0.714) * crown * 0.10 * smoothstep(0.1, 0.5, way) * (0.4 + 0.6 * round_);
-  c += mix(INK, vec3(0.498, 0.941, 0.714), 0.5) * look.w * 0.9;
+  c += mix(INK, vec3(0.498, 0.941, 0.714), 0.5) * look.w * 0.6;
 #ifdef WATER
   // Under the surface the wood takes the colour of the water and fades with the depth.
   float under = smoothstep(0.0, -0.05, way);
   c = mix(c, c * vec3(0.62, 0.95, 0.70), under) * mix(1.0, 0.5 + 0.5 * exp(way * 2.5), under) * feelC.w;
 #endif
+  c = mix(c, HAZE, 0.72 * far);
   float a = cover * smoothstep(0.0, 0.85, there) * mix(0.12, 1.0, quiet(px));
   // The trunk ends in the ground, not on it.
   if (look.z >= 1.0 && way < 0.03) a *= smoothstep(-0.03, 0.025, way);
@@ -239,7 +245,7 @@ const BLOSSOM_VERTEX = `#version 300 es
 precision highp float;
 layout(location = 0) in vec4 seat; // xyz, birth
 layout(location = 1) in vec4 kind; // radius, tone, light, own number
-uniform float halo;
+uniform float halo, far;
 ${WIND}
 ${PLACE}
 ${ZONE_GLSL}
@@ -302,12 +308,13 @@ void main() {
   c *= 0.72 * feelC.w;
 #endif
 
+  c = mix(c, HAZE, 0.72 * far);
   vec2 at = place.xy + vec2(p.x, -p.y) * place.z;
   float px = kind.x * place.z * open * (1.0 + 0.25 * hit + 0.18 * felt);
   float k = quiet(at);
   if (halo > 0.0) {
     px = halo * place.z * open;
-    tint = vec4(BRIGHT * (0.030 + 0.030 * kind.z + 0.06 * bright), alpha * k);
+    tint = vec4(BRIGHT * (0.030 + 0.030 * kind.z + 0.06 * bright) * (1.0 - 0.7 * far), alpha * k);
   } else tint = vec4(c, alpha * mix(0.10, 1.0, k) * min(1.0, px * dpr / 0.8));
   shape = vec3(cos(turn), sin(turn), px * dpr);
   gl_Position = onCanvas(at);
@@ -437,6 +444,7 @@ export class TreePass {
       gl.uniform3f(u("touch"), ...s.touch);
       gl.uniform4f(u("parts"), ...s.parts);
       gl.uniform1f(u("crown"), crown);
+      gl.uniform1f(u("far"), s.far ?? 0);
       if (this.water && feeling) {
         const f = feeling.feel;
         gl.uniform4f(u("feelA"), f.wave, f.chop, f.mirror, f.swirl);
@@ -479,7 +487,7 @@ export class TreePass {
       gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, this.limbs);
       blossoms("blossom", this.behind, this.blossoms - this.behind, 0);
       gl.blendFunc(gl.ONE, gl.ONE);
-      blossoms("halo", 0, Math.floor(this.blossoms / HALO_EVERY), 0.075);
+      if (!s.far) blossoms("halo", 0, Math.floor(this.blossoms / HALO_EVERY), 0.075);
     }
     gl.bindVertexArray(null);
   }

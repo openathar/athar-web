@@ -220,9 +220,13 @@ html[lang="ar"] .lp-chap-n { text-transform: none; letter-spacing: 0; font-size:
 .lp-chapter .lp-arc { margin-bottom: 1.5rem; }
 .lp-chapter .lp-times-time { font-size: clamp(1.2rem, 2.6vw, 2.2rem); }
 
-.lp-closing2 { margin-top: clamp(3rem, 6vw, 5rem); padding-block: clamp(3rem, 7vw, 5rem) 0; border-top: 1px solid var(--lp-rule); margin-inline: auto; max-width: 86rem; }
+.lp-closing2 { margin-top: clamp(3rem, 6vw, 5rem); padding-block: clamp(3rem, 7vw, 5rem) 0; border-top: 1px solid var(--lp-rule); margin-inline: auto; max-width: 86rem; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); align-items: center; }
 .lp-closing2-text { padding-inline: clamp(1.25rem, 4vw, 2.5rem); }
-.lp-closing2-text .title-xl { margin: 0 0 2rem; max-width: 14ch; }
+.lp-closing2-text .title-xl { margin: 0 0 1.5rem; max-width: 14ch; font-size: clamp(2.6rem, 5.2vw, 4.75rem); }
+.lp-closing2-words { margin: 0 0 2rem; }
+.lp-closing2-words .lp-lead { margin: 0; color: var(--lp-mute); }
+.lp-closing2-words footer { margin-top: 0.75rem; color: var(--lp-accent); font-size: 0.8rem; }
+@media (max-width: 860px) { .lp-closing2 { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; } }
 .lp-badges { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 1.5rem; }
 .lp-badges li { color: var(--lp-accent); }
 .lp-day .lp-promise { margin-top: 1rem; }

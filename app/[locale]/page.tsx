@@ -116,7 +116,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
               {app.getApp}
             </Link>
             <a href={GITHUB_ORG} className="lp-link" rel="noopener">
-              {p.common.github} →
+              {p.common.github} <span aria-hidden className="lp-app-arrow">→</span>
             </a>
           </p>
           <RamadanSoon
@@ -333,13 +333,21 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       {/* ---------- Abschluss ---------- */}
       <section className="lp-closing2">
         <div className="lp-closing2-text">
-          <p className="title-xl">{t.campaign.closing}</p>
+          <h2 className="title-xl">{t.campaign.closing}</h2>
+          <blockquote className="lp-closing2-words">
+            <p className="lp-lead">{t.campaign.body[2]}</p>
+            <footer className="mono">{l === "ar" ? "أحمد الزعبي" : "Ahmad Al Zoubi"}</footer>
+          </blockquote>
           <p className="lp-actions">
-            <a href={GITHUB_ORG} className="lp-btn" rel="noopener">
-              {t.campaign.cta}
+            <Link href={`/${l}/app`} className="lp-btn">
+              {app.getApp}
+            </Link>
+            <a href={GITHUB_ORG} className="lp-link" rel="noopener">
+              {t.campaign.cta} <span aria-hidden className="lp-app-arrow">→</span>
             </a>
           </p>
         </div>
+        <LightForm form="grove" alt={c.closingAlt} />
       </section>
     </LpShell>
   );

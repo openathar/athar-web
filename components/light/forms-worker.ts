@@ -1,5 +1,5 @@
 import { FEELINGS } from "~/lib/emotion-map";
-import { girih, rings, sphere, tree, twins } from "~/lib/light-forms";
+import { girih, rings, sphere, tree } from "~/lib/light-forms";
 import type { Form } from "~/lib/light-kit";
 import { lanternLights } from "~/lib/light-lantern";
 import { TreeBody } from "~/lib/light-tree-body";
@@ -19,7 +19,6 @@ self.onmessage = (e: MessageEvent<FormsRequest>) => {
     [Slot.Tree, 0, () => tree(count, undefined, bodies.get(Slot.Tree))],
     [Slot.Rings, visitors, () => rings(guests)],
     [Slot.Sphere, visitors, () => sphere(guests)],
-    [Slot.Twins, visitors, () => twins(guests)],
     [Slot.Girih, 0, () => girih(count, cols, 3)],
     [Slot.Water, 0, () => waterTree(count, FEELINGS, small, bodies.get(Slot.Water))],
   ];
