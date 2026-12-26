@@ -12,7 +12,7 @@
     "sync:openapi": "node scripts/sync-openapi-snapshot.mjs"
   },
   "dependencies": {
-    "@openathar/athan-core-ts": "0.1.0",
+    "@openathar/athan-core-ts": "0.1.1",
     "@react-three/fiber": "^9.7.0",
     "next": "^15.5.29",
     "pg": "^8.23.1",

@@ -245,7 +245,7 @@ const BLOSSOM_VERTEX = `#version 300 es
 precision highp float;
 layout(location = 0) in vec4 seat; // xyz, birth
 layout(location = 1) in vec4 kind; // radius, tone, light, own number
-uniform float halo, far;
+uniform float far;
 ${WIND}
 ${PLACE}
 ${ZONE_GLSL}
@@ -312,10 +312,7 @@ void main() {
   vec2 at = place.xy + vec2(p.x, -p.y) * place.z;
   float px = kind.x * place.z * open * (1.0 + 0.25 * hit + 0.18 * felt);
   float k = quiet(at);
-  if (halo > 0.0) {
-    px = halo * place.z * open;
-    tint = vec4(BRIGHT * (0.030 + 0.030 * kind.z + 0.06 * bright) * (1.0 - 0.7 * far), alpha * k);
-  } else tint = vec4(c, alpha * mix(0.10, 1.0, k) * min(1.0, px * dpr / 0.8));
+  tint = vec4(c, alpha * mix(0.10, 1.0, k) * min(1.0, px * dpr / 0.8));
   shape = vec3(cos(turn), sin(turn), px * dpr);
   gl_Position = onCanvas(at);
   gl_PointSize = max(2.0, (px * 2.0 + 1.5) * dpr);
@@ -326,17 +323,10 @@ const BLOSSOM_FRAGMENT = `#version 300 es
 precision highp float;
 in vec4 tint;
 in vec3 shape;
-uniform float halo;
 out vec4 color;
 void main() {
   vec2 p = (gl_PointCoord * 2.0 - 1.0);
   float r = length(p);
-  if (halo > 0.0) {
-    float g = max(0.0, 1.0 - r * r);
-    color = vec4(tint.rgb * g * g * tint.a, 0.0);
-    color.a = max(color.r, max(color.g, color.b));
-    return;
-  }
   // Five round petals; from a distance a soft disc.
   vec2 q = vec2(p.x * shape.x - p.y * shape.y, p.x * shape.y + p.y * shape.x);
   float a = atan(q.y, q.x);
@@ -355,14 +345,12 @@ void main() {
 }`;
 
 const FACE = "/textures/moon_lroc_2k.jpg";
-/** Every so many blossoms carry the crown's soft glow. */
-const HALO_EVERY = 14;
 
 export class TreePass {
   private readonly gl: WebGL2RenderingContext;
   private readonly programs: Record<"sky" | "wood" | "blossom", WebGLProgram>;
   private readonly u: Record<"sky" | "wood" | "blossom", ReturnType<typeof uniforms>>;
-  private readonly arrays: Record<"empty" | "wood" | "blossom" | "halo", WebGLVertexArrayObject>;
+  private readonly arrays: Record<"empty" | "wood" | "blossom", WebGLVertexArrayObject>;
   private readonly buffers: WebGLBuffer[] = [];
   private readonly face: WebGLTexture;
   private readonly water: boolean;
@@ -388,7 +376,7 @@ export class TreePass {
     this.water = water;
     this.programs = programs;
     this.u = { sky: uniforms(gl, programs.sky), wood: uniforms(gl, programs.wood), blossom: uniforms(gl, programs.blossom) };
-    this.arrays = { empty: gl.createVertexArray()!, wood: gl.createVertexArray()!, blossom: gl.createVertexArray()!, halo: gl.createVertexArray()! };
+    this.arrays = { empty: gl.createVertexArray()!, wood: gl.createVertexArray()!, blossom: gl.createVertexArray()! };
     this.limbs = mesh.wood.length / LIMB;
     this.blossoms = mesh.blossoms.length / BLOSSOM;
     this.behind = mesh.behind;
@@ -411,7 +399,6 @@ export class TreePass {
     attributes(this.arrays.wood, 3, LIMB, 1);
     lay(mesh.blossoms);
     attributes(this.arrays.blossom, 2, BLOSSOM, 0);
-    attributes(this.arrays.halo, 2, BLOSSOM * HALO_EVERY, 0);
     gl.bindVertexArray(null);
 
     this.face = gl.createTexture()!;
@@ -473,21 +460,18 @@ export class TreePass {
     }
 
     if (s.grow > 0 && s.there > 0) {
-      const blossoms = (array: "blossom" | "halo", from: number, count: number, halo: number) => {
+      const blossoms = (from: number, count: number) => {
         if (s.grow <= 3 || count <= 0) return;
-        const u = use("blossom");
-        gl.uniform1f(u("halo"), halo);
-        gl.bindVertexArray(this.arrays[array]);
+        use("blossom");
+        gl.bindVertexArray(this.arrays.blossom);
         gl.drawArrays(gl.POINTS, from, count);
       };
-      blossoms("blossom", 0, this.behind, 0);
+      blossoms(0, this.behind);
       const u = use("wood");
       gl.uniform2f(u("lightAt"), 0.55 * Math.sign(s.moon?.x || 1), 0.83);
       gl.bindVertexArray(this.arrays.wood);
       gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, this.limbs);
-      blossoms("blossom", this.behind, this.blossoms - this.behind, 0);
-      gl.blendFunc(gl.ONE, gl.ONE);
-      if (!s.far) blossoms("halo", 0, Math.floor(this.blossoms / HALO_EVERY), 0.075);
+      blossoms(this.behind, this.blossoms - this.behind);
     }
     gl.bindVertexArray(null);
   }
