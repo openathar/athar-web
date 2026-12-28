@@ -1,4 +1,5 @@
-import { FIELD, lanternMesh } from "~/lib/light-lantern";
+import { BODY, FIELD, FLAME_Y, lanternMesh } from "~/lib/light-lantern";
+import { MAX_STROKES, WIRE, numberStrokes } from "~/lib/lantern-number";
 import { COLOURS, KHATAM, LAMP } from "./glsl";
 import { link, uniforms } from "./gl";
 
@@ -21,6 +22,8 @@ export type Lamp = {
   solid: number;
   /** 0–1: the flame. */
   lit: number;
+  /** The number on the plate before the flame. */
+  count?: { value: number; arabic: boolean };
 };
 
 const VERTEX = `#version 300 es
@@ -164,13 +167,50 @@ precision highp float;
 in vec2 uv;
 uniform sampler2D image;
 uniform float glare;
+uniform vec4 box;
+uniform vec3 plateAt;       // middle of the plate on the screen, pixels per unit
+uniform vec2 plateUp;       // the lantern's upright on the screen, y up
+uniform vec2 plateLook;     // how far it is there, half the thickness of the wire
+uniform vec4 stroke[${MAX_STROKES}];
+uniform int strokes;
 out vec4 color;
+/** The plate: an eight-pointed star of warm glass in a brass frame, and in it the number as bent wire (lib/lantern-number.ts). */
+vec4 plate(vec2 v, float lit, float pw) {
+  const vec3 BRASS = vec3(0.86, 0.62, 0.27);
+  // Two squares, one turned: the star of the pattern.
+  vec2 q = abs(v);
+  float star = min(max(q.x, q.y), (q.x + q.y) * 0.70710678) - 0.205;
+  float body = 1.0 - smoothstep(-pw, pw, star);
+  if (body <= 0.0) return vec4(0.0);
+  float d = 1e3;
+  for (int i = 0; i < strokes; i++) {
+    vec2 a = v - stroke[i].xy, b = stroke[i].zw - stroke[i].xy;
+    d = min(d, length(a - b * clamp(dot(a, b) / max(dot(b, b), 1e-8), 0.0, 1.0)));
+  }
+  d -= plateLook.y;
+  vec2 fl = v + vec2(0.0, 0.05);
+  float heart = exp(-dot(fl, fl) / 0.018);
+  vec3 c = mix(vec3(0.62, 0.30, 0.07), vec3(1.55, 1.02, 0.44), heart) * lit + vec3(0.05, 0.04, 0.025);
+  // The wire stands dark before the light; its edge catches some of it.
+  c *= 1.0 - 0.35 * exp(-max(d, 0.0) / 0.012);
+  c = mix(c, BRASS * (0.05 + 0.30 * lit * smoothstep(-0.007, 0.0, d)), 1.0 - smoothstep(-pw, pw, d));
+  float rim = smoothstep(-0.020 - pw, -0.020 + pw, star);
+  float bulge = clamp(1.0 - abs(star + 0.010) / 0.010, 0.0, 1.0);
+  c = mix(c, BRASS * (0.10 + 0.55 * bulge * (0.5 + 0.5 * smoothstep(-0.2, 0.2, v.y)) + 0.25 * lit), rim);
+  return vec4(1.0 - exp(-c * 1.7), 1.0) * body;
+}
 void main() {
   vec4 c = texture(image, uv);
+  if (plateLook.x > 0.0) {
+    vec2 p = box.xy + vec2(uv.x, 1.0 - uv.y) * box.zw - plateAt.xy;
+    vec2 v = vec2(p.x, -p.y) / plateAt.z;
+    vec4 star = plate(vec2(v.x * plateUp.y - v.y * plateUp.x, dot(v, plateUp)), glare, 0.6 / plateAt.z) * plateLook.x;
+    c = star + c * (1.0 - star.a);
+  }
   if (glare > 0.0) {
     vec3 wide = max(textureLod(image, uv, 4.0).rgb - 0.10, 0.0) * 0.32 + max(textureLod(image, uv, 5.5).rgb - 0.05, 0.0) * 0.38;
     vec2 e = min(uv, 1.0 - uv);
-    c.rgb += wide * glare * smoothstep(0.0, 0.16, min(e.x, e.y));
+    c.rgb += wide * glare * smoothstep(0.0, 0.16, min(e.x, e.y)) * (plateLook.x > 0.0 ? 0.6 : 1.0);
   }
   color = c;
 }`;
@@ -186,6 +226,9 @@ export class LanternPass {
   private readonly buffer: WebGLBuffer;
   private vertices = 0;
   private chain = 0;
+  /** What the strokes in the program show. */
+  private shown = "";
+  private wire = 0;
   private readonly into: WebGLFramebuffer;
   private readonly resolved: WebGLFramebuffer;
   private readonly samples: WebGLRenderbuffer;
@@ -308,6 +351,25 @@ export class LanternPass {
     gl.uniform4f(v("box"), x, y, w, h);
     gl.uniform2f(v("res"), width, height);
     gl.uniform1f(v("glare"), l.lit);
+    const there = l.count ? Math.min(1, Math.max(0, (l.solid - 0.8) / 0.2)) : 0;
+    if (l.count && there > 0) {
+      const now = `${l.count.value} ${l.count.arabic}`;
+      if (now !== this.shown) {
+        this.shown = now;
+        const { strokes, height: tall } = numberStrokes(l.count.value, l.count.arabic);
+        this.wire = WIRE * tall;
+        gl.uniform4fv(v("stroke"), strokes.flat());
+        gl.uniform1i(v("strokes"), strokes.length);
+      }
+      // The middle of the straight body, turned with the lantern (LAMP in glsl.ts).
+      const t = l.turn;
+      const h = (BODY.high + BODY.low) / 2 - FLAME_Y - l.pivot;
+      const near = 6 / (6 - t[5] * h);
+      gl.uniform3f(v("plateAt"), l.x + t[3] * h * l.scale * near, l.y - (t[4] * h + l.pivot) * l.scale * near, l.scale);
+      const up = Math.hypot(t[3], t[4]) || 1;
+      gl.uniform2f(v("plateUp"), t[3] / up, t[4] / up);
+    }
+    gl.uniform2f(v("plateLook"), there, this.wire);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     gl.bindVertexArray(null);
   }
