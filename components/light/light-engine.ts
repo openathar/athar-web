@@ -6,6 +6,7 @@ import { APART } from "./grove";
 import type { TreeMesh } from "~/lib/light-tree-body";
 import { COLOURS, FELT, LAMP, SURFACE, WIND } from "./glsl";
 import { LanternPass, type Lamp } from "./lantern-pass";
+import { ROUND } from "~/lib/lantern-number";
 import { TreePass, type TreeScene } from "./tree-pass";
 
 /**
@@ -35,6 +36,8 @@ export enum Mode {
   Water = 6,
   /** Between two trees: along threads in the ground and across the gap of their crowns (grove.ts). */
   Bond = 7,
+  /** From the lantern into the digits of a number, there for a while, and on to the moon; `round` is the clock. */
+  Count = 8,
 }
 
 export type Target = {
@@ -88,6 +91,8 @@ export type Scene = {
   grove?: TreeScene[];
   bond?: Bond;
   feeling?: Feeling;
+  /** Seconds since the sparks first set out to write the number, round after round (Mode.Count). */
+  round?: number;
 };
 
 const WIDTH = 512;
@@ -100,7 +105,7 @@ layout(location = 0) in vec4 seed;
 uniform sampler2D forms;
 uniform int rows;
 uniform vec2 res;
-uniform float dpr, time, grow, scroll, rise, dot1, kindle, mixing, solid;
+uniform float dpr, time, grow, scroll, rise, dot1, kindle, mixing, solid, round_;
 uniform ivec2 mode, form;
 uniform vec4 placeA, placeB; // x, y, scale, turn
 uniform vec2 lookA, lookB;   // level, share
@@ -330,6 +335,52 @@ Spot rising() {
   return s;
 }
 
+/**
+ * A spark of the number: it leaves the lantern, swings into its place in a digit, stays, and flies on to the moon's rim.
+ * The times are the app's, too (lantern-sparks.tsx). A few sparks keep going round while the others stand.
+ */
+Spot counted(int f, vec4 place, int id) {
+  vec4 a = texelFetch(forms, ivec2(id % ${WIDTH}, id / ${WIDTH} + f * rows * 2), 0);
+  vec2 home = place.xy + vec2(a.x, -a.y) * place.z;
+  // Some stand a little beside the stroke: a soft hem of dust.
+  float hem = step(0.8, seed.z) * seed.w * seed.w;
+  home += vec2(cos(seed.x * TAU), sin(seed.x * TAU)) * place.z * (0.008 + 0.075 * hem);
+  float stray = step(0.88, seed.w);
+  float t = fract(round_ / ${ROUND.toFixed(1)} + seed.y * stray) * ${ROUND.toFixed(1)};
+  float come = clamp((t - 2.6 * seed.z) / 2.4, 0.0, 1.0);
+  float go = clamp((t - 14.0 - 2.8 * seed.x) / 2.8, 0.0, 1.0);
+  vec2 L = river.xy, M = river.zw;
+  float side = sign(M.x - L.x + 0.001);
+  vec2 out_ = normalize(home - L);
+  vec2 from = L + out_ * lamp.z * 0.42;
+  vec2 bow = vec2(-out_.y, out_.x) * place.z;
+  vec2 mid = mix(from, home, 0.55) + bow * (0.9 * seed.y - 0.25) * side;
+  float e = 1.0 - pow(1.0 - come, 2.4);
+  vec2 at = mix(mix(from, mid, e), mix(mid, home, e), e);
+  vec2 dir = mix(mid - from, home - mid, e);
+  // It never quite stands still.
+  float there = come * (1.0 - go);
+  at += wander(home / 34.0 + seed.xy * 0.5, time * 0.7) * mix(3.0, 0.7, there * there);
+  if (go > 0.0) {
+    float ang = (0.12 + 0.76 * seed.y) * 3.14159;
+    vec2 rim = M + vec2(cos(ang), sin(ang)) * moon.x * (1.02 + 0.10 * seed.z);
+    vec2 up = mix(home, rim, 0.5) + vec2(side, 0.2) * place.z * (0.7 * seed.w - 0.1);
+    float g = go * go * (3.0 - 2.0 * go);
+    at = mix(mix(at, up, g), mix(up, rim, g), g);
+    dir = mix(up - home, rim - up, g);
+  }
+  Spot s;
+  s.at = at;
+  s.dir = normalize(dir + 1e-3);
+  float fly = max(sin(come * 3.14159), sin(go * 3.14159));
+  s.stretch = 1.0 + 1.3 * fly;
+  s.size = 0.95 + 0.8 * seed.y * seed.y + 1.5 * step(0.95, seed.x);
+  s.tint = seed.z < 0.18 ? 1.8 : 0.72 + 0.28 * seed.x;
+  // The strays join once the first number has been written.
+  s.light = mix(1.0, smoothstep(3.0, 5.0, round_), stray) * smoothstep(0.0, 0.2, come) * (1.0 - smoothstep(0.75, 1.0, go)) * (0.62 + 0.38 * sin(time * (0.7 + 1.6 * seed.x) + seed.y * TAU)) * (1.0 - 0.25 * fly);
+  return s;
+}
+
 Spot loose() {
   Spot s;
   float depth = 0.25 + 0.75 * seed.w;
@@ -401,6 +452,7 @@ Spot find(int m, int f, vec4 place, int id) {
   if (m == 2) return rising();
   if (m == 3) return loose();
   if (m == 7) return bonded(place);
+  if (m == 8) return counted(f, place, id);
   return formed(f, place, m, id);
 }
 
@@ -577,6 +629,7 @@ export class LightEngine {
     gl.uniform1f(this.u("rise"), s.rise);
     gl.uniform1f(this.u("dot1"), s.dot);
     gl.uniform1f(this.u("kindle"), s.kindle);
+    gl.uniform1f(this.u("round_"), s.round ?? 0);
     gl.uniform3f(this.u("pointer"), s.pointer.x, s.pointer.y, s.pointer.strength);
     if (s.river) {
       gl.uniform4f(this.u("river"), s.river.lx, s.river.ly, s.river.mx, s.river.my);

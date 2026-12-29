@@ -4,12 +4,12 @@ import { GIRIH_CELL } from "~/lib/light-forms";
 import { FLAME_Y, HOOK_Y } from "~/lib/light-lantern";
 import type { RamadanMoment } from "~/lib/ramadan-soon";
 import { visitorNow } from "~/lib/visitor-now";
-import type { Backdrop, Cast } from "./backdrop-pass";
+import type { Backdrop } from "./backdrop-pass";
 import { FEEL, REST, type Feel } from "./feeling-motion";
 import { Slot, type FormsReply, type FormsRequest } from "./forms-slots";
 import { GROUND, Grove, Together } from "./grove";
 import type { Lamp } from "./lantern-pass";
-import { numberStrokes } from "~/lib/lantern-number";
+import { ROUND, STANDING, numberLights } from "~/lib/lantern-number";
 import { LightEngine, Mode, type Group, type Scene, type Target, type Zone } from "./light-engine";
 
 /**
@@ -65,7 +65,7 @@ export function startHomeSwarm(host: HTMLElement, page: HTMLElement, moment: Ram
   const small = phone.matches;
   const canvas = document.createElement("canvas");
   const count = small ? 5000 : 14000;
-  const engine = LightEngine.create(canvas, count, still ? 1 : 6, true);
+  const engine = LightEngine.create(canvas, count, still ? 1 : 7, true);
   if (!engine) return null;
   const visitors = small ? 0 : 8400; // index of the first light that visits the pictures
   const rtl = document.documentElement.dir === "rtl";
@@ -89,6 +89,15 @@ export function startHomeSwarm(host: HTMLElement, page: HTMLElement, moment: Ram
     worker.postMessage(request);
   };
 
+  /** Puts the number into its slot; gives its width against its height. */
+  function writeDays({ value, arabic }: { value: number; arabic: boolean }, n: number): number {
+    const { x, y, width: w } = numberLights(value, arabic, n);
+    const form = { n, a: new Float32Array(n * 4), b: new Float32Array(n * 4) };
+    for (let i = 0; i < n; i++) form.a.set([x[i], y[i]], i * 4);
+    engine!.setForm(still ? 0 : Slot.Count, form);
+    return w;
+  }
+
   let width = 1;
   let height = 1;
   let top = 0;
@@ -109,9 +118,11 @@ export function startHomeSwarm(host: HTMLElement, page: HTMLElement, moment: Ram
   /** How strongly the lantern burns: a good flame from the first day it hangs here, full in Ramadan. */
   const burns = moment === null ? 0 : moment.state === "soon" ? 0.74 + 0.26 * near : 1;
   const lantern = moment !== null;
-  /** In its light on the wall: the days to Ramadan, in Ramadan the day of the fast. */
+  /** What its sparks write: the days to Ramadan, in Ramadan the day of the fast. */
   const days = moment === null || moment.state === "eid" ? undefined : { value: moment.state === "soon" ? moment.daysUntil : moment.day, arabic: rtl };
-  const wide = days ? numberStrokes(days.value, rtl).width : 0;
+  /** The first of the swarm write it; the others stay on their way from the lantern to the moon. */
+  const writers = days ? (small ? 1200 : 2200) : 0;
+  const wide = days ? writeDays(days, writers) : 0;
   const river: Target = { mode: Mode.River, x: 0, y: 0, scale: 1, ...season };
   const released: Target = { mode: Mode.Sky, x: 0, y: 0, scale: 1, level: 1, share: small ? 0.32 : 0.3 };
   const sky: Target = { mode: Mode.Sky, x: 0, y: 0, scale: 1, level: 0.5, share: 0.045 };
@@ -204,17 +215,23 @@ export function startHomeSwarm(host: HTMLElement, page: HTMLElement, moment: Ram
   const thrown = (scroll: number): Backdrop | undefined => {
     const level = (0.62 + 0.38 * near) * (1 - smooth(0.35, 1.05, scroll / height));
     if (!lamp || level <= 0 || opening < 3.7) return undefined;
-    return { lamp: { cast: castAt(lamp), at: lamp, open: clamp((opening - 3.9) / 3.2), level, moon: moonAt } };
+    const at = countAt();
+    const calm: [number, number, number, number] | undefined = at && [(at.x - lamp.x) / lamp.scale, (lamp.y - at.y) / lamp.scale, ((wide / 2 + 0.35) * at.scale) / lamp.scale, smooth(1, 4, writing() % ROUND) * (1 - smooth(14.5, 18, writing() % ROUND))];
+    return { lamp: { calm, at: lamp, open: clamp((opening - 3.9) / 3.2), level, moon: moonAt } };
   };
-  /** Under the moon, beside the foot of the lantern: there the wall is free on every screen. */
-  const castAt = (l: Lamp): Cast | undefined => {
-    if (!days || !moonAt) return undefined;
-    const side = Math.sign(moonAt.x - l.x) || 1;
-    // On a narrow phone smaller, so that it stays on the screen while it sways.
-    const room = (side > 0 ? width - l.x : l.x) - l.scale * 0.62 - 14;
-    const size = Math.min(l.scale * (small ? 0.52 : 0.5), room / (wide * 1.12));
-    const x = (l.scale * 0.5 + (size * wide) / 2) * side;
-    return { ...days, x: x / l.scale, y: (l.y - (moonAt.y + moonAt.r + size * 0.8)) / l.scale, size: size / l.scale };
+  /** Seconds since the writing sparks set out: once the brass has closed. After half an hour back to the same moment of an early round. */
+  const writing = () => {
+    const t = Math.max(0, opening - 4.4);
+    return still ? STANDING : t < 1800 ? t : ROUND + (t % ROUND);
+  };
+  /** The number stands under the moon, beside the foot of the lantern: there the page is free on every screen. */
+  const countAt = (): Target | undefined => {
+    if (!days || !moonAt || !lamp) return undefined;
+    const side = Math.sign(moonAt.x - lamp.x) || 1;
+    const room = (side > 0 ? width - lamp.x : lamp.x) - lamp.scale * 0.5 - 16;
+    const size = Math.min(lamp.scale * (small ? 0.56 : 0.6), room / wide);
+    const x = lamp.x + (lamp.scale * 0.5 + (size * wide) / 2) * side;
+    return { mode: Mode.Count, form: still ? 0 : Slot.Count, x, y: moonAt.y + moonAt.r + size * 0.78, scale: size, level: 1.75, share: 1 };
   };
   let moonAt: { x: number; y: number; r: number } | undefined;
   const atLamp = (): Target => ({ mode: Mode.Lamp, form: Slot.Lamp, x: 0, y: 0, scale: 1, level: 1.05 - 0.8 * smooth(2.6, 4.2, opening), share: 1 });
@@ -483,7 +500,7 @@ export function startHomeSwarm(host: HTMLElement, page: HTMLElement, moment: Ram
     turnBy += (clamp((scroll - lastScroll) * 0.0009, -0.06, 0.06) * (lastScroll < 0 ? 0 : 1) - turnBy * 0.8) * Math.min(1, dt * 2);
     lastScroll = scroll;
 
-    const groups: Group[] = routes.map((stops, i) => {
+    const groups: Group[] = routes.flatMap((stops, i) => {
       const goal = along(stops);
       if (place[i] < 0) place[i] = goal;
       // After a jump (a link to a chapter) only the last leg is shown.
@@ -495,17 +512,19 @@ export function startHomeSwarm(host: HTMLElement, page: HTMLElement, moment: Ram
       const mix = place[i] - leg;
       const from = stops[leg].target();
       const to = stops[leg + 1].target();
+      const show = (t: Target): Target => ({ ...t, level: t.level * intro });
       const part = { first: i === 0 ? 0 : visitors, count: i === 0 && !small ? visitors : count - (i === 0 ? 0 : visitors) };
+      // The first of the first group write the number while they are on the hero.
+      const number = i === 0 && from === river ? countAt() : undefined;
+      const rest = number ? { first: writers, count: part.count - writers } : part;
       // The opening: gather to the lantern, then leave it.
       if (place[i] < 0.02 && opening < 8.5) {
-        return opening < 4.6 ? { ...part, from: scatter, to: atLamp(), mix: clamp(opening / 3.1) } : { ...part, from: atLamp(), to: start, mix: clamp((opening - 4.6) / 3.8) };
+        if (opening < 4.6) return [{ ...part, from: scatter, to: atLamp(), mix: clamp(opening / 3.1) }];
+        const leave: Group = { ...rest, from: atLamp(), to: start, mix: clamp((opening - 4.6) / 3.8) };
+        return number ? [leave, { first: 0, count: writers, from: number, to: number, mix: 0 }] : [leave];
       }
-      return {
-        ...part,
-        from: { ...from, level: from.level * intro },
-        to: { ...to, level: to.level * intro },
-        mix,
-      };
+      const onward: Group = { ...rest, from: show(from), to: show(to), mix };
+      return number ? [onward, { first: 0, count: writers, from: show(number), to: show(to), mix }] : [onward];
     });
 
     // The water is there as long as the first group stands in or near it.
@@ -570,6 +589,7 @@ export function startHomeSwarm(host: HTMLElement, page: HTMLElement, moment: Ram
       waterTree,
       ...more,
       feeling,
+      round: writing(),
     });
   };
 
@@ -579,7 +599,12 @@ export function startHomeSwarm(host: HTMLElement, page: HTMLElement, moment: Ram
     findText();
     hangLamp(0);
     // Once for the moon's place, once with the pattern around it.
-    for (let k = 0; k < 2; k++) paint([{ first: 0, count, from: start, to: start, mix: 0 }], 0, thrown(0));
+    for (let k = 0; k < 2; k++) {
+      const number = countAt();
+      const groups: Group[] = [{ first: number ? writers : 0, count: count - (number ? writers : 0), from: start, to: start, mix: 0 }];
+      if (number) groups.push({ first: 0, count: writers, from: number, to: number, mix: 0 });
+      paint(groups, 0, thrown(0));
+    }
   };
   const sizes = new ResizeObserver(still ? paintStill : measure);
   const stop = () => {

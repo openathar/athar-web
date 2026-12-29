@@ -1,68 +1,77 @@
 /*
- * The number the Ramadan lantern throws on the wall behind it: digits as strokes. The shaders draw them as distances,
- * so they can come into focus like a projection and need no font. Western and Arabic-Indic digits.
+ * The number of days as a cloud of lights: sparks from the Ramadan lantern gather to its digits and fly on to the moon.
+ * The digits are the outlines of the page's own light faces (Plus Jakarta Sans and IBM Plex Sans Arabic, both OFL),
+ * flattened to polygons, so no font is needed where they are drawn.
  * The app and the website carry the same file (`mobile/src/lib`, `web/lib`).
  */
 
-type Point = readonly [x: number, y: number];
-/** A straight piece of a digit: from x, y to x, y. */
-export type Stroke = readonly [x0: number, y0: number, x1: number, y1: number];
-/** Width and strokes, in a box one unit high, y up. */
-type Digit = { w: number; at: Stroke[] };
+/** Width against the height, and the outlines: x y x y …, in hundredths of the height, y up from the line. */
+type Digit = { w: number; at: string[] };
 
-const line = (...p: Point[]): Stroke[] => p.slice(1).map((b, i) => [p[i][0], p[i][1], b[0], b[1]]);
-const path = (n: number, at: (t: number) => Point): Stroke[] => line(...Array.from({ length: n + 1 }, (_, i) => at(i / n)));
-/** Part of an ellipse, in degrees. */
-const arc = (x: number, y: number, rx: number, ry: number, from = 0, to = 360, n = 10) =>
-  path(n, (t) => {
-    const a = ((from + (to - from) * t) * Math.PI) / 180;
-    return [x + rx * Math.cos(a), y + ry * Math.sin(a)];
-  });
-/** A bend from a to c, drawn toward b. */
-const bend = (a: Point, b: Point, c: Point, n = 5) =>
-  path(n, (t) => [0, 1].map((i) => (1 - t) ** 2 * a[i] + 2 * t * (1 - t) * b[i] + t * t * c[i]) as unknown as Point);
-
-const SIX = [...arc(0.3, 0.3, 0.3, 0.3), ...bend([0.47, 1], [0.08, 0.7], [0.005, 0.34])];
 const WESTERN: Digit[] = [
-  { w: 0.6, at: arc(0.3, 0.5, 0.3, 0.5, 0, 360, 14) },
-  { w: 0.3, at: line([0, 0.77], [0.27, 1], [0.27, 0]) },
-  { w: 0.6, at: [...arc(0.3, 0.7, 0.29, 0.3, 165, -35, 8), ...line([0.538, 0.528], [0, 0], [0.6, 0])] },
-  { w: 0.55, at: [...arc(0.27, 0.76, 0.24, 0.24, 150, -90, 8), ...arc(0.27, 0.26, 0.27, 0.26, 90, -150, 8)] },
-  { w: 0.62, at: line([0.47, 0], [0.47, 1], [0, 0.29], [0.62, 0.29]) },
-  { w: 0.58, at: [...line([0.53, 1], [0.1, 1], [0.06, 0.56]), ...arc(0.27, 0.32, 0.31, 0.32, 132, -145, 9)] },
-  { w: 0.6, at: SIX },
-  { w: 0.58, at: line([0, 1], [0.58, 1], [0.2, 0]) },
-  { w: 0.56, at: [...arc(0.28, 0.76, 0.23, 0.24), ...arc(0.28, 0.26, 0.28, 0.26)] },
-  { w: 0.6, at: SIX.map(([a, b, c, d]): Stroke => [0.6 - a, 1 - b, 0.6 - c, 1 - d]) },
+  { w: 0.76, at: ['38 -2 31 -1 24 1 18 5 13 10 8 16 5 23 2 31 0 40 0 49 0 59 2 68 5 76 8 83 13 89 18 94 24 97 31 99 38 100 46 99 52 97 58 94 64 89 68 83 72 76 74 68 76 59 76 49 76 40 74 31 72 23 68 16 64 10 58 5 52 1 46 -1 38 -2', '38 7 44 7 50 9 54 12 58 16 62 21 64 27 66 34 68 41 68 49 68 58 66 65 64 72 62 78 58 83 54 87 50 90 44 91 38 92 32 91 27 90 22 87 18 82 15 78 12 72 10 65 9 57 9 49 9 41 10 34 12 27 15 21 18 16 23 12 27 9 33 7 38 7'] },
+  { w: 0.27, at: ['18 0 18 91 0 91 0 98 27 98 27 0'] },
+  { w: 0.63, at: ['1 0 1 5 28 36 34 41 38 46 42 51 45 55 48 58 50 62 52 65 52 69 53 73 52 79 50 84 47 87 43 90 38 92 32 92 26 92 21 90 16 87 13 83 10 78 8 72 0 74 2 79 4 84 6 88 10 92 13 94 17 97 22 99 27 100 32 100 38 100 42 98 47 97 51 94 55 91 58 87 60 83 61 78 61 73 61 69 60 65 59 62 57 58 54 54 51 50 48 46 44 41 39 36 13 8 63 8 63 0'] },
+  { w: 0.65, at: ['33 -2 28 -1 23 0 18 1 14 4 10 6 7 10 4 14 2 18 0 23 7 25 10 20 12 15 16 11 21 8 26 7 32 6 37 6 41 7 45 9 49 11 52 14 54 17 56 21 57 25 57 30 57 34 56 38 54 42 51 45 48 48 45 50 41 51 37 52 33 52 32 52 30 52 29 52 28 52 27 52 26 52 25 56 52 91 4 91 4 98 62 98 62 92 35 58 35 59 40 59 45 58 50 56 54 53 58 49 61 45 64 40 65 35 65 30 65 24 64 19 61 14 58 9 54 6 50 3 45 0 39 -1 33 -2'] },
+  { w: 0.7, at: ['51 0 51 23 0 23 0 30 51 98 59 98 59 30 70 30 70 23 59 23 59 0', '7 28 6 30 51 30 51 91 54 90'] },
+  { w: 0.65, at: ['33 -2 28 -1 23 0 18 1 14 4 10 6 7 10 4 14 2 18 0 23 7 25 9 20 13 15 17 11 22 8 27 7 33 6 38 6 42 8 45 9 49 12 52 15 54 18 56 22 56 26 57 31 56 35 55 39 54 43 51 46 48 49 45 52 41 53 37 54 33 55 28 54 24 53 20 52 17 49 14 47 12 44 5 45 12 98 61 98 61 91 15 91 19 93 13 51 10 52 13 56 16 58 20 60 24 62 29 62 33 63 39 62 45 61 50 58 54 55 58 51 61 47 64 42 65 36 65 31 65 25 64 19 61 14 58 10 54 6 50 3 45 0 39 -1 33 -2'] },
+  { w: 0.63, at: ['31 -2 26 -1 20 0 15 3 11 6 7 10 4 14 2 19 0 25 0 31 0 35 1 38 2 42 3 46 4 49 6 52 8 56 10 59 12 63 39 98 50 98 14 51 12 50 14 53 16 55 18 57 20 58 22 59 25 60 27 60 30 61 32 61 38 60 43 59 48 57 52 54 56 50 59 46 61 41 62 36 63 30 62 24 61 19 59 14 56 9 52 6 47 2 42 0 37 -1 31 -2', '31 6 36 6 40 7 43 9 46 11 49 14 51 17 53 21 54 25 54 30 54 34 53 38 51 42 49 45 46 48 43 50 40 52 36 53 31 53 27 53 23 52 20 50 16 48 14 45 12 42 10 38 9 34 9 30 9 25 10 21 12 17 14 14 17 11 20 9 23 7 27 6 31 6'] },
+  { w: 0.59, at: ['5 0 50 91 0 91 0 98 59 98 59 91 14 0'] },
+  { w: 0.65, at: ['32 -2 26 -1 21 0 16 2 11 5 7 9 4 13 2 18 0 23 0 28 1 34 2 40 5 45 9 50 14 53 20 56 20 53 16 56 12 59 9 62 7 66 6 70 5 75 6 80 7 84 9 88 12 91 15 94 19 97 23 98 27 100 32 100 37 100 42 99 46 97 50 94 53 92 56 88 58 84 59 80 59 75 59 70 57 66 55 62 52 59 49 56 45 53 45 56 50 53 55 50 59 45 62 40 64 34 65 28 64 23 63 18 60 13 57 9 54 5 49 2 44 0 38 -1 32 -2', '32 6 37 6 41 7 45 9 48 11 51 13 53 16 55 20 56 24 56 28 56 32 55 36 53 40 51 43 48 46 45 48 41 49 37 50 32 50 28 50 24 49 20 48 17 46 14 43 12 40 10 36 9 32 9 28 9 24 10 20 12 17 14 14 17 11 20 9 24 7 28 6 32 6', '32 58 36 58 39 59 42 60 44 62 46 64 48 66 49 69 50 72 50 75 50 79 49 82 48 84 46 87 44 89 42 90 39 92 36 92 32 92 29 92 26 92 23 90 20 89 18 87 16 84 15 82 14 79 14 75 14 72 15 69 16 66 18 64 20 62 23 60 26 59 29 58 32 58'] },
+  { w: 0.63, at: ['13 0 49 47 51 48 49 46 47 44 45 42 43 40 41 39 38 39 36 38 33 38 30 38 25 38 20 39 15 42 11 45 7 48 4 53 2 58 0 63 0 69 0 75 2 80 4 85 7 89 11 93 16 96 20 98 26 100 31 100 37 100 43 98 48 96 52 93 56 89 59 84 61 79 62 74 63 68 63 64 62 60 61 56 60 53 59 50 57 46 55 43 53 39 50 36 23 0', '31 45 36 46 40 47 43 48 46 51 49 54 51 57 53 61 54 65 54 69 54 73 53 77 51 81 49 84 46 87 43 89 40 91 36 92 31 92 27 92 23 91 20 89 17 87 14 84 12 81 10 77 9 73 9 69 9 65 10 61 12 57 14 54 16 51 20 48 23 47 27 46 31 45'] },
 ];
 const ARABIC_INDIC: Digit[] = [
-  { w: 0.24, at: line([0.12, 0.56], [0.22, 0.45], [0.12, 0.34], [0.02, 0.45], [0.12, 0.56]) },
-  { w: 0.24, at: bend([0.02, 1], [0.2, 0.6], [0.2, 0], 4) },
-  { w: 0.54, at: [...bend([0.02, 1], [0.2, 0.6], [0.2, 0], 4), ...bend([0.05, 0.93], [0.34, 0.58], [0.54, 1])] },
-  { w: 0.62, at: [...bend([0.02, 1], [0.2, 0.6], [0.2, 0], 4), ...bend([0.05, 0.93], [0.24, 0.62], [0.34, 0.97]), ...bend([0.34, 0.97], [0.5, 0.62], [0.62, 1])] },
-  { w: 0.52, at: [...bend([0.48, 1], [-0.06, 0.86], [0.4, 0.55]), ...bend([0.4, 0.55], [-0.12, 0.4], [0.1, 0.13]), ...bend([0.1, 0.13], [0.24, -0.02], [0.52, 0.06], 4)] },
-  { w: 0.6, at: arc(0.3, 0.42, 0.29, 0.4, 0, 360, 12) },
-  { w: 0.52, at: [...line([0, 0.97], [0.42, 0.97]), ...bend([0.42, 0.97], [0.42, 0.4], [0.52, 0], 4)] },
-  { w: 0.6, at: line([0, 1], [0.3, 0], [0.6, 1]) },
-  { w: 0.6, at: line([0, 0], [0.3, 1], [0.6, 0]) },
-  { w: 0.5, at: [...arc(0.23, 0.76, 0.22, 0.23), ...bend([0.45, 0.76], [0.44, 0.3], [0.5, 0], 4)] },
+  { w: 0.17, at: ['0 44 0 46 1 48 2 50 4 51 5 51 8 52 9 52 11 51 13 51 14 50 16 48 16 46 17 44 16 41 16 39 14 38 13 37 11 36 9 36 8 36 5 36 4 37 2 38 1 39 0 41 0 44'] },
+  { w: 0.15, at: ['15 0 6 0 0 98 9 98'] },
+  { w: 0.57, at: ['11 62 29 62 36 63 41 64 45 66 47 69 48 73 49 78 49 81 49 83 48 86 47 90 46 93 45 97 54 99 55 95 56 91 56 88 57 84 57 81 57 78 56 70 54 64 51 59 45 55 38 53 29 52 12 52 15 0 6 0 0 98 9 98'] },
+  { w: 0.81, at: ['11 62 21 62 26 62 31 64 34 66 37 68 38 72 39 78 39 91 47 91 47 78 47 72 48 68 50 64 52 62 55 61 59 60 62 60 68 62 72 68 73 76 73 82 72 89 70 97 78 99 79 95 80 90 80 86 81 83 81 79 81 76 81 68 79 62 76 57 72 53 66 51 60 50 55 51 50 52 47 54 44 58 42 61 40 66 39 66 38 62 36 58 32 56 28 54 24 53 19 52 12 52 15 0 6 0 0 98 9 98'] },
+  { w: 0.66, at: ['33 -2 28 -2 24 -1 20 0 16 1 12 3 9 5 7 7 4 10 2 13 1 16 0 20 0 24 1 30 3 36 6 40 11 44 18 46 25 47 19 49 14 51 11 54 8 58 6 63 6 68 6 74 8 79 12 83 16 87 23 90 30 93 51 100 53 92 31 84 26 83 22 81 19 78 16 76 15 72 14 68 15 64 17 60 20 57 25 55 30 54 37 53 53 53 53 44 37 44 29 43 22 42 16 39 12 36 9 31 9 26 9 20 12 16 15 12 20 10 26 8 33 8 38 8 44 9 48 10 52 12 57 14 61 17 66 10 56 3 45 0 33 -2'] },
+  { w: 0.71, at: ['34 20 38 20 42 20 46 20 49 22 52 23 55 25 57 27 59 30 61 33 62 36 63 39 63 43 64 47 63 51 62 56 61 60 60 63 58 67 56 70 53 73 50 75 47 77 43 78 40 79 36 79 32 79 28 78 25 77 21 75 18 73 16 70 14 67 12 63 10 60 9 56 8 51 8 47 8 43 9 39 10 36 11 33 12 30 14 27 17 25 19 23 22 22 26 20 30 20 34 20', '36 10 30 10 25 11 20 13 16 15 12 17 9 20 6 24 4 27 2 32 1 36 0 41 0 47 0 52 1 58 3 63 5 68 7 73 10 76 14 80 17 83 21 85 26 87 31 88 36 88 40 88 45 87 50 85 54 83 58 80 61 76 64 73 67 68 69 63 70 58 71 52 71 47 71 41 70 36 69 32 67 27 65 24 62 20 59 17 55 15 51 13 46 11 41 10 36 10'] },
+  { w: 0.62, at: ['54 0 48 88 0 88 0 98 46 98 48 98 51 97 53 96 55 94 56 92 56 89 62 0'] },
+  { w: 0.76, at: ['44 0 32 0 0 98 10 98 38 10 38 10 67 98 76 98'] },
+  { w: 0.76, at: ['32 98 44 98 76 0 66 0 38 88 37 88 9 0 0 0'] },
+  { w: 0.62, at: ['50 50 49 50 47 47 44 44 40 42 36 40 32 39 27 39 19 40 12 42 7 46 3 51 1 57 0 65 0 70 1 74 2 78 4 82 6 86 8 89 11 92 14 95 17 97 21 98 25 99 29 100 37 98 44 95 49 89 53 81 56 71 58 59 62 0 53 0', '29 49 34 49 38 50 41 51 44 52 47 54 50 56 49 59 48 68 46 76 43 82 39 86 34 89 28 90 22 89 18 87 14 83 10 78 9 73 8 66 10 57 16 51 26 49'] },
 ];
 
-/** Most strokes a number may have (two digits): the length of the website's uniform array. */
-export const MAX_STROKES = 40;
-/** Half the thickness of a stroke, against the height of a digit. */
-export const STROKE = 0.075;
+/** Seconds of one round: the sparks gather, stand as the number, and fly on. */
+export const ROUND = 21;
+/** A moment at which the number stands complete: the still picture of reduced motion. */
+export const STANDING = 8;
 
-/** A whole number from 0 to 99 as strokes around 0, 0, its digits one unit high, and how wide it is. */
-export function numberStrokes(value: number, arabic = false): { strokes: Stroke[]; width: number } {
-  const digits = [...String(value)].map((d) => (arabic ? ARABIC_INDIC : WESTERN)[Number(d)]);
-  const GAP = 0.25;
-  const width = digits.reduce((sum, d) => sum + d.w, 0) + GAP * (digits.length - 1);
-  let x = -width / 2;
-  const strokes: Stroke[] = [];
-  for (const d of digits) {
-    for (const [a, b, c, e] of d.at) strokes.push([x + a, b - 0.5, x + c, e - 0.5]);
-    x += d.w + GAP;
+const GAP = 0.13;
+
+/** Around how many times the outlines run around a point: 0 is outside. */
+function winding(contours: number[][], x: number, y: number): number {
+  let n = 0;
+  for (const c of contours) {
+    for (let i = 0, j = c.length - 2; i < c.length; j = i, i += 2) {
+      const [x0, y0, x1, y1] = [c[j], c[j + 1], c[i], c[i + 1]];
+      if (y0 <= y === y1 <= y) continue;
+      if (x0 + ((y - y0) / (y1 - y0)) * (x1 - x0) > x) n += y1 > y0 ? 1 : -1;
+    }
   }
-  return { strokes, width };
+  return n;
+}
+
+/** `n` places spread evenly over a whole number from 0 to 99, around 0, 0, its digits one unit high, y up; and how wide it is. */
+export function numberLights(value: number, arabic: boolean, n: number): { x: Float32Array; y: Float32Array; width: number } {
+  const digits = [...String(value)].map((d) => (arabic ? ARABIC_INDIC : WESTERN)[Number(d)]);
+  const width = digits.reduce((sum, d) => sum + d.w, 0) + GAP * (digits.length - 1);
+  const contours: number[][] = [];
+  let left = -width / 2;
+  for (const d of digits) {
+    for (const c of d.at) contours.push(c.split(' ').map((v, i) => (i % 2 ? Number(v) / 100 - 0.5 : left + Number(v) / 100)));
+    left += d.w + GAP;
+  }
+  const x = new Float32Array(n);
+  const y = new Float32Array(n);
+  // An even, irregular net of places (the R2 sequence); those inside the outlines are taken.
+  for (let i = 0, k = 1; i < n; k++) {
+    const u = ((k * 0.7548776662466927) % 1) * (width + 0.02) - width / 2 - 0.01;
+    const v = ((k * 0.5698402909980532) % 1) * 1.04 - 0.52;
+    if (winding(contours, u, v) === 0) continue;
+    x[i] = u;
+    y[i++] = v;
+  }
+  return { x, y, width };
 }
