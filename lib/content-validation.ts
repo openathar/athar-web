@@ -19,9 +19,9 @@ export type ValidationIssue = {
 
 /** Pflicht-Schlüssel je Gruppe (fallback nutzt `arabic` statt `ar`). */
 const GROUP_KEYS: Record<string, string[]> = {
-  field: ["de", "en", "ar"],
+  field: ["de", "en", "ar", "pl", "tr"],
   fallback: ["arabic", "de", "en"],
-  observation: ["de", "en", "ar"],
+  observation: ["de", "en", "ar", "pl", "tr"],
 };
 
 /** Standard-Ayah-Zahl je Sura (Index 0 = Sura 1, Index 113 = Sura 114). */
@@ -44,6 +44,8 @@ const FORBIDDEN_CLAIMS: Record<string, string[]> = {
   de: ["beweis", "beweist", "bewiesen", "vorhergesagt", "prophezeit", "wunder"],
   en: ["proves", "proof", "predicted", "prediction", "miracle"],
   ar: ["تثبت", "إثبات", "تنبأ", "معجزة", "برهان"],
+  pl: ["dowód", "dowodzi", "udowadnia", "przepowied", "cudown", "cudem"],
+  tr: ["kanıt", "ispat", "mucize", "kehanet"],
 };
 
 type Entry = {

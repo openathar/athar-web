@@ -5,7 +5,7 @@ import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import { blogPosts, publishedPosts, findPost } from "./blog.ts";
 
-const LOCALES = ["en", "de", "ar"] as const;
+const LOCALES = ["en", "de", "ar", "pl", "tr"] as const;
 
 describe("blog", () => {
   it("jeder Artikel hat alle Sprachen mit Titel, Beschreibung und Text", () => {

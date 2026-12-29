@@ -7,7 +7,7 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   // Fruehere Varianten -> Startseite
   async redirects() {
-    return ["1", "2", "3"].map((v) => ({ source: `/:locale(en|de|ar)/${v}`, destination: "/:locale", permanent: true }));
+    return ["1", "2", "3"].map((v) => ({ source: `/:locale(en|de|ar|pl|tr)/${v}`, destination: "/:locale", permanent: true }));
   },
 };
 

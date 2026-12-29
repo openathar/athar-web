@@ -11,11 +11,20 @@ import type { Locale } from "~/lib/i18n";
  */
 
 const PRAYER_NAME: Record<PrayerKey, Record<Locale, string>> = {
-  fajr: { en: "Fajr", de: "Fadschr", ar: "الفجر" },
-  dhuhr: { en: "Dhuhr", de: "Dhuhr", ar: "الظهر" },
-  asr: { en: "Asr", de: "Asr", ar: "العصر" },
-  maghrib: { en: "Maghrib", de: "Maghrib", ar: "المغرب" },
-  isha: { en: "Isha", de: "Ischa", ar: "العشاء" },
+  fajr: { en: "Fajr", de: "Fadschr", ar: "الفجر", pl: "Fadżr", tr: "Sabah" },
+  dhuhr: { en: "Dhuhr", de: "Dhuhr", ar: "الظهر", pl: "Zuhr", tr: "Öğle" },
+  asr: { en: "Asr", de: "Asr", ar: "العصر", pl: "Asr", tr: "İkindi" },
+  maghrib: { en: "Maghrib", de: "Maghrib", ar: "المغرب", pl: "Maghrib", tr: "Akşam" },
+  isha: { en: "Isha", de: "Ischa", ar: "العشاء", pl: "Isza", tr: "Yatsı" },
+};
+
+/** Hour, minute, second as they stand after the number. */
+const UNITS: Record<Locale, [string, string, string]> = {
+  en: ["h", "m", "s"],
+  de: ["h", "m", "s"],
+  ar: ["h", "m", "s"],
+  pl: [" godz.", " min", " s"],
+  tr: [" sa", " dk", " sn"],
 };
 
 const MECCA = { lat: 21.4225, lon: 39.8262, city: "Makkah" };
@@ -30,8 +39,9 @@ function fmtCountdown(ms: number, l: Locale): string {
   const m = Math.floor((total % 3600) / 60);
   const s = total % 60;
   const hh = num(h, l), mm = num(m, l), ss = num(s, l);
-  if (h > 0) return `${hh}h ${mm}m`;
-  return `${mm}m ${ss}s`;
+  const [uh, um, us] = UNITS[l];
+  if (h > 0) return `${hh}${uh} ${mm}${um}`;
+  return `${mm}${um} ${ss}${us}`;
 }
 
 export function PrayerCountdown({ locale }: { locale: Locale }) {

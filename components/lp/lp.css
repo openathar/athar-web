@@ -37,6 +37,16 @@ html[lang="ar"] .lp-eyebrow { text-transform: none; letter-spacing: 0; font-size
 .lp-pills a { padding: 0.25rem 0.7rem; border-radius: 999px; }
 .lp-pills a[aria-current], .lp-pills a:hover { color: var(--lp-ink); }
 .lp-pills a[aria-current] { background: var(--lp-accent); color: var(--lp-on-accent); }
+/* Schmal: statt der Reihe aus fünf Kürzeln ein Menü (lang-menu.tsx). */
+.lp-lang { display: none; position: relative; }
+.lp-lang summary { display: flex; align-items: center; gap: 0.35rem; min-height: 2rem; padding: 0.25rem 0.7rem; border: 1px solid var(--lp-rule); border-radius: 999px; font-family: var(--font-mono); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--lp-ink); cursor: pointer; list-style: none; }
+.lp-lang summary::-webkit-details-marker { display: none; }
+.lp-lang[open] summary svg { transform: rotate(180deg); }
+.lp-lang ul { position: absolute; z-index: 20; inset-block-start: calc(100% + 0.5rem); inset-inline-end: 0; min-width: 9.5rem; margin: 0; padding: 0.35rem; list-style: none; border: 1px solid var(--lp-rule); border-radius: 1rem; background: var(--lp-bg); }
+.lp-lang li a { display: block; padding: 0.6rem 0.85rem; border-radius: 0.7rem; color: var(--lp-mute); text-align: start; }
+.lp-lang li a:hover { color: var(--lp-ink); }
+.lp-lang li a[aria-current] { background: var(--lp-accent); color: var(--lp-on-accent); }
+@media (max-width: 860px) { .lp-pills { display: none; } .lp-lang { display: block; } }
 .lp-variants { display: flex; gap: 0.9rem; }
 .lp-variants a { padding-block: 0.25rem; border-bottom: 1px solid transparent; }
 .lp-variants a[aria-current] { color: var(--lp-ink); border-color: var(--lp-accent); }
@@ -153,7 +163,6 @@ html .lp .brand-logo { background-color: var(--lp-accent); }
   .lp-logo .brand-logo { height: 3.25rem; }
   .lp-header-nav { gap: 0.6rem; }
   .lp-variants { gap: 0.5rem; }
-  .lp-pills a { padding: 0.25rem 0.5rem; }
 }
 
 /* ---------- V2: Baum unter dem Mond ---------- */
@@ -379,7 +388,7 @@ html[lang=ar] .lp-blog-item p { line-height: 2; }
 .lp-nav-cta:hover, .lp-nav-cta[aria-current="page"] { background: var(--lp-accent); color: var(--lp-on-accent) !important; }
 .lp-nav-cta svg { flex: none; }
 .lp-nav-cta .lp-short { display: none; }
-@media (max-width: 560px) { .lp-nav-cta .lp-long, .lp-nav-cta svg { display: none; } .lp-nav-cta .lp-short { display: inline; } .lp-nav-cta { padding: 0.3rem 0.75rem; } }
+@media (max-width: 640px) { .lp-nav-cta .lp-long, .lp-nav-cta svg { display: none; } .lp-nav-cta .lp-short { display: inline; } .lp-nav-cta { padding: 0.3rem 0.75rem; } }
 /* Sehr schmal: "Entwickler" steht ohnehin in der Fußzeile — Platz für App-Knopf und Sprachwahl. */
 @media (max-width: 430px) { .lp-header-nav .lp-nav-link { display: none; } }
 
@@ -444,7 +453,7 @@ html[lang="ar"] .lp-app-points li { line-height: 1.95; }
 html[lang="ar"] .lp-app-closing .title-l { max-width: 22ch; }
 .lp-app-closing-cta { display: flex; flex-direction: column; align-items: flex-start; gap: 2rem; }
 @media (prefers-reduced-motion: reduce) { .lp-app-arrow { transition: none; } }
-@media (max-width: 420px) { .lp-logo .brand-logo { height: 2.6rem; } .lp-header-nav { gap: 0.5rem; } .lp-pills a { padding: 0.25rem 0.4rem; } }
+@media (max-width: 420px) { .lp-logo .brand-logo { height: 2.6rem; } .lp-header-nav { gap: 0.5rem; } }
 
 /* ---------- Store-QR-Codes ---------- */
 .lp-qr-row { display: flex; flex-wrap: wrap; gap: 1.5rem; }

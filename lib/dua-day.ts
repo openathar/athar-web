@@ -27,6 +27,8 @@ const SLEEP_OCCASION: Record<Locale, string> = {
   en: 'On going to bed — he ﷺ cupped his hands, blew into them, recited these and wiped his body with them, three times',
   de: 'Beim Zubettgehen — er ﷺ legte die Hände zusammen, blies hinein, las dies und strich damit über seinen Körper, dreimal',
   ar: 'إذا أوى إلى فراشه — جمع كفيه ثم نفث فيهما فقرأ فيهما ثم يمسح بهما ما استطاع من جسده، ثلاث مرات',
+  pl: 'Przed snem — złożył ﷺ dłonie, dmuchnął w nie, wyrecytował to i przetarł nimi ciało, trzy razy',
+  tr: 'Yatağa girerken — ﷺ ellerini birleştirip içlerine üfledi, bunları okudu ve bedenini onlarla sıvadı, üç kez',
 };
 const SLEEP_QULS: Dhikr[] = QULS.map((q) =>
   q.kind === 'quran'

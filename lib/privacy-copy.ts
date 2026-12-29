@@ -12,6 +12,8 @@ import type { Locale } from "~/lib/i18n";
  *
  * Arabisch: von Ahmad gelesen und freigegeben am 2026-11-17 (docs/arabic-review.md);
  * die Sätze zur Ramadan-Seite (2026-12-16) sind noch Entwurf und brauchen seine Freigabe.
+ * Polnisch und Türkisch: noch ohne muttersprachliche Prüfung. Polnisch nennt als einzige
+ * Sprache eine zweite Übersetzungsquelle (Buczacki 1858, Wikisource statt QuranEnc).
  */
 
 export type PrivacyCopy = {
@@ -211,6 +213,134 @@ export const privacyCopy: Record<Locale, PrivacyCopy> = {
         p: [
           "يحق لك أن تسأل عمّا نحتفظ به عنك، وأن تطلب تصحيحه أو حذفه (مثل مفتاح API أنشأتَه)، وأن تشتكي إلى سلطة حماية البيانات. وبما أننا لا نحتفظ بحسابات فغالبًا لا يوجد شيء مرتبط بك — لكن اسأل وسنتحقق.",
           "المسؤول: أحمد الزعبي (مشروع openathar). للتواصل: افتح بلاغًا (issue) على github.com/openathar.",
+        ],
+      },
+    ],
+  },
+  pl: {
+    title: "Prywatność",
+    metaDescription:
+      "Co Athar robi z twoimi danymi, a czego nie robi: bez kont, bez reklam, bez śledzenia – na stronie, w aplikacji i w API.",
+    updated: "Ostatnia aktualizacja: 16 grudnia 2026",
+    intro:
+      "Athar powstaje jako sadaka dżarija: za darmo, bez reklam, bez kont i bez śledzenia. Ta strona wyjaśnia dokładnie, co to oznacza w praktyce – dla strony internetowej, aplikacji i publicznego API.",
+    sections: [
+      {
+        id: "short",
+        h: "W skrócie",
+        p: [
+          "Nie wyświetlamy reklam i nie używamy narzędzi analitycznych ani śledzących. Nie ma kont ani rejestracji. Czasy modlitw, kierunek kibli, kalendarz hidżry i księżyc są obliczane na twoim urządzeniu. Twoja lokalizacja nigdy nie jest do nas wysyłana – chyba że samodzielnie zasubskrybujesz kalendarz dla swojego miejsca.",
+        ],
+      },
+      {
+        id: "website",
+        h: "Strona internetowa (openathar.org)",
+        p: [
+          "Żadnych plików cookie, analityki, reklam, wtyczek mediów społecznościowych ani skryptów podmiotów trzecich. Czcionki i obrazy pochodzą z naszego własnego serwera – twoja przeglądarka nie łączy się z Google ani z żadnym innym dostawcą czcionek lub obrazów.",
+          "Wybór jasnego lub ciemnego wyglądu jest zapisywany w twojej przeglądarce (pamięć lokalna, klucz „athar-theme”). Pozostaje na twoim urządzeniu i nigdy nie jest do nas wysyłany.",
+          "Jeśli pozwolisz przeglądarce udostępnić lokalizację (na potrzeby odliczania lub opcji „Użyj mojej lokalizacji”), jest ona używana w przeglądarce do obliczenia czasów modlitw. Nie jest przesyłana.",
+          "Na stronie o ramadanie wyszukiwarka miast wysyła do api.openathar.org tylko wpisany przez ciebie tekst, aby znaleźć miejsce. Jeśli zasubskrybujesz tam kalendarz ramadanu, twoja aplikacja kalendarza pobiera go z api.openathar.org; jego adres zawiera miejsce zaokrąglone do około jednego kilometra, metodę obliczeń i język. Niczego przy tym nie zapisujemy.",
+          "Wersety Koranu i ich przekłady są przechowywane na naszym własnym serwerze (tekst arabski: Tanzil Project, tanzil.net; przekład polski: Jan Murza Tarak Buczacki, 1858, pl.wikisource.org; pozostałe przekłady: QuranEnc.com) – ani twoja przeglądarka, ani nasz serwer nie łączą się z inną usługą, aby je wyświetlić. Linki do tanzil.net, QuranEnc.com, GitHuba i innych stron prowadzą poza tę stronę – tam obowiązują ich własne zasady prywatności.",
+        ],
+      },
+      {
+        id: "app",
+        h: "Aplikacja mobilna",
+        p: [
+          "Wszystkie obliczenia odbywają się na twoim telefonie. Twoja lokalizacja zostaje na telefonie. Alarmy adhanu to powiadomienia lokalne – bez usługi push, bez konta.",
+          "Jedyne, co aplikacja kiedykolwiek wysyła przez sieć, to tekst wpisany w wyszukiwarkę miast; trafia on do api.openathar.org, aby znaleźć miejsce. Aplikacja nie wysyła twoich współrzędnych. Nie zawiera żadnego komponentu do analityki, raportowania awarii ani reklam.",
+          "Twoje ustawienia (metoda obliczeń, język, wygląd, przełączniki alarmów, ostatnie miasta) są zapisywane tylko na twoim urządzeniu.",
+          "Uprawnienia: lokalizacja podczas używania aplikacji (aby obliczać czasy dla miejsca, w którym jesteś; zamiast tego możesz wybrać miasto), powiadomienia (dla alarmów adhanu), a na Androidzie także dokładne alarmy (aby alarm zadzwonił co do minuty).",
+        ],
+      },
+      {
+        id: "api",
+        h: "Publiczne API (api.openathar.org)",
+        p: [
+          "To, co wysyłasz (współrzędne, daty, wyszukiwany tekst), służy do udzielenia odpowiedzi na twoje zapytanie. Nie tworzymy na tej podstawie profili użytkowników.",
+          "Aby egzekwować limit zapytań, liczymy je dla każdego adresu IP albo dla klucza API, jeśli go wysyłasz, w oknie jednej minuty, w pamięci tymczasowej.",
+          "Klucz API to losowa wartość oraz opcjonalna etykieta, którą wybierasz (do 64 znaków), czas utworzenia i licznik zapytań. Bez imienia i nazwiska, bez adresu e-mail. Klucze przechowujemy do chwili, gdy poprosisz nas o ich usunięcie.",
+        ],
+      },
+      {
+        id: "logs",
+        h: "Logi techniczne",
+        p: [
+          "Jak w przypadku każdej usługi internetowej, Cloudflare, przez które przechodzi ruch do strony i API, przetwarza dane techniczne, takie jak twój adres IP, żądany adres i czas, aby dostarczać strony i chronić przed nadużyciami.",
+          "W przypadku strony internetowej nasz własny serwer prowadzi dziennik dostępu: czas, żądany adres i status odpowiedzi. Nie zawiera on twojego adresu IP, ponieważ zapytania docierają do naszego serwera przez Cloudflare. Wpisy są usuwane po 30 dniach. Używamy ich wyłącznie do działania i zabezpieczenia strony – nie do analityki, reklam ani profilowania.",
+          "API (api.openathar.org), z którego aplikacja korzysta przy wyszukiwaniu miast, w ogóle nie prowadzi dziennika dostępu: to, czego szukasz, służy tylko do udzielenia odpowiedzi na zapytanie i nie jest zapisywane.",
+        ],
+      },
+      {
+        id: "rights",
+        h: "Twoje prawa i kontakt",
+        p: [
+          "Możesz zapytać, jakie dane o tobie przechowujemy, zażądać ich sprostowania lub usunięcia (na przykład utworzonego przez ciebie klucza API) oraz wnieść skargę do organu ochrony danych. Ponieważ nie prowadzimy kont, zwykle nie ma nic, co byłoby z tobą powiązane – ale zapytaj, a sprawdzimy.",
+          "Administrator danych: Ahmad Al Zoubi (projekt openathar). Kontakt: otwórz zgłoszenie (issue) na github.com/openathar.",
+        ],
+      },
+    ],
+  },
+  tr: {
+    title: "Gizlilik",
+    metaDescription:
+      "Athar verilerinle ne yapar, ne yapmaz: sitede, uygulamada ve API’de hesap yok, reklam yok, takip yok.",
+    updated: "Son güncelleme: 16 Aralık 2026",
+    intro:
+      "Athar bir sadaka-i cariye olarak yapıldı: ücretsiz, reklamsız, hesapsız ve takipsiz. Bu sayfa, bunun site, uygulama ve herkese açık API için uygulamada tam olarak ne anlama geldiğini anlatır.",
+    sections: [
+      {
+        id: "short",
+        h: "Kısaca",
+        p: [
+          "Reklam, analiz ya da takip aracı kullanmıyoruz. Hesap yok, kayıt yok. Namaz vakitleri, kıble, hicri takvim ve ay kendi cihazında hesaplanır. Konumun bize hiçbir zaman gönderilmez — konumun için bir takvime kendin abone olmadığın sürece.",
+        ],
+      },
+      {
+        id: "website",
+        h: "Web sitesi (openathar.org)",
+        p: [
+          "Çerez, analiz, reklam, sosyal medya eklentisi ve üçüncü taraf betiği yok. Yazı tipleri ve görseller kendi sunucumuzdan gelir — tarayıcın Google’a ya da başka bir yazı tipi veya görsel sağlayıcısına bağlanmaz.",
+          "Açık/koyu görünüm tercihin tarayıcında saklanır (yerel depolama, anahtar: “athar-theme”). Cihazında kalır ve bize hiçbir zaman gönderilmez.",
+          "Tarayıcının konumunu paylaşmasına izin verirsen (geri sayım ya da “Konumumu kullan” için), konumun namaz vakitlerini hesaplamak üzere tarayıcının içinde kullanılır. İletilmez.",
+          "Ramazan sayfasındaki şehir araması, yeri bulmak için api.openathar.org adresine yalnızca yazdığın metni gönderir. Orada Ramazan takvimine abone olursan takvim uygulaman onu api.openathar.org adresinden alır; takvimin adresinde yaklaşık bir kilometreye yuvarlanmış yer bilgisi, hesaplama yöntemi ve dil bulunur. Bunun için hiçbir şey saklanmaz.",
+          "Kur’an ayetleri ve mealleri kendi sunucumuzda saklanır (Arapça metin: Tanzil Project, tanzil.net; mealler: QuranEnc.com) — bunları göstermek için ne tarayıcın ne de sunucumuz başka bir hizmete bağlanır. tanzil.net, QuranEnc.com, GitHub ve diğer sitelere giden bağlantılar seni bu sitenin dışına çıkarır — orada o sitelerin kendi gizlilik kuralları geçerlidir.",
+        ],
+      },
+      {
+        id: "app",
+        h: "Mobil uygulama",
+        p: [
+          "Bütün hesaplar telefonunda yapılır. Konumun telefonda kalır. Ezan alarmları yerel bildirimlerdir — push servisi yok, hesap yok.",
+          "Uygulamanın ağ üzerinden gönderdiği tek şey, bir yeri bulmak için şehir aramasına yazdığın metindir; bu metin api.openathar.org adresine gider. Koordinatlarını göndermez. Uygulamada analiz, çökme raporu ya da reklam bileşeni yoktur.",
+          "Ayarların (hesaplama yöntemi, dil, görünüm, alarm düğmeleri, son şehirler) yalnızca cihazında saklanır.",
+          "İzinler: uygulama kullanılırken konum (bulunduğun yere göre hesaplamak için; bunun yerine bir şehir seçebilirsin), bildirimler (ezan alarmları için) ve Android’de tam zamanlı alarmlar (alarmın dakikasında çalması için).",
+        ],
+      },
+      {
+        id: "api",
+        h: "Herkese açık API (api.openathar.org)",
+        p: [
+          "Gönderdiklerin (koordinatlar, tarihler, arama metni) isteğini yanıtlamak için kullanılır. Bunlardan kullanıcı profili oluşturmayız.",
+          "İstek sınırını uygulamak için istekleri IP adresi başına ya da gönderiyorsan API anahtarı başına, geçici bir depoda tutulan bir dakikalık bir pencerede sayarız.",
+          "API anahtarı; rastgele bir değer, senin seçtiğin isteğe bağlı bir etiket (en fazla 64 karakter), oluşturulma zamanı ve bir istek sayacından oluşur. İsim yok, e-posta adresi yok. Anahtarlar, sen silinmesini isteyene kadar saklanır.",
+        ],
+      },
+      {
+        id: "logs",
+        h: "Teknik kayıtlar",
+        p: [
+          "Her web hizmetinde olduğu gibi, sitenin ve API’nin önünde duran Cloudflare, sayfaları iletmek ve kötüye kullanıma karşı korumak için IP adresin, istenen adres ve saat gibi teknik verileri işler.",
+          "Web sitesi için kendi sunucumuz bir erişim kaydı tutar: saat, istenen adres ve yanıt durumu. İstekler sunucumuza Cloudflare üzerinden ulaştığı için bu kayıtta IP adresin yer almaz. Kayıtlar 30 gün sonra silinir. Onları yalnızca siteyi çalıştırmak ve güvenliğini sağlamak için kullanırız — analiz, reklam ya da profil çıkarma için değil.",
+          "Uygulamanın şehir araması için kullandığı API (api.openathar.org) hiçbir erişim kaydı tutmaz: aradığın şey yalnızca isteği yanıtlamak için kullanılır ve saklanmaz.",
+        ],
+      },
+      {
+        id: "rights",
+        h: "Hakların ve iletişim",
+        p: [
+          "Hakkında ne sakladığımızı sorabilir, bunların düzeltilmesini ya da silinmesini isteyebilir (örneğin oluşturduğun bir API anahtarının) ve bir veri koruma kurumuna şikâyette bulunabilirsin. Hesap tutmadığımız için genellikle sana bağlı bir kayıt yoktur — yine de sor, kontrol ederiz.",
+          "Veri sorumlusu: Ahmad Al Zoubi (openathar projesi). İletişim: github.com/openathar adresinde bir issue aç.",
         ],
       },
     ],

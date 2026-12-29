@@ -22,8 +22,8 @@ export type Dua = {
   /** How often to say it, where the hadith says so. */
   count?: number;
   /** No Arabic: the Arabic page shows the du’a itself. */
-  meaning: { en: string; de: string };
-  occasion: { en: string; de: string; ar: string };
+  meaning: { en: string; de: string; pl: string; tr: string };
+  occasion: { en: string; de: string; ar: string; pl: string; tr: string };
 };
 
 export const DUAS: Record<string, Dua> = {
@@ -35,12 +35,16 @@ export const DUAS: Record<string, Dua> = {
     "grade": "Sahih",
     "meaning": {
       "en": "All praise is for Allah, who gave us life after He had caused us to die, and to Him is the rising.",
-      "de": "Alles Lob gebührt Allah, der uns wieder belebt hat, nachdem Er uns sterben ließ, und zu Ihm ist die Auferstehung."
+      "de": "Alles Lob gebührt Allah, der uns wieder belebt hat, nachdem Er uns sterben ließ, und zu Ihm ist die Auferstehung.",
+      "pl": "Wszelka chwała należy do Allaha, który przywrócił nam życie, gdy dał nam umrzeć, i do Niego jest zmartwychwstanie.",
+      "tr": "Bizi öldürdükten sonra dirilten Allah’a hamdolsun; diriliş O’nadır."
     },
     "occasion": {
       "en": "On waking up",
       "de": "Beim Aufwachen",
-      "ar": "عند الاستيقاظ"
+      "ar": "عند الاستيقاظ",
+      "pl": "Po przebudzeniu",
+      "tr": "Uyanınca"
     }
   },
   "afterFajr": {
@@ -51,12 +55,16 @@ export const DUAS: Record<string, Dua> = {
     "grade": "Sahih",
     "meaning": {
       "en": "O Allah, I ask You for knowledge that benefits, provision that is good, and deeds that are accepted.",
-      "de": "O Allah, ich bitte Dich um nützliches Wissen, gute Versorgung und Taten, die angenommen werden."
+      "de": "O Allah, ich bitte Dich um nützliches Wissen, gute Versorgung und Taten, die angenommen werden.",
+      "pl": "Allahu, proszę Cię o wiedzę pożyteczną, dobre utrzymanie i uczynki, które zostaną przyjęte.",
+      "tr": "Allah’ım, Senden faydalı ilim, temiz rızık ve kabul olunmuş amel isterim."
     },
     "occasion": {
       "en": "After the Fajr prayer",
       "de": "Nach dem Fadschr-Gebet",
-      "ar": "بعد السلام من صلاة الصبح"
+      "ar": "بعد السلام من صلاة الصبح",
+      "pl": "Po modlitwie Fadżr",
+      "tr": "Sabah namazından sonra"
     }
   },
   "morning": {
@@ -67,12 +75,16 @@ export const DUAS: Record<string, Dua> = {
     "grade": "Sahih",
     "meaning": {
       "en": "O Allah, by You we reach the morning and by You the evening, by You we live and by You we die, and to You is the return.",
-      "de": "O Allah, durch Dich erreichen wir den Morgen und durch Dich den Abend, durch Dich leben wir und durch Dich sterben wir, und zu Dir ist die Heimkehr."
+      "de": "O Allah, durch Dich erreichen wir den Morgen und durch Dich den Abend, durch Dich leben wir und durch Dich sterben wir, und zu Dir ist die Heimkehr.",
+      "pl": "Allahu, dzięki Tobie nastaje nasz poranek i dzięki Tobie wieczór, dzięki Tobie żyjemy i dzięki Tobie umieramy, i do Ciebie jest powrót.",
+      "tr": "Allah’ım, Seninle sabaha, Seninle akşama ereriz; Seninle yaşar, Seninle ölürüz; dönüş Sanadır."
     },
     "occasion": {
       "en": "In the morning",
       "de": "Am Morgen",
-      "ar": "في الصباح"
+      "ar": "في الصباح",
+      "pl": "Rano",
+      "tr": "Sabah"
     }
   },
   "bismillah": {
@@ -84,12 +96,16 @@ export const DUAS: Record<string, Dua> = {
     "count": 3,
     "meaning": {
       "en": "In the name of Allah, with whose name nothing on earth or in the heavens can cause harm, and He is the All-Hearing, the All-Knowing.",
-      "de": "Im Namen Allahs, mit dessen Namen nichts auf der Erde und nichts im Himmel schaden kann; und Er ist der Allhörende, der Allwissende."
+      "de": "Im Namen Allahs, mit dessen Namen nichts auf der Erde und nichts im Himmel schaden kann; und Er ist der Allhörende, der Allwissende.",
+      "pl": "W imię Allaha, z którego imieniem nic na ziemi ani w niebie nie może zaszkodzić; On jest Wszystkosłyszący, Wszechwiedzący.",
+      "tr": "Adıyla yerde ve gökte hiçbir şeyin zarar veremediği Allah’ın adıyla. O işitendir, bilendir."
     },
     "occasion": {
       "en": "Morning and evening, three times",
       "de": "Morgens und abends, dreimal",
-      "ar": "صباحًا ومساءً، ثلاث مرات"
+      "ar": "صباحًا ومساءً، ثلاث مرات",
+      "pl": "Rano i wieczorem, trzy razy",
+      "tr": "Sabah ve akşam, üç kez"
     }
   },
   "worry": {
@@ -100,12 +116,16 @@ export const DUAS: Record<string, Dua> = {
     "grade": "Sahih",
     "meaning": {
       "en": "O Allah, I seek refuge in You from worry and grief, from helplessness and laziness, from miserliness and cowardice, from the burden of debt and from being overpowered by people.",
-      "de": "O Allah, ich suche Zuflucht bei Dir vor Sorge und Kummer, vor Unvermögen und Trägheit, vor Geiz und Feigheit, vor der Last der Schulden und davor, von Menschen überwältigt zu werden."
+      "de": "O Allah, ich suche Zuflucht bei Dir vor Sorge und Kummer, vor Unvermögen und Trägheit, vor Geiz und Feigheit, vor der Last der Schulden und davor, von Menschen überwältigt zu werden.",
+      "pl": "Allahu, szukam u Ciebie schronienia przed troską i smutkiem, niemocą i lenistwem, skąpstwem i tchórzostwem, ciężarem długów i przemocą ludzi.",
+      "tr": "Allah’ım, kaygıdan ve hüzünden, acizlikten ve tembellikten, cimrilikten ve korkaklıktan, borç yükünden ve insanların baskısından Sana sığınırım."
     },
     "occasion": {
       "en": "He ﷺ said it often",
       "de": "Er ﷺ sagte es oft",
-      "ar": "كان ﷺ يكثر من قوله"
+      "ar": "كان ﷺ يكثر من قوله",
+      "pl": "Często je powtarzał ﷺ",
+      "tr": "Sık sık söylerdi ﷺ"
     }
   },
   "hasana": {
@@ -116,12 +136,16 @@ export const DUAS: Record<string, Dua> = {
     "grade": "Sahih",
     "meaning": {
       "en": "Our Lord, give us good in this world and good in the Hereafter, and protect us from the punishment of the Fire.",
-      "de": "Unser Herr, gib uns im Diesseits Gutes und im Jenseits Gutes und bewahre uns vor der Strafe des Feuers."
+      "de": "Unser Herr, gib uns im Diesseits Gutes und im Jenseits Gutes und bewahre uns vor der Strafe des Feuers.",
+      "pl": "Panie nasz, daj nam dobro na tym świecie i dobro w życiu ostatecznym i uchroń nas od kary Ognia.",
+      "tr": "Rabbimiz, bize dünyada da iyilik ver, ahirette de iyilik ver ve bizi ateş azabından koru."
     },
     "occasion": {
       "en": "His ﷺ most frequent du’a",
       "de": "Sein ﷺ häufigstes Du’a",
-      "ar": "أكثر دعاء النبي ﷺ"
+      "ar": "أكثر دعاء النبي ﷺ",
+      "pl": "Jego ﷺ najczęstsza du’a",
+      "tr": "En çok yaptığı dua ﷺ"
     }
   },
   "dhikr": {
@@ -132,12 +156,16 @@ export const DUAS: Record<string, Dua> = {
     "grade": "Sahih",
     "meaning": {
       "en": "O Allah, help me to remember You, to thank You, and to worship You well.",
-      "de": "O Allah, hilf mir, Deiner zu gedenken, Dir zu danken und Dir auf schöne Weise zu dienen."
+      "de": "O Allah, hilf mir, Deiner zu gedenken, Dir zu danken und Dir auf schöne Weise zu dienen.",
+      "pl": "Allahu, pomóż mi wspominać Cię, dziękować Ci i pięknie Cię czcić.",
+      "tr": "Allah’ım, Seni anmam, Sana şükretmem ve Sana güzelce kulluk etmem için bana yardım et."
     },
     "occasion": {
       "en": "At the end of every prayer",
       "de": "Am Ende jedes Gebets",
-      "ar": "في دبر كل صلاة"
+      "ar": "في دبر كل صلاة",
+      "pl": "Na końcu każdej modlitwy",
+      "tr": "Her namazın sonunda"
     }
   },
   "heart": {
@@ -148,12 +176,16 @@ export const DUAS: Record<string, Dua> = {
     "grade": "Sahih",
     "meaning": {
       "en": "O Turner of hearts, keep my heart firm upon Your religion.",
-      "de": "O Du, der die Herzen wendet, festige mein Herz in Deiner Religion."
+      "de": "O Du, der die Herzen wendet, festige mein Herz in Deiner Religion.",
+      "pl": "O Ty, który odmieniasz serca, utwierdź moje serce w Twojej religii.",
+      "tr": "Ey kalpleri evirip çeviren, kalbimi dinin üzere sabit kıl."
     },
     "occasion": {
       "en": "He ﷺ said it often",
       "de": "Er ﷺ sagte es oft",
-      "ar": "كان ﷺ يكثر أن يقوله"
+      "ar": "كان ﷺ يكثر أن يقوله",
+      "pl": "Często je powtarzał ﷺ",
+      "tr": "Sık sık söylerdi ﷺ"
     }
   },
   "evening": {
@@ -164,12 +196,16 @@ export const DUAS: Record<string, Dua> = {
     "grade": "Sahih",
     "meaning": {
       "en": "We have reached the evening and the dominion belongs to Allah. Praise is for Allah. There is no god but Allah alone, without partner.",
-      "de": "Wir haben den Abend erreicht, und die Herrschaft gehört Allah. Das Lob gebührt Allah. Es gibt keinen Gott außer Allah allein, ohne Teilhaber."
+      "de": "Wir haben den Abend erreicht, und die Herrschaft gehört Allah. Das Lob gebührt Allah. Es gibt keinen Gott außer Allah allein, ohne Teilhaber.",
+      "pl": "Nastał nasz wieczór, a władza należy do Allaha. Chwała Allahowi. Nie ma boga poza Allahem, Jedynym, bez współtowarzysza.",
+      "tr": "Akşama erdik, mülk de Allah’ındır. Hamd Allah’adır. Allah’tan başka ilah yoktur; O tektir, ortağı yoktur."
     },
     "occasion": {
       "en": "In the evening",
       "de": "Am Abend",
-      "ar": "في المساء"
+      "ar": "في المساء",
+      "pl": "Wieczorem",
+      "tr": "Akşam"
     }
   },
   "eveningBi": {
@@ -180,12 +216,16 @@ export const DUAS: Record<string, Dua> = {
     "grade": "Sahih",
     "meaning": {
       "en": "O Allah, by You we reach the evening and by You the morning, by You we live and by You we die, and to You is the rising.",
-      "de": "O Allah, durch Dich erreichen wir den Abend und durch Dich den Morgen, durch Dich leben wir und durch Dich sterben wir, und zu Dir ist die Auferstehung."
+      "de": "O Allah, durch Dich erreichen wir den Abend und durch Dich den Morgen, durch Dich leben wir und durch Dich sterben wir, und zu Dir ist die Auferstehung.",
+      "pl": "Allahu, dzięki Tobie nastaje nasz wieczór i dzięki Tobie poranek, dzięki Tobie żyjemy i dzięki Tobie umieramy, i do Ciebie jest zmartwychwstanie.",
+      "tr": "Allah’ım, Seninle akşama, Seninle sabaha ereriz; Seninle yaşar, Seninle ölürüz; diriliş Sanadır."
     },
     "occasion": {
       "en": "In the evening",
       "de": "Am Abend",
-      "ar": "في المساء"
+      "ar": "في المساء",
+      "pl": "Wieczorem",
+      "tr": "Akşam"
     }
   },
   "sayyid": {
@@ -196,12 +236,16 @@ export const DUAS: Record<string, Dua> = {
     "grade": "Sahih",
     "meaning": {
       "en": "O Allah, You are my Lord; there is no god but You. You created me and I am Your servant, and I keep to Your covenant and promise as far as I am able. I seek refuge in You from the evil of what I have done. I acknowledge Your favour upon me and I acknowledge my sin, so forgive me, for none forgives sins but You.",
-      "de": "O Allah, Du bist mein Herr, es gibt keinen Gott außer Dir. Du hast mich erschaffen, und ich bin Dein Diener. Ich halte an Deinem Bund und Versprechen fest, so gut ich kann. Ich suche Zuflucht bei Dir vor dem Übel dessen, was ich getan habe. Ich bekenne Deine Gnade an mir und bekenne meine Sünde. So vergib mir, denn niemand vergibt die Sünden außer Dir."
+      "de": "O Allah, Du bist mein Herr, es gibt keinen Gott außer Dir. Du hast mich erschaffen, und ich bin Dein Diener. Ich halte an Deinem Bund und Versprechen fest, so gut ich kann. Ich suche Zuflucht bei Dir vor dem Übel dessen, was ich getan habe. Ich bekenne Deine Gnade an mir und bekenne meine Sünde. So vergib mir, denn niemand vergibt die Sünden außer Dir.",
+      "pl": "Allahu, Ty jesteś moim Panem, nie ma boga poza Tobą. Stworzyłeś mnie, a ja jestem Twoim sługą. Trwam przy Twoim przymierzu i obietnicy, na ile potrafię. Szukam u Ciebie schronienia przed złem tego, co uczyniłem. Wyznaję Twoją łaskę wobec mnie i wyznaję mój grzech, więc przebacz mi, bo nikt nie przebacza grzechów poza Tobą.",
+      "tr": "Allah’ım, Sen benim Rabbimsin; Senden başka ilah yoktur. Beni Sen yarattın, ben Senin kulunum. Gücüm yettiğince Sana verdiğim ahit ve söz üzereyim. Yaptıklarımın şerrinden Sana sığınırım. Bana olan nimetini ikrar eder, günahımı itiraf ederim. Beni bağışla; çünkü günahları Senden başka bağışlayan yoktur."
     },
     "occasion": {
       "en": "Morning and evening — the master of seeking forgiveness",
       "de": "Morgens und abends — das Beste der Vergebungsbitten",
-      "ar": "صباحًا ومساءً — سيد الاستغفار"
+      "ar": "صباحًا ومساءً — سيد الاستغفار",
+      "pl": "Rano i wieczorem — najlepsza z próśb o przebaczenie",
+      "tr": "Sabah ve akşam — Seyyidü’l-istiğfar"
     }
   },
   "words": {
@@ -212,12 +256,16 @@ export const DUAS: Record<string, Dua> = {
     "grade": "Sahih",
     "meaning": {
       "en": "I seek refuge in the perfect words of Allah from the evil of what He has created.",
-      "de": "Ich suche Zuflucht bei den vollkommenen Worten Allahs vor dem Übel dessen, was Er erschaffen hat."
+      "de": "Ich suche Zuflucht bei den vollkommenen Worten Allahs vor dem Übel dessen, was Er erschaffen hat.",
+      "pl": "Szukam schronienia w doskonałych słowach Allaha przed złem tego, co stworzył.",
+      "tr": "Yarattıklarının şerrinden Allah’ın eksiksiz kelimelerine sığınırım."
     },
     "occasion": {
       "en": "In the evening, and when stopping at a place",
       "de": "Am Abend und wenn man irgendwo Halt macht",
-      "ar": "في المساء وإذا نزل منزلًا"
+      "ar": "في المساء وإذا نزل منزلًا",
+      "pl": "Wieczorem i gdy zatrzymujesz się w jakimś miejscu",
+      "tr": "Akşam ve bir yere konaklayınca"
     }
   },
   "huda": {
@@ -228,12 +276,16 @@ export const DUAS: Record<string, Dua> = {
     "grade": "Sahih",
     "meaning": {
       "en": "O Allah, I ask You for guidance, piety, chastity and freedom from need.",
-      "de": "O Allah, ich bitte Dich um Rechtleitung, Gottesfurcht, Keuschheit und Unabhängigkeit."
+      "de": "O Allah, ich bitte Dich um Rechtleitung, Gottesfurcht, Keuschheit und Unabhängigkeit.",
+      "pl": "Allahu, proszę Cię o prowadzenie, bogobojność, czystość i niezależność.",
+      "tr": "Allah’ım, Senden hidayet, takva, iffet ve gönül zenginliği isterim."
     },
     "occasion": {
       "en": "One of his ﷺ du’as",
       "de": "Eines seiner ﷺ Bittgebete",
-      "ar": "من دعاء النبي ﷺ"
+      "ar": "من دعاء النبي ﷺ",
+      "pl": "Jedna z jego ﷺ du’a",
+      "tr": "Dualarından biri ﷺ"
     }
   },
   "afiyaDA": {
@@ -244,12 +296,16 @@ export const DUAS: Record<string, Dua> = {
     "grade": "Sahih",
     "meaning": {
       "en": "O Allah, I ask You for well-being in this world and the Hereafter.",
-      "de": "O Allah, ich bitte Dich um Wohlergehen im Diesseits und im Jenseits."
+      "de": "O Allah, ich bitte Dich um Wohlergehen im Diesseits und im Jenseits.",
+      "pl": "Allahu, proszę Cię o dobrostan na tym świecie i w życiu ostatecznym.",
+      "tr": "Allah’ım, Senden dünyada ve ahirette afiyet isterim."
     },
     "occasion": {
       "en": "Morning and evening — he ﷺ never left it",
       "de": "Morgens und abends — er ﷺ ließ es nie aus",
-      "ar": "صباحًا ومساءً — لم يكن ﷺ يدعه"
+      "ar": "صباحًا ومساءً — لم يكن ﷺ يدعه",
+      "pl": "Rano i wieczorem — nigdy jej nie pomijał ﷺ",
+      "tr": "Sabah ve akşam — hiç bırakmazdı ﷺ"
     }
   },
   "sleep": {
@@ -260,12 +316,16 @@ export const DUAS: Record<string, Dua> = {
     "grade": "Sahih",
     "meaning": {
       "en": "In Your name I die and I live.",
-      "de": "In Deinem Namen sterbe ich und lebe ich."
+      "de": "In Deinem Namen sterbe ich und lebe ich.",
+      "pl": "W Twoje imię umieram i żyję.",
+      "tr": "Senin adınla ölür, Senin adınla dirilirim."
     },
     "occasion": {
       "en": "Before sleeping",
       "de": "Vor dem Schlafen",
-      "ar": "عند النوم"
+      "ar": "عند النوم",
+      "pl": "Przed snem",
+      "tr": "Uyumadan önce"
     }
   },
   "qini": {
@@ -276,12 +336,16 @@ export const DUAS: Record<string, Dua> = {
     "grade": "Sahih",
     "meaning": {
       "en": "O Allah, protect me from Your punishment on the Day You raise Your servants.",
-      "de": "O Allah, bewahre mich vor Deiner Strafe an dem Tag, an dem Du Deine Diener auferweckst."
+      "de": "O Allah, bewahre mich vor Deiner Strafe an dem Tag, an dem Du Deine Diener auferweckst.",
+      "pl": "Allahu, uchroń mnie od Twojej kary w Dniu, w którym wskrzesisz Swoje sługi.",
+      "tr": "Allah’ım, kullarını dirilttiğin gün beni azabından koru."
     },
     "occasion": {
       "en": "Before sleeping, the right hand under the cheek",
       "de": "Vor dem Schlafen, die rechte Hand unter der Wange",
-      "ar": "عند النوم، واليد اليمنى تحت الخد"
+      "ar": "عند النوم، واليد اليمنى تحت الخد",
+      "pl": "Przed snem, z prawą dłonią pod policzkiem",
+      "tr": "Uyumadan önce, sağ el yanağın altında"
     }
   },
   "afw": {
@@ -292,12 +356,16 @@ export const DUAS: Record<string, Dua> = {
     "grade": "Sahih",
     "meaning": {
       "en": "O Allah, You are pardoning and generous, You love to pardon, so pardon me.",
-      "de": "O Allah, Du bist vergebend und großzügig, Du liebst das Vergeben, so vergib mir."
+      "de": "O Allah, Du bist vergebend und großzügig, Du liebst das Vergeben, so vergib mir.",
+      "pl": "Allahu, Ty jesteś Przebaczający i Szczodry, kochasz przebaczać, więc przebacz mi.",
+      "tr": "Allah’ım, Sen affedicisin, kerimsin, affetmeyi seversin; beni affet."
     },
     "occasion": {
       "en": "The last ten nights of Ramadan — taught for Laylat al-Qadr",
       "de": "Die letzten zehn Nächte des Ramadan — gelehrt für Laylat al-Qadr",
-      "ar": "العشر الأواخر من رمضان — علّمه لليلة القدر"
+      "ar": "العشر الأواخر من رمضان — علّمه لليلة القدر",
+      "pl": "Ostatnie dziesięć nocy ramadanu — nauczana na Lajlat al-Kadr",
+      "tr": "Ramazan’ın son on gecesi — Kadir Gecesi için öğretildi"
     }
   },
   "afterSalah": {
@@ -308,12 +376,16 @@ export const DUAS: Record<string, Dua> = {
     "grade": "Sahih",
     "meaning": {
       "en": "O Allah, You are Peace and from You is peace. Blessed are You, Owner of majesty and honour.",
-      "de": "O Allah, Du bist der Friede, und von Dir kommt der Friede. Gesegnet bist Du, Herr der Majestät und der Ehre."
+      "de": "O Allah, Du bist der Friede, und von Dir kommt der Friede. Gesegnet bist Du, Herr der Majestät und der Ehre.",
+      "pl": "Allahu, Ty jesteś Pokojem i od Ciebie pochodzi pokój. Błogosławiony jesteś, Panie majestatu i czci.",
+      "tr": "Allah’ım, Sen selamsın, selamet Sendendir. Ey celal ve ikram sahibi, Sen yücesin."
     },
     "occasion": {
       "en": "After every prayer, after asking forgiveness three times",
       "de": "Nach jedem Gebet, nachdem man dreimal um Vergebung gebeten hat",
-      "ar": "بعد كل صلاة، بعد الاستغفار ثلاثًا"
+      "ar": "بعد كل صلاة، بعد الاستغفار ثلاثًا",
+      "pl": "Po każdej modlitwie, po trzykrotnej prośbie o przebaczenie",
+      "tr": "Her namazdan sonra, üç kez istiğfardan sonra"
     }
   },
   "subhan100": {
@@ -325,12 +397,16 @@ export const DUAS: Record<string, Dua> = {
     "count": 100,
     "meaning": {
       "en": "Glory be to Allah, and praise be to Him.",
-      "de": "Gepriesen sei Allah, und Lob sei Ihm."
+      "de": "Gepriesen sei Allah, und Lob sei Ihm.",
+      "pl": "Chwała Allahowi i Jemu dzięki.",
+      "tr": "Allah’ı hamd ile tesbih ederim."
     },
     "occasion": {
       "en": "Morning and evening, a hundred times",
       "de": "Morgens und abends, hundertmal",
-      "ar": "حين يصبح وحين يمسي، مائة مرة"
+      "ar": "حين يصبح وحين يمسي، مائة مرة",
+      "pl": "Rano i wieczorem, sto razy",
+      "tr": "Sabah ve akşam, yüz kez"
     }
   },
   "tahlil100": {
@@ -342,12 +418,16 @@ export const DUAS: Record<string, Dua> = {
     "count": 100,
     "meaning": {
       "en": "There is no god but Allah alone, without partner. His is the dominion and His the praise, and He has power over all things.",
-      "de": "Es gibt keinen Gott außer Allah allein, ohne Teilhaber. Ihm gehört die Herrschaft und Ihm das Lob, und Er hat Macht über alle Dinge."
+      "de": "Es gibt keinen Gott außer Allah allein, ohne Teilhaber. Ihm gehört die Herrschaft und Ihm das Lob, und Er hat Macht über alle Dinge.",
+      "pl": "Nie ma boga poza Allahem, Jedynym, bez współtowarzysza. Do Niego należy władza i chwała, i On ma moc nad wszystkim.",
+      "tr": "Allah’tan başka ilah yoktur; O tektir, ortağı yoktur. Mülk O’nundur, hamd O’nadır; O her şeye kadirdir."
     },
     "occasion": {
       "en": "A hundred times in a day",
       "de": "Hundertmal am Tag",
-      "ar": "في يوم مائة مرة"
+      "ar": "في يوم مائة مرة",
+      "pl": "Sto razy dziennie",
+      "tr": "Günde yüz kez"
     }
   },
   "iftar": {
@@ -358,12 +438,16 @@ export const DUAS: Record<string, Dua> = {
     "grade": "Hasan",
     "meaning": {
       "en": "The thirst is gone, the veins are moistened, and the reward is sure, if Allah wills.",
-      "de": "Der Durst ist vergangen, die Adern sind befeuchtet, und der Lohn ist sicher, so Allah will."
+      "de": "Der Durst ist vergangen, die Adern sind befeuchtet, und der Lohn ist sicher, so Allah will.",
+      "pl": "Pragnienie odeszło, żyły zostały nawilżone, a nagroda jest pewna, jeśli Allah zechce.",
+      "tr": "Susuzluk gitti, damarlar ıslandı, inşallah sevap da sabit oldu."
     },
     "occasion": {
       "en": "On breaking the fast",
       "de": "Beim Fastenbrechen",
-      "ar": "عند الإفطار"
+      "ar": "عند الإفطار",
+      "pl": "Przy przerywaniu postu",
+      "tr": "İftar ederken"
     }
   },
   "hilal": {
@@ -374,12 +458,16 @@ export const DUAS: Record<string, Dua> = {
     "grade": "Sahih",
     "meaning": {
       "en": "O Allah, let it rise over us with blessing and faith, with safety and Islam. My Lord and your Lord is Allah.",
-      "de": "O Allah, lass ihn über uns aufgehen mit Segen und Glauben, mit Sicherheit und Islam. Mein Herr und dein Herr ist Allah."
+      "de": "O Allah, lass ihn über uns aufgehen mit Segen und Glauben, mit Sicherheit und Islam. Mein Herr und dein Herr ist Allah.",
+      "pl": "Allahu, spraw, by wzeszedł nad nami z błogosławieństwem i wiarą, z bezpieczeństwem i islamem. Moim Panem i twoim Panem jest Allah.",
+      "tr": "Allah’ım, onu üzerimize bereket ve imanla, esenlik ve İslam ile doğdur. Benim Rabbim de senin Rabbin de Allah’tır."
     },
     "occasion": {
       "en": "On seeing the new crescent",
       "de": "Beim Sehen der Mondsichel",
-      "ar": "عند رؤية الهلال"
+      "ar": "عند رؤية الهلال",
+      "pl": "Na widok nowego półksiężyca",
+      "tr": "Hilali görünce"
     }
   },
   "arafah": {
@@ -390,12 +478,16 @@ export const DUAS: Record<string, Dua> = {
     "grade": "Hasan",
     "meaning": {
       "en": "There is no god but Allah alone, without partner. His is the dominion and His the praise, and He has power over all things.",
-      "de": "Es gibt keinen Gott außer Allah allein, ohne Teilhaber. Ihm gehört die Herrschaft und Ihm das Lob, und Er hat Macht über alle Dinge."
+      "de": "Es gibt keinen Gott außer Allah allein, ohne Teilhaber. Ihm gehört die Herrschaft und Ihm das Lob, und Er hat Macht über alle Dinge.",
+      "pl": "Nie ma boga poza Allahem, Jedynym, bez współtowarzysza. Do Niego należy władza i chwała, i On ma moc nad wszystkim.",
+      "tr": "Allah’tan başka ilah yoktur; O tektir, ortağı yoktur. Mülk O’nundur, hamd O’nadır; O her şeye kadirdir."
     },
     "occasion": {
       "en": "The day of Arafah — the best du’a, the best that he ﷺ and the prophets before him said",
       "de": "Der Tag von Arafah — das beste Du’a, das Beste, was er ﷺ und die Propheten vor ihm sagten",
-      "ar": "يوم عرفة — خير الدعاء، وخير ما قاله ﷺ والنبيون من قبله"
+      "ar": "يوم عرفة — خير الدعاء، وخير ما قاله ﷺ والنبيون من قبله",
+      "pl": "Dzień Arafa — najlepsza du’a, najlepsze, co mówił ﷺ i prorocy przed nim",
+      "tr": "Arefe günü — en hayırlı dua; onun ﷺ ve önceki peygamberlerin söylediklerinin en hayırlısı"
     }
   },
   "amsayna": {
@@ -406,12 +498,16 @@ export const DUAS: Record<string, Dua> = {
     "grade": "Sahih",
     "meaning": {
       "en": "We have reached the evening and the dominion belongs to Allah, and praise is for Allah. There is no god but Allah alone, without partner. O Allah, I ask You for the good of this night and the good of what is in it, and I seek refuge in You from its evil and the evil of what is in it. O Allah, I seek refuge in You from laziness, from feeble old age, from the evils of old age, from the trials of this world and from the punishment of the grave.",
-      "de": "Wir haben den Abend erreicht, und die Herrschaft gehört Allah, und das Lob gebührt Allah. Es gibt keinen Gott außer Allah allein, ohne Teilhaber. O Allah, ich bitte Dich um das Gute dieser Nacht und das Gute dessen, was in ihr ist, und ich suche Zuflucht bei Dir vor ihrem Übel und dem Übel dessen, was in ihr ist. O Allah, ich suche Zuflucht bei Dir vor Trägheit, vor Altersschwäche, vor den Übeln des hohen Alters, vor den Versuchungen der Welt und vor der Strafe des Grabes."
+      "de": "Wir haben den Abend erreicht, und die Herrschaft gehört Allah, und das Lob gebührt Allah. Es gibt keinen Gott außer Allah allein, ohne Teilhaber. O Allah, ich bitte Dich um das Gute dieser Nacht und das Gute dessen, was in ihr ist, und ich suche Zuflucht bei Dir vor ihrem Übel und dem Übel dessen, was in ihr ist. O Allah, ich suche Zuflucht bei Dir vor Trägheit, vor Altersschwäche, vor den Übeln des hohen Alters, vor den Versuchungen der Welt und vor der Strafe des Grabes.",
+      "pl": "Nastał nasz wieczór, a władza należy do Allaha, i chwała Allahowi. Nie ma boga poza Allahem, Jedynym, bez współtowarzysza. Allahu, proszę Cię o dobro tej nocy i dobro tego, co w niej jest, i szukam u Ciebie schronienia przed jej złem i złem tego, co w niej jest. Allahu, szukam u Ciebie schronienia przed lenistwem, przed zniedołężnieniem, przed złem starości, przed pokusami tego świata i przed karą grobu.",
+      "tr": "Akşama erdik, mülk de Allah’ındır; hamd Allah’adır. Allah’tan başka ilah yoktur; O tektir, ortağı yoktur. Allah’ım, bu gecenin hayrını ve onda olanın hayrını Senden isterim; onun şerrinden ve onda olanın şerrinden Sana sığınırım. Allah’ım, tembellikten, düşkünlükten, ihtiyarlığın kötülüğünden, dünya fitnesinden ve kabir azabından Sana sığınırım."
     },
     "occasion": {
       "en": "In the evening — and in the morning, beginning “We have reached the morning”",
       "de": "Am Abend — und am Morgen, beginnend mit „Wir haben den Morgen erreicht“",
-      "ar": "إذا أمسى — وإذا أصبح قال: أصبحنا وأصبح الملك لله"
+      "ar": "إذا أمسى — وإذا أصبح قال: أصبحنا وأصبح الملك لله",
+      "pl": "Wieczorem — a rano, zaczynając od „Nastał nasz poranek”",
+      "tr": "Akşam — sabah da “Sabaha erdik” diye başlayarak"
     }
   },
   "fatir": {
@@ -422,12 +518,16 @@ export const DUAS: Record<string, Dua> = {
     "grade": "Sahih",
     "meaning": {
       "en": "O Allah, Originator of the heavens and the earth, Knower of the unseen and the seen, Lord and Sovereign of everything: I bear witness that there is no god but You. I seek refuge in You from the evil of my own self, and from the evil of Satan and the association with You that he calls to.",
-      "de": "O Allah, Schöpfer der Himmel und der Erde, Kenner des Verborgenen und des Offenbaren, Herr und Herrscher aller Dinge: Ich bezeuge, dass es keinen Gott gibt außer Dir. Ich suche Zuflucht bei Dir vor dem Übel meiner eigenen Seele und vor dem Übel des Satans und der Beigesellung, zu der er ruft."
+      "de": "O Allah, Schöpfer der Himmel und der Erde, Kenner des Verborgenen und des Offenbaren, Herr und Herrscher aller Dinge: Ich bezeuge, dass es keinen Gott gibt außer Dir. Ich suche Zuflucht bei Dir vor dem Übel meiner eigenen Seele und vor dem Übel des Satans und der Beigesellung, zu der er ruft.",
+      "pl": "Allahu, Stwórco niebios i ziemi, Znający to, co ukryte, i to, co jawne, Panie i Władco wszystkiego: świadczę, że nie ma boga poza Tobą. Szukam u Ciebie schronienia przed złem mojej duszy oraz przed złem szatana i przed dawaniem Ci współtowarzyszy, do którego on wzywa.",
+      "tr": "Allah’ım, ey gökleri ve yeri yaratan, gizliyi ve açığı bilen, her şeyin Rabbi ve sahibi! Senden başka ilah olmadığına şahitlik ederim. Nefsimin şerrinden, şeytanın şerrinden ve onun çağırdığı şirkten Sana sığınırım."
     },
     "occasion": {
       "en": "Morning, evening and on lying down — taught to Abu Bakr",
       "de": "Morgens, abends und beim Schlafengehen — Abu Bakr gelehrt",
-      "ar": "إذا أصبح وإذا أمسى وإذا أخذ مضجعه — علّمه أبا بكر"
+      "ar": "إذا أصبح وإذا أمسى وإذا أخذ مضجعه — علّمه أبا بكر",
+      "pl": "Rano, wieczorem i kładąc się spać — nauczona Abu Bakra",
+      "tr": "Sabah, akşam ve yatağa uzanınca — Ebû Bekir’e öğretildi"
     }
   },
   "afiya": {
@@ -438,12 +538,16 @@ export const DUAS: Record<string, Dua> = {
     "grade": "Sahih",
     "meaning": {
       "en": "O Allah, I ask You for pardon and well-being in this world and the Hereafter. O Allah, I ask You for pardon and well-being in my religion and my worldly life, my family and my wealth. O Allah, cover my faults and calm my fears, and guard me from before me and behind me, from my right and my left and from above me, and I seek refuge in You from being taken unawares from beneath me.",
-      "de": "O Allah, ich bitte Dich um Verzeihung und Wohlergehen im Diesseits und im Jenseits. O Allah, ich bitte Dich um Verzeihung und Wohlergehen in meiner Religion und meinem weltlichen Leben, in meiner Familie und meinem Besitz. O Allah, bedecke meine Blößen und beruhige meine Ängste, und behüte mich von vorn und von hinten, von rechts und von links und von oben, und ich suche Zuflucht bei Dir davor, von unten her überwältigt zu werden."
+      "de": "O Allah, ich bitte Dich um Verzeihung und Wohlergehen im Diesseits und im Jenseits. O Allah, ich bitte Dich um Verzeihung und Wohlergehen in meiner Religion und meinem weltlichen Leben, in meiner Familie und meinem Besitz. O Allah, bedecke meine Blößen und beruhige meine Ängste, und behüte mich von vorn und von hinten, von rechts und von links und von oben, und ich suche Zuflucht bei Dir davor, von unten her überwältigt zu werden.",
+      "pl": "Allahu, proszę Cię o przebaczenie i dobrostan na tym świecie i w życiu ostatecznym. Allahu, proszę Cię o przebaczenie i dobrostan w mojej religii i moim życiu doczesnym, w mojej rodzinie i moim majątku. Allahu, okryj moje słabości i uspokój moje lęki, strzeż mnie z przodu i z tyłu, z prawej i z lewej strony i z góry, i szukam u Ciebie schronienia przed tym, bym został zaskoczony od dołu.",
+      "tr": "Allah’ım, Senden dünyada ve ahirette af ve afiyet isterim. Allah’ım, dinimde, dünyamda, ailemde ve malımda Senden af ve afiyet isterim. Allah’ım, ayıplarımı ört, korkularımı emniyete çevir; beni önümden, arkamdan, sağımdan, solumdan ve üstümden koru. Altımdan ansızın yakalanmaktan Sana sığınırım."
     },
     "occasion": {
       "en": "Morning and evening — he ﷺ never left these du’as",
       "de": "Morgens und abends — er ﷺ ließ diese Bittgebete nie aus",
-      "ar": "حين يمسي وحين يصبح — لم يكن ﷺ يدع هؤلاء الدعوات"
+      "ar": "حين يمسي وحين يصبح — لم يكن ﷺ يدع هؤلاء الدعوات",
+      "pl": "Rano i wieczorem — nigdy nie pomijał tych du’a ﷺ",
+      "tr": "Sabah ve akşam — bu duaları hiç bırakmazdı ﷺ"
     }
   },
   "juwayriya": {
@@ -455,12 +559,16 @@ export const DUAS: Record<string, Dua> = {
     "count": 3,
     "meaning": {
       "en": "Glory be to Allah, and praise be to Him — as many times as the number of His creation, as much as pleases Him, as heavy as His Throne, and as much as the ink of His words.",
-      "de": "Gepriesen sei Allah, und Lob sei Ihm — so oft wie die Zahl Seiner Geschöpfe, so viel, wie Ihm wohlgefällt, so schwer wie Sein Thron und so viel wie die Tinte Seiner Worte."
+      "de": "Gepriesen sei Allah, und Lob sei Ihm — so oft wie die Zahl Seiner Geschöpfe, so viel, wie Ihm wohlgefällt, so schwer wie Sein Thron und so viel wie die Tinte Seiner Worte.",
+      "pl": "Chwała Allahowi i Jemu dzięki — tyle razy, ile jest Jego stworzeń, tyle, ile Mu się podoba, tyle, ile waży Jego Tron, i tyle, ile atramentu na Jego słowa.",
+      "tr": "Allah’ı hamd ile tesbih ederim; yarattıklarının sayısınca, O’nun razı olacağı kadar, Arşının ağırlığınca ve kelimelerinin mürekkebi kadar."
     },
     "occasion": {
       "en": "After the Fajr prayer, three times — four words that outweigh a morning of dhikr",
       "de": "Nach dem Fadschr-Gebet, dreimal — vier Worte, die einen Morgen voller Dhikr aufwiegen",
-      "ar": "بعد صلاة الصبح — أربع كلمات ثلاث مرات"
+      "ar": "بعد صلاة الصبح — أربع كلمات ثلاث مرات",
+      "pl": "Po modlitwie Fadżr, trzy razy — cztery słowa, które przeważają cały poranek dhikru",
+      "tr": "Sabah namazından sonra, üç kez — bir sabahlık zikre denk dört kelime"
     }
   },
   "home": {
@@ -471,12 +579,16 @@ export const DUAS: Record<string, Dua> = {
     "grade": "Sahih",
     "meaning": {
       "en": "In the name of Allah; I put my trust in Allah; there is no might and no power except through Allah.",
-      "de": "Im Namen Allahs; ich vertraue auf Allah; es gibt keine Macht und keine Kraft außer durch Allah."
+      "de": "Im Namen Allahs; ich vertraue auf Allah; es gibt keine Macht und keine Kraft außer durch Allah.",
+      "pl": "W imię Allaha; zawierzam Allahowi; nie ma mocy ani siły poza Allahem.",
+      "tr": "Allah’ın adıyla; Allah’a tevekkül ettim; güç ve kuvvet ancak Allah’tandır."
     },
     "occasion": {
       "en": "On leaving home",
       "de": "Beim Verlassen des Hauses",
-      "ar": "إذا خرج من بيته"
+      "ar": "إذا خرج من بيته",
+      "pl": "Wychodząc z domu",
+      "tr": "Evden çıkarken"
     }
   },
   "homeRefuge": {
@@ -487,12 +599,16 @@ export const DUAS: Record<string, Dua> = {
     "grade": "Sahih",
     "meaning": {
       "en": "O Allah, I seek refuge in You from going astray or being led astray, from slipping or being made to slip, from wronging or being wronged, from acting foolishly or being treated foolishly.",
-      "de": "O Allah, ich suche Zuflucht bei Dir davor, in die Irre zu gehen oder in die Irre geführt zu werden, zu straucheln oder zu Fall gebracht zu werden, Unrecht zu tun oder Unrecht zu erleiden, töricht zu handeln oder töricht behandelt zu werden."
+      "de": "O Allah, ich suche Zuflucht bei Dir davor, in die Irre zu gehen oder in die Irre geführt zu werden, zu straucheln oder zu Fall gebracht zu werden, Unrecht zu tun oder Unrecht zu erleiden, töricht zu handeln oder töricht behandelt zu werden.",
+      "pl": "Allahu, szukam u Ciebie schronienia przed tym, bym zbłądził lub został sprowadzony na manowce, bym się potknął lub został przewrócony, bym krzywdził lub był krzywdzony, bym postąpił nierozumnie lub doznał nierozumnego traktowania.",
+      "tr": "Allah’ım, sapmaktan veya saptırılmaktan, kaymaktan veya kaydırılmaktan, zulmetmekten veya zulme uğramaktan, cahillik etmekten veya cahilce muamele görmekten Sana sığınırım."
     },
     "occasion": {
       "en": "On leaving home — he ﷺ raised his eyes to the sky",
       "de": "Beim Verlassen des Hauses — er ﷺ hob den Blick zum Himmel",
-      "ar": "إذا خرج من بيته — رفع ﷺ طرفه إلى السماء"
+      "ar": "إذا خرج من بيته — رفع ﷺ طرفه إلى السماء",
+      "pl": "Wychodząc z domu — podnosił wzrok ku niebu ﷺ",
+      "tr": "Evden çıkarken — gözünü göğe kaldırırdı ﷺ"
     }
   },
   "taarra": {
@@ -503,12 +619,16 @@ export const DUAS: Record<string, Dua> = {
     "grade": "Sahih",
     "meaning": {
       "en": "There is no god but Allah alone, without partner. His is the dominion and His the praise, and He has power over all things. Praise be to Allah, glory be to Allah, there is no god but Allah, Allah is the Greatest, and there is no might and no power except through Allah.",
-      "de": "Es gibt keinen Gott außer Allah allein, ohne Teilhaber. Ihm gehört die Herrschaft und Ihm das Lob, und Er hat Macht über alle Dinge. Das Lob gebührt Allah, gepriesen sei Allah, es gibt keinen Gott außer Allah, Allah ist größer, und es gibt keine Macht und keine Kraft außer durch Allah."
+      "de": "Es gibt keinen Gott außer Allah allein, ohne Teilhaber. Ihm gehört die Herrschaft und Ihm das Lob, und Er hat Macht über alle Dinge. Das Lob gebührt Allah, gepriesen sei Allah, es gibt keinen Gott außer Allah, Allah ist größer, und es gibt keine Macht und keine Kraft außer durch Allah.",
+      "pl": "Nie ma boga poza Allahem, Jedynym, bez współtowarzysza. Do Niego należy władza i chwała, i On ma moc nad wszystkim. Chwała Allahowi, niech będzie wysławiony Allah, nie ma boga poza Allahem, Allah jest największy, i nie ma mocy ani siły poza Allahem.",
+      "tr": "Allah’tan başka ilah yoktur; O tektir, ortağı yoktur. Mülk O’nundur, hamd O’nadır; O her şeye kadirdir. Hamd Allah’adır, Allah’ı tesbih ederim, Allah’tan başka ilah yoktur, Allah en büyüktür; güç ve kuvvet ancak Allah’tandır."
     },
     "occasion": {
       "en": "On waking in the night — whoever then asks forgiveness or makes du’a is answered",
       "de": "Beim Aufwachen in der Nacht — wer danach um Vergebung bittet oder ein Du’a spricht, wird erhört",
-      "ar": "إذا استيقظ من الليل — ثم استغفر أو دعا استُجيب له"
+      "ar": "إذا استيقظ من الليل — ثم استغفر أو دعا استُجيب له",
+      "pl": "Po przebudzeniu w nocy — kto potem prosi o przebaczenie lub zanosi du’a, zostaje wysłuchany",
+      "tr": "Gece uyanınca — ardından istiğfar eden ya da dua edenin duası kabul olunur"
     }
   },
   "aslih": {
@@ -519,12 +639,16 @@ export const DUAS: Record<string, Dua> = {
     "grade": "Sahih",
     "meaning": {
       "en": "O Allah, set right for me my religion, which is the safeguard of my affairs; set right for me my world, in which is my living; set right for me my Hereafter, to which is my return; make life an increase for me in every good, and make death a rest for me from every evil.",
-      "de": "O Allah, bringe mir meine Religion in Ordnung, die der Schutz meiner Angelegenheiten ist; bringe mir meine Welt in Ordnung, in der mein Lebensunterhalt liegt; bringe mir mein Jenseits in Ordnung, zu dem meine Rückkehr ist; mache das Leben für mich zu einer Mehrung in allem Guten und den Tod zu einer Ruhe vor allem Übel."
+      "de": "O Allah, bringe mir meine Religion in Ordnung, die der Schutz meiner Angelegenheiten ist; bringe mir meine Welt in Ordnung, in der mein Lebensunterhalt liegt; bringe mir mein Jenseits in Ordnung, zu dem meine Rückkehr ist; mache das Leben für mich zu einer Mehrung in allem Guten und den Tod zu einer Ruhe vor allem Übel.",
+      "pl": "Allahu, napraw mi moją religię, która jest ochroną moich spraw; napraw mi mój świat, w którym jest moje utrzymanie; napraw mi moje życie ostateczne, do którego powrócę; uczyń życie dla mnie przyrostem w każdym dobru, a śmierć odpoczynkiem od wszelkiego zła.",
+      "tr": "Allah’ım, işimin koruyucusu olan dinimi ıslah et; geçimimin içinde olduğu dünyamı ıslah et; dönüşümün olacağı ahiretimi ıslah et; hayatı benim için her hayırda artış, ölümü de her kötülükten kurtuluş kıl."
     },
     "occasion": {
       "en": "He ﷺ used to say it",
       "de": "Er ﷺ pflegte es zu sagen",
-      "ar": "كان رسول الله ﷺ يقوله"
+      "ar": "كان رسول الله ﷺ يقوله",
+      "pl": "Zwykł je mówić ﷺ",
+      "tr": "Bunu söylemeyi âdet edinmişti ﷺ"
     }
   },
   "nafsi": {
@@ -535,12 +659,16 @@ export const DUAS: Record<string, Dua> = {
     "grade": "Sahih",
     "meaning": {
       "en": "O Allah, I seek refuge in You from helplessness and laziness, from cowardice and miserliness, from decrepit old age and the punishment of the grave. O Allah, give my soul its piety and purify it — You are the best to purify it; You are its Protector and its Master. O Allah, I seek refuge in You from knowledge that does not benefit, from a heart that is not humble, from a soul that is never satisfied, and from a du’a that is not answered.",
-      "de": "O Allah, ich suche Zuflucht bei Dir vor Unvermögen und Trägheit, vor Feigheit und Geiz, vor Altersschwäche und der Strafe des Grabes. O Allah, gib meiner Seele ihre Gottesfurcht und läutere sie — Du bist der Beste, der sie läutert; Du bist ihr Beschützer und ihr Herr. O Allah, ich suche Zuflucht bei Dir vor Wissen, das nicht nützt, vor einem Herzen, das nicht demütig ist, vor einer Seele, die nicht satt wird, und vor einem Du’a, das nicht erhört wird."
+      "de": "O Allah, ich suche Zuflucht bei Dir vor Unvermögen und Trägheit, vor Feigheit und Geiz, vor Altersschwäche und der Strafe des Grabes. O Allah, gib meiner Seele ihre Gottesfurcht und läutere sie — Du bist der Beste, der sie läutert; Du bist ihr Beschützer und ihr Herr. O Allah, ich suche Zuflucht bei Dir vor Wissen, das nicht nützt, vor einem Herzen, das nicht demütig ist, vor einer Seele, die nicht satt wird, und vor einem Du’a, das nicht erhört wird.",
+      "pl": "Allahu, szukam u Ciebie schronienia przed niemocą i lenistwem, tchórzostwem i skąpstwem, zgrzybiałością i karą grobu. Allahu, daj mojej duszy jej bogobojność i oczyść ją — Ty najlepiej ją oczyszczasz; Ty jesteś jej Opiekunem i Panem. Allahu, szukam u Ciebie schronienia przed wiedzą, która nie przynosi pożytku, sercem, które nie jest pokorne, duszą, która nie zna nasycenia, i du’ą, która nie zostaje wysłuchana.",
+      "tr": "Allah’ım, acizlikten ve tembellikten, korkaklıktan ve cimrilikten, düşkün ihtiyarlıktan ve kabir azabından Sana sığınırım. Allah’ım, nefsime takvasını ver ve onu arındır; onu arındıranların en hayırlısı Sensin, onun velisi ve mevlası Sensin. Allah’ım, fayda vermeyen ilimden, huşu duymayan kalpten, doymayan nefisten ve kabul olunmayan duadan Sana sığınırım."
     },
     "occasion": {
       "en": "He ﷺ used to say it",
       "de": "Er ﷺ pflegte es zu sagen",
-      "ar": "كان رسول الله ﷺ يقوله"
+      "ar": "كان رسول الله ﷺ يقوله",
+      "pl": "Zwykł je mówić ﷺ",
+      "tr": "Bunu söylemeyi âdet edinmişti ﷺ"
     }
   },
   "ilm": {
@@ -551,12 +679,16 @@ export const DUAS: Record<string, Dua> = {
     "grade": "Sahih",
     "meaning": {
       "en": "O Allah, benefit me with what You have taught me, teach me what will benefit me, and increase me in knowledge.",
-      "de": "O Allah, lass mich Nutzen ziehen aus dem, was Du mich gelehrt hast, lehre mich, was mir nützt, und mehre mein Wissen."
+      "de": "O Allah, lass mich Nutzen ziehen aus dem, was Du mich gelehrt hast, lehre mich, was mir nützt, und mehre mein Wissen.",
+      "pl": "Allahu, daj mi pożytek z tego, czego mnie nauczyłeś, naucz mnie tego, co mi pożyteczne, i pomnóż moją wiedzę.",
+      "tr": "Allah’ım, bana öğrettiklerinle beni faydalandır, bana fayda verecek olanı öğret ve ilmimi artır."
     },
     "occasion": {
       "en": "He ﷺ used to say it",
       "de": "Er ﷺ pflegte es zu sagen",
-      "ar": "كان رسول الله ﷺ يقوله"
+      "ar": "كان رسول الله ﷺ يقوله",
+      "pl": "Zwykł je mówić ﷺ",
+      "tr": "Bunu söylemeyi âdet edinmişti ﷺ"
     }
   },
   "ikfini": {
@@ -567,12 +699,16 @@ export const DUAS: Record<string, Dua> = {
     "grade": "Hasan",
     "meaning": {
       "en": "O Allah, suffice me with what You have made lawful instead of what You have forbidden, and by Your grace make me free of need of all besides You.",
-      "de": "O Allah, lass mir das von Dir Erlaubte genügen statt des Verbotenen, und mache mich durch Deine Huld unabhängig von allen außer Dir."
+      "de": "O Allah, lass mir das von Dir Erlaubte genügen statt des Verbotenen, und mache mich durch Deine Huld unabhängig von allen außer Dir.",
+      "pl": "Allahu, niech wystarczy mi to, co dozwolone przez Ciebie, zamiast tego, co zakazane, i uczyń mnie Twoją łaską niezależnym od wszystkich poza Tobą.",
+      "tr": "Allah’ım, helalinle beni haramından müstağni kıl; lütfunla beni Senden başkasına muhtaç etme."
     },
     "occasion": {
       "en": "For a debt — Ali passed it on from him ﷺ: even a debt as big as a mountain, Allah would settle it",
       "de": "Bei Schulden — Ali gab es von ihm ﷺ weiter: selbst eine Schuld so groß wie ein Berg würde Allah begleichen",
-      "ar": "لقضاء الدَّين — علّمه عليٌّ عن النبي ﷺ: لو كان عليك مثل جبل دَينًا أدّاه الله عنك"
+      "ar": "لقضاء الدَّين — علّمه عليٌّ عن النبي ﷺ: لو كان عليك مثل جبل دَينًا أدّاه الله عنك",
+      "pl": "Przy długach — Ali przekazał je od niego ﷺ: nawet dług wielki jak góra Allah by spłacił",
+      "tr": "Borç için — Hz. Ali ondan ﷺ aktardı: dağ kadar borç bile olsa Allah onu öder"
     }
   },
   "zalamtu": {
@@ -583,12 +719,16 @@ export const DUAS: Record<string, Dua> = {
     "grade": "Sahih",
     "meaning": {
       "en": "O Allah, I have wronged myself greatly, and none forgives sins but You; so forgive me with forgiveness from You and have mercy on me — You are the Forgiving, the Merciful.",
-      "de": "O Allah, ich habe mir selbst viel Unrecht getan, und niemand vergibt die Sünden außer Dir; so vergib mir mit Vergebung von Dir und erbarme Dich meiner — Du bist der Allvergebende, der Barmherzige."
+      "de": "O Allah, ich habe mir selbst viel Unrecht getan, und niemand vergibt die Sünden außer Dir; so vergib mir mit Vergebung von Dir und erbarme Dich meiner — Du bist der Allvergebende, der Barmherzige.",
+      "pl": "Allahu, wyrządziłem sobie wiele krzywdy, a nikt nie przebacza grzechów poza Tobą; przebacz mi więc przebaczeniem od Siebie i zmiłuj się nade mną — Ty jesteś Przebaczający, Litościwy.",
+      "tr": "Allah’ım, ben nefsime çok zulmettim; günahları ancak Sen bağışlarsın. Katından bir bağışlama ile beni bağışla ve bana merhamet et; şüphesiz Sen bağışlayansın, merhamet edensin."
     },
     "occasion": {
       "en": "In the prayer — he ﷺ taught it to Abu Bakr",
       "de": "Im Gebet — er ﷺ lehrte es Abu Bakr",
-      "ar": "في الصلاة — علّمه النبي ﷺ أبا بكر"
+      "ar": "في الصلاة — علّمه النبي ﷺ أبا بكر",
+      "pl": "W modlitwie — nauczył go ﷺ Abu Bakra",
+      "tr": "Namazda — Hz. Ebû Bekir’e öğretti ﷺ"
     }
   },
   "sarrif": {
@@ -599,12 +739,16 @@ export const DUAS: Record<string, Dua> = {
     "grade": "Sahih",
     "meaning": {
       "en": "O Allah, Turner of hearts, turn our hearts to obeying You.",
-      "de": "O Allah, Du Wender der Herzen, wende unsere Herzen zum Gehorsam Dir gegenüber."
+      "de": "O Allah, Du Wender der Herzen, wende unsere Herzen zum Gehorsam Dir gegenüber.",
+      "pl": "Allahu, który odmieniasz serca, skieruj nasze serca ku posłuszeństwu Tobie.",
+      "tr": "Allah’ım, ey kalpleri çeviren, kalplerimizi Sana itaate çevir."
     },
     "occasion": {
       "en": "He ﷺ said it after telling that the hearts are between two fingers of the Most Merciful",
       "de": "Er ﷺ sagte es, nachdem er sagte, dass die Herzen zwischen zwei Fingern des Allerbarmers sind",
-      "ar": "قاله ﷺ بعد أن أخبر أن القلوب بين إصبعين من أصابع الرحمن"
+      "ar": "قاله ﷺ بعد أن أخبر أن القلوب بين إصبعين من أصابع الرحمن",
+      "pl": "Powiedział je ﷺ po słowach, że serca są między dwoma palcami Miłosiernego",
+      "tr": "Kalplerin Rahmân’ın iki parmağı arasında olduğunu söyledikten sonra söyledi ﷺ"
     }
   },
   "sadad": {
@@ -615,12 +759,16 @@ export const DUAS: Record<string, Dua> = {
     "grade": "Sahih",
     "meaning": {
       "en": "O Allah, guide me and keep me on the right course.",
-      "de": "O Allah, leite mich recht und lass mich das Richtige treffen."
+      "de": "O Allah, leite mich recht und lass mich das Richtige treffen.",
+      "pl": "Allahu, prowadź mnie i kieruj mną ku temu, co słuszne.",
+      "tr": "Allah’ım, beni hidayete erdir ve doğruya ilet."
     },
     "occasion": {
       "en": "He ﷺ taught it to Ali",
       "de": "Er ﷺ lehrte es Ali",
-      "ar": "علّمه النبي ﷺ عليًّا"
+      "ar": "علّمه النبي ﷺ عليًّا",
+      "pl": "Nauczył go ﷺ Alego",
+      "tr": "Hz. Ali’ye öğretti ﷺ"
     }
   },
   "zawal": {
@@ -631,12 +779,16 @@ export const DUAS: Record<string, Dua> = {
     "grade": "Sahih",
     "meaning": {
       "en": "O Allah, I seek refuge in You from the passing of Your blessing, from the turning of the well-being You gave, from the suddenness of Your punishment, and from all Your displeasure.",
-      "de": "O Allah, ich suche Zuflucht bei Dir davor, dass Deine Gnade schwindet und das Wohlergehen von Dir sich wendet, vor Deiner plötzlichen Strafe und vor all Deinem Zorn."
+      "de": "O Allah, ich suche Zuflucht bei Dir davor, dass Deine Gnade schwindet und das Wohlergehen von Dir sich wendet, vor Deiner plötzlichen Strafe und vor all Deinem Zorn.",
+      "pl": "Allahu, szukam u Ciebie schronienia przed utratą Twojej łaski, odmianą danego przez Ciebie dobrostanu, nagłością Twojej kary i przed całym Twoim gniewem.",
+      "tr": "Allah’ım, nimetinin yok olmasından, verdiğin afiyetin değişmesinden, ansızın gelen cezandan ve her türlü gazabından Sana sığınırım."
     },
     "occasion": {
       "en": "One of his ﷺ du’as",
       "de": "Eines seiner ﷺ Du’as",
-      "ar": "من دعاء رسول الله ﷺ"
+      "ar": "من دعاء رسول الله ﷺ",
+      "pl": "Jedna z jego ﷺ du’a",
+      "tr": "Onun ﷺ dualarından"
     }
   },
   "karb": {
@@ -647,12 +799,16 @@ export const DUAS: Record<string, Dua> = {
     "grade": "Sahih",
     "meaning": {
       "en": "There is no god but Allah, the Mighty, the Forbearing. There is no god but Allah, Lord of the mighty Throne. There is no god but Allah, Lord of the heavens, Lord of the earth and Lord of the noble Throne.",
-      "de": "Es gibt keinen Gott außer Allah, dem Gewaltigen, dem Nachsichtigen. Es gibt keinen Gott außer Allah, dem Herrn des gewaltigen Thrones. Es gibt keinen Gott außer Allah, dem Herrn der Himmel, dem Herrn der Erde und dem Herrn des edlen Thrones."
+      "de": "Es gibt keinen Gott außer Allah, dem Gewaltigen, dem Nachsichtigen. Es gibt keinen Gott außer Allah, dem Herrn des gewaltigen Thrones. Es gibt keinen Gott außer Allah, dem Herrn der Himmel, dem Herrn der Erde und dem Herrn des edlen Thrones.",
+      "pl": "Nie ma boga poza Allahem, Potężnym, Wyrozumiałym. Nie ma boga poza Allahem, Panem wspaniałego Tronu. Nie ma boga poza Allahem, Panem niebios, Panem ziemi i Panem szlachetnego Tronu.",
+      "tr": "Azîm ve Halîm olan Allah’tan başka ilah yoktur. Büyük Arş’ın Rabbi Allah’tan başka ilah yoktur. Göklerin Rabbi, yerin Rabbi ve değerli Arş’ın Rabbi Allah’tan başka ilah yoktur."
     },
     "occasion": {
       "en": "In distress",
       "de": "In Bedrängnis",
-      "ar": "عند الكرب"
+      "ar": "عند الكرب",
+      "pl": "W udręce",
+      "tr": "Sıkıntı anında"
     }
   },
   "hayy": {
@@ -663,12 +819,16 @@ export const DUAS: Record<string, Dua> = {
     "grade": "Hasan",
     "meaning": {
       "en": "O Ever-Living, O Sustainer of all, by Your mercy I seek help.",
-      "de": "O Lebendiger, o Beständiger, bei Deiner Barmherzigkeit suche ich Hilfe."
+      "de": "O Lebendiger, o Beständiger, bei Deiner Barmherzigkeit suche ich Hilfe.",
+      "pl": "O Żyjący, o Podtrzymujący wszystko, w Twoim miłosierdziu szukam ratunku.",
+      "tr": "Ey Hayy, ey Kayyûm! Rahmetinle yardım dilerim."
     },
     "occasion": {
       "en": "When something distressed him ﷺ",
       "de": "Wenn ihn ﷺ etwas bedrückte",
-      "ar": "كان ﷺ إذا كربه أمر قال"
+      "ar": "كان ﷺ إذا كربه أمر قال",
+      "pl": "Gdy coś go ﷺ trapiło",
+      "tr": "Bir şey onu ﷺ sıkıntıya soktuğunda"
     }
   },
   "aslamtu": {
@@ -679,12 +839,16 @@ export const DUAS: Record<string, Dua> = {
     "grade": "Sahih",
     "meaning": {
       "en": "O Allah, I have submitted my face to You, entrusted my affair to You and leaned my back on You, in hope of You and in awe of You. There is no refuge and no escape from You except to You. I believe in Your Book which You sent down and in Your Prophet whom You sent.",
-      "de": "O Allah, ich habe mein Gesicht Dir ergeben, meine Angelegenheit Dir anvertraut und meinen Rücken an Dich gelehnt, in Hoffnung auf Dich und in Ehrfurcht vor Dir. Es gibt keine Zuflucht und keine Rettung vor Dir außer zu Dir. Ich glaube an Dein Buch, das Du herabgesandt hast, und an Deinen Propheten, den Du gesandt hast."
+      "de": "O Allah, ich habe mein Gesicht Dir ergeben, meine Angelegenheit Dir anvertraut und meinen Rücken an Dich gelehnt, in Hoffnung auf Dich und in Ehrfurcht vor Dir. Es gibt keine Zuflucht und keine Rettung vor Dir außer zu Dir. Ich glaube an Dein Buch, das Du herabgesandt hast, und an Deinen Propheten, den Du gesandt hast.",
+      "pl": "Allahu, poddałem Ci swoje oblicze, powierzyłem Ci swoją sprawę i oparłem się o Ciebie plecami, w nadziei i bojaźni przed Tobą. Nie ma schronienia ani ucieczki od Ciebie, jak tylko do Ciebie. Wierzę w Twoją Księgę, którą zesłałeś, i w Twojego Proroka, którego posłałeś.",
+      "tr": "Allah’ım, yüzümü Sana teslim ettim, işimi Sana bıraktım, sırtımı Sana dayadım; Sana rağbet ederek ve Senden korkarak. Senden kaçıp sığınılacak yer de kurtuluş da ancak Sanadır. İndirdiğin Kitabına ve gönderdiğin Peygamberine iman ettim."
     },
     "occasion": {
       "en": "Going to bed, after wudu, on the right side — the last words before sleep",
       "de": "Vor dem Schlafen, nach der Waschung, auf der rechten Seite — die letzten Worte vor dem Schlaf",
-      "ar": "عند النوم بعد الوضوء على الشق الأيمن — آخر ما يقول"
+      "ar": "عند النوم بعد الوضوء على الشق الأيمن — آخر ما يقول",
+      "pl": "Przed snem, po ablucji, na prawym boku — ostatnie słowa przed snem",
+      "tr": "Yatarken, abdestten sonra sağ yanına uzanınca — uyumadan önce son sözler"
     }
   },
   "bismikaRabb": {
@@ -695,12 +859,16 @@ export const DUAS: Record<string, Dua> = {
     "grade": "Sahih",
     "meaning": {
       "en": "In Your name, my Lord, I lay down my side, and by You I raise it. If You take my soul, have mercy on it; and if You send it back, protect it as You protect Your righteous servants.",
-      "de": "In Deinem Namen, mein Herr, lege ich meine Seite nieder, und durch Dich erhebe ich sie. Wenn Du meine Seele zurückhältst, so erbarme Dich ihrer; und wenn Du sie zurückschickst, so behüte sie, wie Du Deine rechtschaffenen Diener behütest."
+      "de": "In Deinem Namen, mein Herr, lege ich meine Seite nieder, und durch Dich erhebe ich sie. Wenn Du meine Seele zurückhältst, so erbarme Dich ihrer; und wenn Du sie zurückschickst, so behüte sie, wie Du Deine rechtschaffenen Diener behütest.",
+      "pl": "W Twoje imię, mój Panie, kładę się na boku i dzięki Tobie się podnoszę. Jeśli zatrzymasz moją duszę, zmiłuj się nad nią; a jeśli ją odeślesz, strzeż jej tak, jak strzeżesz Swoich prawych sług.",
+      "tr": "Rabbim, Senin adınla yanımı yere koydum, Seninle kaldırırım. Eğer canımı alırsan ona merhamet et; geri gönderirsen salih kullarını koruduğun şeyle onu koru."
     },
     "occasion": {
       "en": "Lying down to sleep, after shaking out the bed",
       "de": "Beim Hinlegen zum Schlafen, nachdem man das Bett ausgeschüttelt hat",
-      "ar": "إذا أوى إلى فراشه بعد أن ينفضه"
+      "ar": "إذا أوى إلى فراشه بعد أن ينفضه",
+      "pl": "Kładąc się spać, po otrzepaniu posłania",
+      "tr": "Yatağa girerken, yatağı silkeledikten sonra"
     }
   },
   "wakeBody": {
@@ -711,12 +879,16 @@ export const DUAS: Record<string, Dua> = {
     "grade": "Hasan",
     "meaning": {
       "en": "All praise is for Allah, who gave me well-being in my body, returned my soul to me and permitted me to remember Him.",
-      "de": "Alles Lob gebührt Allah, der mir Wohlergehen in meinem Körper geschenkt, mir meine Seele zurückgegeben und mir erlaubt hat, Seiner zu gedenken."
+      "de": "Alles Lob gebührt Allah, der mir Wohlergehen in meinem Körper geschenkt, mir meine Seele zurückgegeben und mir erlaubt hat, Seiner zu gedenken.",
+      "pl": "Wszelka chwała należy do Allaha, który obdarzył moje ciało zdrowiem, zwrócił mi duszę i pozwolił mi wspominać Go.",
+      "tr": "Bedenime afiyet veren, ruhumu bana geri veren ve kendisini anmama izin veren Allah’a hamdolsun."
     },
     "occasion": {
       "en": "When waking up from sleep",
       "de": "Beim Aufwachen aus dem Schlaf",
-      "ar": "عند الاستيقاظ من النوم"
+      "ar": "عند الاستيقاظ من النوم",
+      "pl": "Po przebudzeniu ze snu",
+      "tr": "Uykudan uyanınca"
     }
   },
   "dressed": {
@@ -727,12 +899,16 @@ export const DUAS: Record<string, Dua> = {
     "grade": "Hasan",
     "meaning": {
       "en": "All praise is for Allah, who clothed me with this garment and provided it for me, without any might or power on my part.",
-      "de": "Alles Lob gebührt Allah, der mich mit diesem Gewand bekleidet und es mir beschert hat, ohne dass ich Macht oder Kraft dazu gehabt hätte."
+      "de": "Alles Lob gebührt Allah, der mich mit diesem Gewand bekleidet und es mir beschert hat, ohne dass ich Macht oder Kraft dazu gehabt hätte.",
+      "pl": "Wszelka chwała należy do Allaha, który odział mnie w tę szatę i zapewnił mi ją bez żadnej mocy ani siły z mojej strony.",
+      "tr": "Beni bu elbiseyle giydiren ve benim hiçbir güç ve kuvvetim olmaksızın bunu bana nasip eden Allah’a hamdolsun."
     },
     "occasion": {
       "en": "When putting on a garment",
       "de": "Beim Anziehen eines Kleidungsstücks",
-      "ar": "عند لبس الثوب"
+      "ar": "عند لبس الثوب",
+      "pl": "Przy zakładaniu szaty",
+      "tr": "Elbise giyerken"
     }
   },
   "newClothes": {
@@ -743,12 +919,16 @@ export const DUAS: Record<string, Dua> = {
     "grade": "Sahih",
     "meaning": {
       "en": "May you wear it out, and may Allah replace it for you.",
-      "de": "Mögest du es abtragen, und Allah ersetze es dir."
+      "de": "Mögest du es abtragen, und Allah ersetze es dir.",
+      "pl": "Obyś go zniszczył noszeniem, a Allah da ci w zamian inny.",
+      "tr": "Eskit; Allah yenisini versin."
     },
     "occasion": {
       "en": "Said to someone who put on a new garment",
       "de": "Zu jemandem gesagt, der ein neues Gewand angezogen hat",
-      "ar": "كان يُقال لمن لبس ثوبًا جديدًا"
+      "ar": "كان يُقال لمن لبس ثوبًا جديدًا",
+      "pl": "Mówione temu, kto włożył nową szatę",
+      "tr": "Yeni elbise giyen kişiye söylenirdi"
     }
   },
   "newClothes2": {
@@ -759,12 +939,16 @@ export const DUAS: Record<string, Dua> = {
     "grade": "Sahih",
     "meaning": {
       "en": "Wear new clothes, live praised and die a martyr.",
-      "de": "Trage Neues, lebe lobenswert und sterbe als Märtyrer."
+      "de": "Trage Neues, lebe lobenswert und sterbe als Märtyrer.",
+      "pl": "Noś nowe szaty, żyj chwalebnie i umrzyj jako męczennik.",
+      "tr": "Yeni giy, övülerek yaşa ve şehit olarak öl."
     },
     "occasion": {
       "en": "Said by the Prophet ﷺ to Umar, who wore a white garment that was washed",
       "de": "Vom Propheten ﷺ zu Umar gesagt, der ein gewaschenes weißes Hemd trug",
-      "ar": "قاله النبي ﷺ لعمر حين رأى عليه قميصًا أبيض غسيلًا"
+      "ar": "قاله النبي ﷺ لعمر حين رأى عليه قميصًا أبيض غسيلًا",
+      "pl": "Powiedziane przez Proroka ﷺ do Umara, który miał na sobie wypraną białą szatę",
+      "tr": "Peygamber ﷺ’in, yıkanmış beyaz gömlek giyen Ömer’e söylediği söz"
     }
   },
   "wcIn": {
@@ -775,12 +959,16 @@ export const DUAS: Record<string, Dua> = {
     "grade": "Sahih",
     "meaning": {
       "en": "O Allah, I seek refuge with You from the evil male and female jinn.",
-      "de": "O Allah, ich suche Zuflucht bei Dir vor den männlichen und weiblichen bösen Geistern."
+      "de": "O Allah, ich suche Zuflucht bei Dir vor den männlichen und weiblichen bösen Geistern.",
+      "pl": "O Allahu, szukam u Ciebie schronienia przed złymi dżinnami płci męskiej i żeńskiej.",
+      "tr": "Allah’ım, erkek ve dişi şeytanlardan sana sığınırım."
     },
     "occasion": {
       "en": "When entering the toilet",
       "de": "Beim Betreten der Toilette",
-      "ar": "عند دخول الخلاء"
+      "ar": "عند دخول الخلاء",
+      "pl": "Przy wejściu do toalety",
+      "tr": "Tuvalete girerken"
     }
   },
   "wcOut": {
@@ -791,12 +979,16 @@ export const DUAS: Record<string, Dua> = {
     "grade": "Sahih",
     "meaning": {
       "en": "Your forgiveness.",
-      "de": "Um Deine Vergebung bitte ich."
+      "de": "Um Deine Vergebung bitte ich.",
+      "pl": "Proszę o Twoje przebaczenie.",
+      "tr": "Mağfiretini dilerim."
     },
     "occasion": {
       "en": "On leaving the toilet",
       "de": "Beim Verlassen der Toilette",
-      "ar": "عند الخروج من الغائط"
+      "ar": "عند الخروج من الغائط",
+      "pl": "Przy wyjściu z toalety",
+      "tr": "Tuvaletten çıkarken"
     }
   },
   "wuduShahada": {
@@ -807,12 +999,16 @@ export const DUAS: Record<string, Dua> = {
     "grade": "Sahih",
     "meaning": {
       "en": "I bear witness that there is no god but Allah, alone, without partner, and I bear witness that Muhammad is His servant and His messenger.",
-      "de": "Ich bezeuge, dass es keinen Gott gibt außer Allah, allein, ohne Teilhaber, und ich bezeuge, dass Muhammad Sein Diener und Sein Gesandter ist."
+      "de": "Ich bezeuge, dass es keinen Gott gibt außer Allah, allein, ohne Teilhaber, und ich bezeuge, dass Muhammad Sein Diener und Sein Gesandter ist.",
+      "pl": "Świadczę, że nie ma boga poza Allahem, jedynym, który nie ma wspólnika, i świadczę, że Muhammad jest Jego sługą i Jego posłańcem.",
+      "tr": "Şahitlik ederim ki Allah’tan başka ilah yoktur; O tektir, ortağı yoktur. Yine şahitlik ederim ki Muhammed O’nun kulu ve elçisidir."
     },
     "occasion": {
       "en": "After performing the ablution",
       "de": "Nach dem Vollzug der Gebetswaschung",
-      "ar": "بعد الفراغ من الوضوء"
+      "ar": "بعد الفراغ من الوضوء",
+      "pl": "Po dokonaniu ablucji",
+      "tr": "Abdest aldıktan sonra"
     }
   },
   "wuduTawwabin": {
@@ -823,12 +1019,16 @@ export const DUAS: Record<string, Dua> = {
     "grade": "Sahih",
     "meaning": {
       "en": "O Allah, make me one of those who often turn back to You in repentance, and make me one of those who purify themselves.",
-      "de": "O Allah, mache mich zu denen, die oft reumütig zu Dir umkehren, und mache mich zu denen, die sich reinigen."
+      "de": "O Allah, mache mich zu denen, die oft reumütig zu Dir umkehren, und mache mich zu denen, die sich reinigen.",
+      "pl": "O Allahu, uczyń mnie jednym z tych, którzy często zwracają się do Ciebie w skrusze, i uczyń mnie jednym z oczyszczających się.",
+      "tr": "Allah’ım, beni çokça tövbe edenlerden ve temizlenenlerden kıl."
     },
     "occasion": {
       "en": "After the ablution, following the testimony of faith",
       "de": "Nach der Gebetswaschung, im Anschluss an das Glaubensbekenntnis",
-      "ar": "بعد الوضوء، عقب الشهادتين"
+      "ar": "بعد الوضوء، عقب الشهادتين",
+      "pl": "Po ablucji, po wypowiedzeniu świadectwa wiary",
+      "tr": "Abdestten sonra, şehadet getirdikten ardından"
     }
   },
   "newClothesLaka": {
@@ -839,12 +1039,16 @@ export const DUAS: Record<string, Dua> = {
     "grade": "Sahih",
     "meaning": {
       "en": "O Allah, to You belongs all praise; You have clothed me with it. I ask You for its good and the good for which it was made, and I seek refuge in You from its evil and the evil for which it was made.",
-      "de": "O Allah, Dir gebührt alles Lob; Du hast mich damit bekleidet. Ich bitte Dich um das Gute daran und das Gute, wofür es gemacht wurde, und suche Zuflucht bei Dir vor dem Übel daran und dem Übel, wofür es gemacht wurde."
+      "de": "O Allah, Dir gebührt alles Lob; Du hast mich damit bekleidet. Ich bitte Dich um das Gute daran und das Gute, wofür es gemacht wurde, und suche Zuflucht bei Dir vor dem Übel daran und dem Übel, wofür es gemacht wurde.",
+      "pl": "Allahu, Tobie należy się wszelka chwała; Ty mnie w to przyodziałeś. Proszę Cię o jego dobro i o dobro, dla którego został uczyniony, i szukam u Ciebie schronienia przed jego złem i przed złem, dla którego został uczyniony.",
+      "tr": "Allah’ım, hamd Sanadır; beni bununla Sen giydirdin. Senden onun hayrını ve yapıldığı şeyin hayrını isterim; onun şerrinden ve yapıldığı şeyin şerrinden Sana sığınırım."
     },
     "occasion": {
       "en": "On putting on a new garment — he ﷺ named it, then said this",
       "de": "Beim Anziehen eines neuen Kleidungsstücks — er ﷺ nannte es beim Namen und sagte dann dies",
-      "ar": "إذا استجد ثوبًا سماه باسمه ثم يقول"
+      "ar": "إذا استجد ثوبًا سماه باسمه ثم يقول",
+      "pl": "Przy włożeniu nowej odzieży — nazywał ją ﷺ po imieniu, a potem mówił to",
+      "tr": "Yeni bir giysi giyerken — ﷺ ona adını verir, sonra bunu söylerdi"
     }
   },
   "hawqala": {
@@ -855,12 +1059,16 @@ export const DUAS: Record<string, Dua> = {
     "grade": "Sahih",
     "meaning": {
       "en": "There is no power and no strength except with Allah",
-      "de": "Es gibt keine Macht und keine Kraft außer bei Allah"
+      "de": "Es gibt keine Macht und keine Kraft außer bei Allah",
+      "pl": "Nie ma mocy ani siły poza Allahem",
+      "tr": "Güç ve kuvvet ancak Allah'tandır"
     },
     "occasion": {
       "en": "When the muezzin says “Come to prayer” (ḥayya ʿalā ṣ-ṣalāh)",
       "de": "Wenn der Muezzin „Auf zum Gebet“ ruft",
-      "ar": "عند قول المؤذن: حَيَّ عَلَى الصَّلاَةِ"
+      "ar": "عند قول المؤذن: حَيَّ عَلَى الصَّلاَةِ",
+      "pl": "Gdy muezin woła: „Śpieszcie do modlitwy”",
+      "tr": "Müezzin „Haydi namaza“ dediğinde"
     }
   },
   "athanTashahhud": {
@@ -871,12 +1079,16 @@ export const DUAS: Record<string, Dua> = {
     "grade": "Sahih",
     "meaning": {
       "en": "And I bear witness that there is no god but Allah alone, with no partner, and that Muhammad is His servant and Messenger. I am content with Allah as Lord and with Muhammad as Messenger",
-      "de": "Und ich bezeuge, dass es keinen Gott gibt außer Allah, den Einen, ohne Teilhaber, und dass Muhammad Sein Diener und Gesandter ist. Ich bin zufrieden mit Allah als Herrn und mit Muhammad als Gesandtem"
+      "de": "Und ich bezeuge, dass es keinen Gott gibt außer Allah, den Einen, ohne Teilhaber, und dass Muhammad Sein Diener und Gesandter ist. Ich bin zufrieden mit Allah als Herrn und mit Muhammad als Gesandtem",
+      "pl": "I ja świadczę, że nie ma boga prócz Allaha, jedynego, który nie ma wspólnika, i że Muhammad jest Jego sługą i Posłańcem. Jestem zadowolony z Allaha jako Pana i z Muhammada jako Posłańca",
+      "tr": "Ben de şahitlik ederim ki Allah'tan başka ilah yoktur, O tektir, ortağı yoktur ve Muhammed O'nun kulu ve elçisidir. Rab olarak Allah'tan, peygamber olarak Muhammed'den razıyım"
     },
     "occasion": {
       "en": "When hearing the muezzin",
       "de": "Beim Hören des Muezzins",
-      "ar": "عند سماع المؤذن"
+      "ar": "عند سماع المؤذن",
+      "pl": "Gdy słyszy się muezina",
+      "tr": "Müezzini dinlerken"
     }
   },
   "mosqueIn": {
@@ -887,12 +1099,16 @@ export const DUAS: Record<string, Dua> = {
     "grade": "Sahih",
     "meaning": {
       "en": "O Allah, open for me the doors of Your mercy",
-      "de": "O Allah, öffne mir die Tore Deiner Barmherzigkeit"
+      "de": "O Allah, öffne mir die Tore Deiner Barmherzigkeit",
+      "pl": "O Allahu, otwórz mi bramy Twojego miłosierdzia",
+      "tr": "Allah'ım, bana rahmetinin kapılarını aç"
     },
     "occasion": {
       "en": "When entering the mosque",
       "de": "Beim Betreten der Moschee",
-      "ar": "عند دخول المسجد"
+      "ar": "عند دخول المسجد",
+      "pl": "Przy wejściu do meczetu",
+      "tr": "Camiye girerken"
     }
   },
   "mosqueOut": {
@@ -903,12 +1119,16 @@ export const DUAS: Record<string, Dua> = {
     "grade": "Sahih",
     "meaning": {
       "en": "O Allah, I ask You for Your bounty",
-      "de": "O Allah, ich bitte Dich um Deine Huld"
+      "de": "O Allah, ich bitte Dich um Deine Huld",
+      "pl": "O Allahu, proszę Cię o Twoją łaskę",
+      "tr": "Allah'ım, senden lütfunu isterim"
     },
     "occasion": {
       "en": "When leaving the mosque",
       "de": "Beim Verlassen der Moschee",
-      "ar": "عند الخروج من المسجد"
+      "ar": "عند الخروج من المسجد",
+      "pl": "Przy wyjściu z meczetu",
+      "tr": "Camiden çıkarken"
     }
   },
   "afterEating": {
@@ -919,12 +1139,16 @@ export const DUAS: Record<string, Dua> = {
     "grade": "Hasan",
     "meaning": {
       "en": "Praise be to Allah who fed me this and provided it for me, without any power or strength from me",
-      "de": "Alles Lob gebührt Allah, der mich dies speisen ließ und es mir beschert hat, ohne Macht und Kraft von mir"
+      "de": "Alles Lob gebührt Allah, der mich dies speisen ließ und es mir beschert hat, ohne Macht und Kraft von mir",
+      "pl": "Chwała Allahowi, który nakarmił mnie tym i zaopatrzył mnie w to, bez żadnej mocy i siły z mojej strony",
+      "tr": "Beni bunu yediren ve bunu bana benim hiçbir güç ve kuvvetim olmaksızın nasip eden Allah'a hamdolsun"
     },
     "occasion": {
       "en": "After eating a meal",
       "de": "Nach dem Essen",
-      "ar": "بعد الأكل"
+      "ar": "بعد الأكل",
+      "pl": "Po zjedzeniu posiłku",
+      "tr": "Yemek yedikten sonra"
     }
   },
   "blessMeal": {
@@ -935,12 +1159,16 @@ export const DUAS: Record<string, Dua> = {
     "grade": "Hasan",
     "meaning": {
       "en": "O Allah, bless it for us and feed us better than it",
-      "de": "O Allah, segne es für uns und gib uns Besseres als dies zu essen"
+      "de": "O Allah, segne es für uns und gib uns Besseres als dies zu essen",
+      "pl": "O Allahu, pobłogosław nam to i nakarm nas czymś lepszym od tego",
+      "tr": "Allah'ım, bunu bizim için bereketli kıl ve bizi bundan daha hayırlısıyla doyur"
     },
     "occasion": {
       "en": "When one has eaten a meal",
       "de": "Wenn man eine Mahlzeit gegessen hat",
-      "ar": "إذا أكل أحدكم طعامًا"
+      "ar": "إذا أكل أحدكم طعامًا",
+      "pl": "Gdy ktoś zje posiłek",
+      "tr": "Bir yemek yendiğinde"
     }
   },
   "fedHoused": {
@@ -951,12 +1179,16 @@ export const DUAS: Record<string, Dua> = {
     "grade": "Sahih",
     "meaning": {
       "en": "Praise be to Allah who fed us, gave us drink, sufficed us and sheltered us — and how many there are who have no one to suffice them and no one to shelter them",
-      "de": "Alles Lob gebührt Allah, der uns speiste, uns tränkte, uns genügte und uns Obdach gab – wie viele gibt es, die keinen haben, der ihnen genügt, und keinen, der ihnen Obdach gibt"
+      "de": "Alles Lob gebührt Allah, der uns speiste, uns tränkte, uns genügte und uns Obdach gab – wie viele gibt es, die keinen haben, der ihnen genügt, und keinen, der ihnen Obdach gibt",
+      "pl": "Chwała Allahowi, który nas nakarmił, napoił, zaspokoił nasze potrzeby i dał nam schronienie — a ilu jest takich, którzy nie mają nikogo, kto by ich zaspokoił, ani dał im schronienie",
+      "tr": "Bizi yediren, içiren, bize yeten ve bizi barındıran Allah'a hamdolsun. Kendisine yeten ve onu barındıran kimsesi olmayan nice insan vardır"
     },
     "occasion": {
       "en": "When he ﷺ went to bed",
       "de": "Wenn er ﷺ sich zu seinem Bett begab",
-      "ar": "إذا أوى إلى فراشه ﷺ"
+      "ar": "إذا أوى إلى فراشه ﷺ",
+      "pl": "Gdy ﷺ udawał się na swoje posłanie",
+      "tr": "Yatağına çekildiğinde ﷺ"
     }
   },
   "astaghfir": {
@@ -967,12 +1199,16 @@ export const DUAS: Record<string, Dua> = {
     "grade": "Sahih",
     "meaning": {
       "en": "I ask Allah for forgiveness and turn back to Him in repentance",
-      "de": "Ich bitte Allah um Vergebung und wende mich reuig zu Ihm"
+      "de": "Ich bitte Allah um Vergebung und wende mich reuig zu Ihm",
+      "pl": "Proszę Allaha o przebaczenie i zwracam się do Niego w skrusze",
+      "tr": "Allah'tan bağışlanma diler ve O'na tövbe ederim"
     },
     "occasion": {
       "en": "The Prophet ﷺ said it more than seventy times a day",
       "de": "Der Prophet ﷺ sprach es mehr als siebzigmal am Tag",
-      "ar": "كان النبي ﷺ يقوله في اليوم أكثر من سبعين مرة"
+      "ar": "كان النبي ﷺ يقوله في اليوم أكثر من سبعين مرة",
+      "pl": "Prorok ﷺ mówił to ponad siedemdziesiąt razy dziennie",
+      "tr": "Peygamber ﷺ bunu günde yetmişten fazla söylerdi"
     }
   },
   "nightJibril": {
@@ -983,12 +1219,16 @@ export const DUAS: Record<string, Dua> = {
     "grade": "Sahih",
     "meaning": {
       "en": "O Allah, Lord of Jibril, Mikail and Israfil, Originator of the heavens and the earth, Knower of the unseen and the seen: You judge between Your servants in what they used to differ about. Guide me, by Your permission, to the truth in what has been differed over. Indeed, You guide whom You will to a straight path.",
-      "de": "O Allah, Herr von Dschibril, Mikail und Israfil, Schöpfer der Himmel und der Erde, Kenner des Verborgenen und des Sichtbaren: Du richtest zwischen Deinen Dienern über das, worin sie uneins waren. Leite mich mit Deiner Erlaubnis zur Wahrheit in dem, worüber man uneins ist. Wahrlich, Du leitest, wen Du willst, auf einen geraden Weg."
+      "de": "O Allah, Herr von Dschibril, Mikail und Israfil, Schöpfer der Himmel und der Erde, Kenner des Verborgenen und des Sichtbaren: Du richtest zwischen Deinen Dienern über das, worin sie uneins waren. Leite mich mit Deiner Erlaubnis zur Wahrheit in dem, worüber man uneins ist. Wahrlich, Du leitest, wen Du willst, auf einen geraden Weg.",
+      "pl": "O Allahu, Panie Dżibrila, Mikaila i Israfila, Stwórco niebios i ziemi, Znawco tego, co niewidoczne i widoczne: Ty rozsądzasz między Twoimi sługami w tym, w czym się różnili. Prowadź mnie za Twoim zezwoleniem ku prawdzie w tym, w czym się różni. Zaprawdę, Ty prowadzisz, kogo chcesz, na prostą drogę.",
+      "tr": "Allah’ım! Cebrail’in, Mikail’in ve İsrafil’in Rabbi, göklerin ve yerin yaratıcısı, gaybı ve görüneni bilen! Sen kullarının ihtilaf ettikleri şeyler hakkında aralarında hüküm verirsin. İhtilaf edilen konularda beni izninle hakka ulaştır. Şüphesiz Sen dilediğini doğru yola iletirsin."
     },
     "occasion": {
       "en": "When he began the night prayer after rising from sleep",
       "de": "Zu Beginn des Nachtgebets, wenn er aus dem Schlaf aufstand",
-      "ar": "عند افتتاح صلاته إذا قام من الليل"
+      "ar": "عند افتتاح صلاته إذا قام من الليل",
+      "pl": "Na początku nocnej modlitwy, gdy wstawał ze snu",
+      "tr": "Gece namazına, uykudan kalktığında başlarken"
     }
   },
   "nightWajjahtu": {
@@ -999,12 +1239,16 @@ export const DUAS: Record<string, Dua> = {
     "grade": "Sahih",
     "meaning": {
       "en": "I have turned my face to Him who originated the heavens and the earth, as one inclined to the truth, and I am not of the polytheists. Indeed, my prayer, my sacrifice, my living and my dying are for Allah, Lord of the worlds. He has no partner. This I was commanded, and I am of the Muslims.",
-      "de": "Ich habe mein Gesicht dem zugewandt, der die Himmel und die Erde erschaffen hat, als Rechtgeleiteter, und ich gehöre nicht zu den Götzendienern. Mein Gebet, mein Opfer, mein Leben und mein Sterben gehören Allah, dem Herrn der Welten. Er hat keinen Partner. Dies wurde mir befohlen, und ich gehöre zu den Muslimen."
+      "de": "Ich habe mein Gesicht dem zugewandt, der die Himmel und die Erde erschaffen hat, als Rechtgeleiteter, und ich gehöre nicht zu den Götzendienern. Mein Gebet, mein Opfer, mein Leben und mein Sterben gehören Allah, dem Herrn der Welten. Er hat keinen Partner. Dies wurde mir befohlen, und ich gehöre zu den Muslimen.",
+      "pl": "Zwróciłem swoje oblicze ku Temu, który stworzył niebiosa i ziemię, jako ten, który podąża ku prawdzie, i nie jestem z bałwochwalców. Zaprawdę, moja modlitwa, moja ofiara, moje życie i moja śmierć należą do Allaha, Pana światów. Nie ma On wspólnika. Tak mi nakazano i jestem jednym z muzułmanów.",
+      "tr": "Yüzümü, göklerin ve yerin yaratıcısına hanif olarak çevirdim; ben müşriklerden değilim. Şüphesiz namazım, kurbanım, hayatım ve ölümüm âlemlerin Rabbi Allah içindir. O’nun ortağı yoktur. Bununla emrolundum ve ben Müslümanlardanım."
     },
     "occasion": {
       "en": "When he stood up to pray, at the opening of the prayer",
       "de": "Wenn er sich zum Gebet stellte, zu Beginn des Gebets",
-      "ar": "إذا قام إلى الصلاة، عند افتتاحها"
+      "ar": "إذا قام إلى الصلاة، عند افتتاحها",
+      "pl": "Gdy stawał do modlitwy, na jej początku",
+      "tr": "Namaza durduğunda, namazın başında"
     }
   },
   "tahajjud": {
@@ -1015,12 +1259,16 @@ export const DUAS: Record<string, Dua> = {
     "grade": "Sahih",
     "meaning": {
       "en": "O Allah, to You belongs all praise: You are the Upholder of the heavens and the earth and whoever is in them. To You belongs all praise: Yours is the dominion of the heavens and the earth and whoever is in them. To You belongs all praise: You are the Light of the heavens and the earth. To You belongs all praise: You are the Truth, Your promise is true, meeting You is true, Your word is true, Paradise is true, the Fire is true, the prophets are true, Muhammad ﷺ is true, and the Hour is true. O Allah, to You I have submitted, in You I have believed, on You I have relied, to You I have turned, for You I have disputed, and to You I have referred judgement. So forgive me what I have sent ahead and what I have left behind, what I have concealed and what I have declared. You are the One who brings forward and the One who puts back. There is no god but You.",
-      "de": "O Allah, Dir gebührt alles Lob: Du bist der Erhalter der Himmel und der Erde und dessen, was in ihnen ist. Dir gebührt alles Lob: Dein ist die Herrschaft über die Himmel und die Erde und was in ihnen ist. Dir gebührt alles Lob: Du bist das Licht der Himmel und der Erde. Dir gebührt alles Lob: Du bist die Wahrheit, Dein Versprechen ist wahr, die Begegnung mit Dir ist wahr, Dein Wort ist wahr, das Paradies ist wahr, das Feuer ist wahr, die Propheten sind wahr, Muhammad ﷺ ist wahr, und die Stunde ist wahr. O Allah, Dir habe ich mich ergeben, an Dich habe ich geglaubt, auf Dich habe ich vertraut, zu Dir habe ich mich gewandt, für Dich habe ich gestritten, und Dir habe ich das Urteil übergeben. So vergib mir, was ich vorausgeschickt und was ich zurückgelassen habe, was ich im Verborgenen und was ich offen getan habe. Du bist es, der voranstellt, und Du bist es, der zurückstellt. Es gibt keinen Gott außer Dir."
+      "de": "O Allah, Dir gebührt alles Lob: Du bist der Erhalter der Himmel und der Erde und dessen, was in ihnen ist. Dir gebührt alles Lob: Dein ist die Herrschaft über die Himmel und die Erde und was in ihnen ist. Dir gebührt alles Lob: Du bist das Licht der Himmel und der Erde. Dir gebührt alles Lob: Du bist die Wahrheit, Dein Versprechen ist wahr, die Begegnung mit Dir ist wahr, Dein Wort ist wahr, das Paradies ist wahr, das Feuer ist wahr, die Propheten sind wahr, Muhammad ﷺ ist wahr, und die Stunde ist wahr. O Allah, Dir habe ich mich ergeben, an Dich habe ich geglaubt, auf Dich habe ich vertraut, zu Dir habe ich mich gewandt, für Dich habe ich gestritten, und Dir habe ich das Urteil übergeben. So vergib mir, was ich vorausgeschickt und was ich zurückgelassen habe, was ich im Verborgenen und was ich offen getan habe. Du bist es, der voranstellt, und Du bist es, der zurückstellt. Es gibt keinen Gott außer Dir.",
+      "pl": "O Allahu, Tobie należy się wszelka chwała: Ty jesteś Podtrzymującym niebiosa i ziemię i tych, którzy w nich są. Tobie należy się wszelka chwała: Twoja jest władza nad niebiosami i ziemią i tymi, którzy w nich są. Tobie należy się wszelka chwała: Ty jesteś Światłem niebios i ziemi. Tobie należy się wszelka chwała: Ty jesteś Prawdą, Twoja obietnica jest prawdą, spotkanie z Tobą jest prawdą, Twoje słowo jest prawdą, Raj jest prawdą, Ogień jest prawdą, prorocy są prawdą, Muhammad ﷺ jest prawdą i Godzina jest prawdą. O Allahu, Tobie się poddałem, w Ciebie uwierzyłem, Tobie zaufałem, ku Tobie się zwróciłem, w Twojej sprawie się spierałem i do Ciebie odwołałem się o wyrok. Przebacz mi więc to, co uczyniłem wcześniej, i to, co później, to, co ukryłem, i to, co ujawniłem. Ty jesteś Tym, który przyspiesza, i Ty jesteś Tym, który opóźnia. Nie ma boga poza Tobą.",
+      "tr": "Allah’ım! Hamd Sanadır: Sen göklerin, yerin ve içindekilerin kayyumusun. Hamd Sanadır: Göklerin, yerin ve içindekilerin mülkü Senindir. Hamd Sanadır: Sen göklerin ve yerin nurusun. Hamd Sanadır: Sen Hak’sın, vaadin haktır, Sana kavuşmak haktır, sözün haktır, cennet haktır, cehennem haktır, peygamberler haktır, Muhammed ﷺ haktır, kıyamet saati haktır. Allah’ım! Sana teslim oldum, Sana iman ettim, Sana tevekkül ettim, Sana yöneldim, Seninle mücadele ettim ve hükmü Sana götürdüm. Bana önceden yaptıklarımı ve sonradan yaptıklarımı, gizlediklerimi ve açığa vurduklarımı bağışla. Öne alan Sensin, geri bırakan da Sensin. Senden başka ilah yoktur."
     },
     "occasion": {
       "en": "When he rose in the night to pray the night prayer (tahajjud)",
       "de": "Wenn er nachts zum Nachtgebet (Tahadschud) aufstand",
-      "ar": "إذا قام من الليل يتهجد"
+      "ar": "إذا قام من الليل يتهجد",
+      "pl": "Gdy wstawał w nocy na modlitwę nocną (tahadżdżud)",
+      "tr": "Geceleyin teheccüd namazı için kalktığında"
     }
   },
   "sajdaLaka": {
@@ -1031,12 +1279,16 @@ export const DUAS: Record<string, Dua> = {
     "grade": "Sahih",
     "meaning": {
       "en": "O Allah, to You I have prostrated, in You I have believed, and to You I have submitted. My face has prostrated to Him who created it, shaped it, and opened its hearing and sight. Blessed be Allah, the best of creators.",
-      "de": "O Allah, vor Dir habe ich mich niedergeworfen, an Dich habe ich geglaubt, und Dir habe ich mich ergeben. Mein Gesicht hat sich vor dem niedergeworfen, der es erschaffen, geformt und ihm Gehör und Sehkraft geöffnet hat. Gesegnet sei Allah, der beste der Schöpfer."
+      "de": "O Allah, vor Dir habe ich mich niedergeworfen, an Dich habe ich geglaubt, und Dir habe ich mich ergeben. Mein Gesicht hat sich vor dem niedergeworfen, der es erschaffen, geformt und ihm Gehör und Sehkraft geöffnet hat. Gesegnet sei Allah, der beste der Schöpfer.",
+      "pl": "O Allahu, przed Tobą oddałem pokłon, w Ciebie uwierzyłem i Tobie się poddałem. Moje oblicze oddało pokłon Temu, który je stworzył, ukształtował i obdarzył słuchem i wzrokiem. Błogosławiony niech będzie Allah, najlepszy ze stwórców.",
+      "tr": "Allah’ım! Sana secde ettim, Sana iman ettim, Sana teslim oldum. Yüzüm, onu yaratan, ona şekil veren, kulağını ve gözünü açan Zât’a secde etti. Yaratanların en güzeli Allah ne yücedir."
     },
     "occasion": {
       "en": "In the prostration of the night prayer",
       "de": "In der Niederwerfung des Nachtgebets",
-      "ar": "في سجوده من صلاة الليل"
+      "ar": "في سجوده من صلاة الليل",
+      "pl": "W pokłonie podczas nocnej modlitwy",
+      "tr": "Gece namazının secdesinde"
     }
   },
   "sajdaForgive": {
@@ -1047,12 +1299,16 @@ export const DUAS: Record<string, Dua> = {
     "grade": "Sahih",
     "meaning": {
       "en": "O Allah, forgive me all my sins: the small and the great, the first and the last, the open and the secret.",
-      "de": "O Allah, vergib mir alle meine Sünden: die kleinen und die großen, die ersten und die letzten, die offenen und die verborgenen."
+      "de": "O Allah, vergib mir alle meine Sünden: die kleinen und die großen, die ersten und die letzten, die offenen und die verborgenen.",
+      "pl": "O Allahu, przebacz mi wszystkie moje grzechy: małe i wielkie, pierwsze i ostatnie, jawne i ukryte.",
+      "tr": "Allah’ım! Küçük büyük, ilk son, açık gizli bütün günahlarımı bağışla."
     },
     "occasion": {
       "en": "In his prostrations",
       "de": "In seinen Niederwerfungen",
-      "ar": "في سجوده"
+      "ar": "في سجوده",
+      "pl": "W jego pokłonach",
+      "tr": "Secdelerinde"
     }
   },
   "witrRida": {
@@ -1063,12 +1319,16 @@ export const DUAS: Record<string, Dua> = {
     "grade": "Sahih",
     "meaning": {
       "en": "O Allah, I seek refuge in Your pleasure from Your displeasure, and in Your pardon from Your punishment, and I seek refuge in You from You. I cannot count Your praise; You are as You have praised Yourself.",
-      "de": "O Allah, ich suche Zuflucht bei Deinem Wohlgefallen vor Deinem Missfallen und bei Deiner Verzeihung vor Deiner Strafe, und ich suche Zuflucht bei Dir vor Dir. Ich kann Dein Lob nicht aufzählen; Du bist so, wie Du Dich selbst gelobt hast."
+      "de": "O Allah, ich suche Zuflucht bei Deinem Wohlgefallen vor Deinem Missfallen und bei Deiner Verzeihung vor Deiner Strafe, und ich suche Zuflucht bei Dir vor Dir. Ich kann Dein Lob nicht aufzählen; Du bist so, wie Du Dich selbst gelobt hast.",
+      "pl": "O Allahu, szukam schronienia w Twoim zadowoleniu przed Twoim gniewem i w Twoim wybaczeniu przed Twoją karą, i szukam u Ciebie schronienia przed Tobą. Nie jestem w stanie zliczyć Twojej chwały; Ty jesteś taki, jak sam siebie wychwaliłeś.",
+      "tr": "Allah’ım! Rızana sığınırım gazabından, affına sığınırım azabından, Sana sığınırım Senden. Sana yaraşır şekilde seni övmeyi başaramam; Sen kendini nasıl övdüysen öylesin."
     },
     "occasion": {
       "en": "At the end of the witr prayer",
       "de": "Am Ende des Witr-Gebets",
-      "ar": "في آخر وتره"
+      "ar": "في آخر وتره",
+      "pl": "Pod koniec modlitwy witr",
+      "tr": "Vitir namazının sonunda"
     }
   },
   "qunut": {
@@ -1079,12 +1339,16 @@ export const DUAS: Record<string, Dua> = {
     "grade": "Sahih",
     "meaning": {
       "en": "O Allah, guide me among those You have guided, grant me well-being among those You have granted well-being, take me into Your care among those You have taken into Your care, bless me in what You have given, and protect me from the evil of what You have decreed. Indeed, You decree and none decrees over You. Indeed, he whom You support is not humiliated, and he whom You oppose is not honoured. Blessed are You, our Lord, and Exalted.",
-      "de": "O Allah, leite mich unter denen, die Du geleitet hast, gewähre mir Wohlergehen unter denen, denen Du Wohlergehen gewährt hast, nimm mich in Deine Obhut unter denen, die Du in Deine Obhut genommen hast, segne mir, was Du gegeben hast, und bewahre mich vor dem Übel dessen, was Du bestimmt hast. Wahrlich, Du bestimmst, und über Dich wird nicht bestimmt. Wahrlich, nicht erniedrigt wird, wem Du beistehst, und nicht geehrt wird, wen Du bekämpfst. Gesegnet bist Du, unser Herr, und erhaben."
+      "de": "O Allah, leite mich unter denen, die Du geleitet hast, gewähre mir Wohlergehen unter denen, denen Du Wohlergehen gewährt hast, nimm mich in Deine Obhut unter denen, die Du in Deine Obhut genommen hast, segne mir, was Du gegeben hast, und bewahre mich vor dem Übel dessen, was Du bestimmt hast. Wahrlich, Du bestimmst, und über Dich wird nicht bestimmt. Wahrlich, nicht erniedrigt wird, wem Du beistehst, und nicht geehrt wird, wen Du bekämpfst. Gesegnet bist Du, unser Herr, und erhaben.",
+      "pl": "O Allahu, prowadź mnie wśród tych, których poprowadziłeś, obdarz mnie zdrowiem wśród tych, których nim obdarzyłeś, weź mnie w opiekę wśród tych, których wziąłeś w opiekę, pobłogosław mi to, co dałeś, i ochroń mnie przed złem tego, co przesądziłeś. Zaprawdę, Ty rozstrzygasz i nikt nie rozstrzyga nad Tobą. Zaprawdę, nie będzie poniżony ten, kogo wspierasz, i nie będzie wywyższony ten, z kim walczysz. Błogosławiony jesteś, nasz Panie, i wywyższony.",
+      "tr": "Allah’ım! Hidayet verdiklerin arasında beni de hidayete erdir, afiyet verdiklerin arasında bana da afiyet ver, dost edindiklerin arasında beni de dost edin, verdiklerini bana bereketli kıl, hükmettiğin şeylerin şerrinden beni koru. Şüphesiz hükmeden Sensin, Sana hüküm yürütülmez. Senin dost edindiğin zelil olmaz, düşman olduğun da aziz olmaz. Rabbimiz, Sen yücesin, Sen çok yücesin."
     },
     "occasion": {
       "en": "In the qunut of the witr prayer, words the Prophet ﷺ taught al-Hasan",
       "de": "Im Qunut des Witr-Gebets, Worte, die der Prophet ﷺ al-Hasan lehrte",
-      "ar": "في قنوت الوتر، كلمات علمها النبي صلى الله عليه وسلم للحسن"
+      "ar": "في قنوت الوتر، كلمات علمها النبي صلى الله عليه وسلم للحسن",
+      "pl": "W kunucie modlitwy witr, słowa, których Prorok ﷺ nauczył al-Hasana",
+      "tr": "Vitir namazının kunutunda; Peygamber ﷺ’in Hasan’a öğrettiği sözler"
     }
   },
   "afterWitr": {
@@ -1096,12 +1360,16 @@ export const DUAS: Record<string, Dua> = {
     "count": 3,
     "meaning": {
       "en": "Glory be to the King, the Most Holy",
-      "de": "Gepriesen sei der König, der Allheilige"
+      "de": "Gepriesen sei der König, der Allheilige",
+      "pl": "Chwała Królowi, Najświętszemu",
+      "tr": "Mülkün sahibi, her türlü eksiklikten uzak olan Allah'ı tenzih ederim"
     },
     "occasion": {
       "en": "After the closing salutation of the Witr prayer",
       "de": "Nach dem Friedensgruß am Ende des Witr-Gebets",
-      "ar": "بعد السلام في الوتر"
+      "ar": "بعد السلام في الوتر",
+      "pl": "Po pozdrowieniu kończącym modlitwę witr",
+      "tr": "Vitir namazında selam verdikten sonra"
     }
   },
   "yunus": {
@@ -1112,12 +1380,16 @@ export const DUAS: Record<string, Dua> = {
     "grade": "Sahih",
     "meaning": {
       "en": "There is no god but You; glory be to You. Indeed, I have been among the wrongdoers.",
-      "de": "Es gibt keinen Gott außer Dir; gepriesen seist Du. Wahrlich, ich gehörte zu den Ungerechten."
+      "de": "Es gibt keinen Gott außer Dir; gepriesen seist Du. Wahrlich, ich gehörte zu den Ungerechten.",
+      "pl": "Nie ma boga poza Tobą; chwała Tobie. Zaprawdę, byłem jednym z niesprawiedliwych.",
+      "tr": "Senden başka ilah yoktur; Sen yücesin. Şüphesiz ben zalimlerden oldum."
     },
     "occasion": {
       "en": "The call of Dhun-Nun (Yunus) when he called out in the belly of the fish",
       "de": "Der Ruf des Dhun-Nun (Yunus), als er im Bauch des Fisches rief",
-      "ar": "دعوة ذي النون إذ دعا وهو في بطن الحوت"
+      "ar": "دعوة ذي النون إذ دعا وهو في بطن الحوت",
+      "pl": "Wołanie Zun-Nuna (Jonasza), gdy wołał w brzuchu ryby",
+      "tr": "Zünnûn’un (Yunus) balığın karnında yaptığı dua"
     }
   },
   "lightGoing": {
@@ -1128,12 +1400,16 @@ export const DUAS: Record<string, Dua> = {
     "grade": "Sahih",
     "meaning": {
       "en": "O Allah, place light in my heart and light on my tongue; place light in my hearing and light in my sight; place light behind me and light before me; place light above me and light beneath me. O Allah, grant me light",
-      "de": "O Allah, lege Licht in mein Herz und Licht auf meine Zunge; lege Licht in mein Gehör und Licht in meinen Blick; lege Licht hinter mich und Licht vor mich; lege Licht über mich und Licht unter mich. O Allah, schenke mir Licht"
+      "de": "O Allah, lege Licht in mein Herz und Licht auf meine Zunge; lege Licht in mein Gehör und Licht in meinen Blick; lege Licht hinter mich und Licht vor mich; lege Licht über mich und Licht unter mich. O Allah, schenke mir Licht",
+      "pl": "O Allahu, umieść światło w moim sercu i światło na moim języku; umieść światło w moim słuchu i światło w moim wzroku; światło za mną i światło przede mną; światło nade mną i światło pode mną. O Allahu, obdarz mnie światłem",
+      "tr": "Allah'ım, kalbime nur ver, diline nur ver; kulağıma nur ver, gözüme nur ver; arkama nur ver, önüme nur ver; üstüme nur ver, altıma nur ver. Allah'ım, bana nur ihsan et"
     },
     "occasion": {
       "en": "On leaving for the prayer — the Prophet ﷺ went out to it saying this",
       "de": "Beim Aufbruch zum Gebet — der Prophet ﷺ ging mit diesen Worten zum Gebet",
-      "ar": "عند الخروج إلى الصلاة"
+      "ar": "عند الخروج إلى الصلاة",
+      "pl": "Przy wyjściu na modlitwę — Prorok ﷺ szedł na nią, wypowiadając te słowa",
+      "tr": "Namaza çıkarken — Peygamber ﷺ namaza bu sözlerle çıkmıştır"
     }
   },
   "mosqueRefuge": {
@@ -1144,12 +1420,16 @@ export const DUAS: Record<string, Dua> = {
     "grade": "Sahih",
     "meaning": {
       "en": "I seek refuge in Allah the Magnificent, in His noble Face and in His eternal authority, from the accursed Satan",
-      "de": "Ich suche Zuflucht bei Allah, dem Gewaltigen, bei Seinem edlen Angesicht und Seiner ewigen Macht vor dem verfluchten Satan"
+      "de": "Ich suche Zuflucht bei Allah, dem Gewaltigen, bei Seinem edlen Angesicht und Seiner ewigen Macht vor dem verfluchten Satan",
+      "pl": "Szukam ochrony u Allaha Wielkiego, u Jego szlachetnego Oblicza i Jego odwiecznej władzy przed przeklętym szatanem",
+      "tr": "Yüce Allah'a, O'nun kerim yüzüne ve ezelî hâkimiyetine sığınırım, kovulmuş şeytandan"
     },
     "occasion": {
       "en": "On entering the mosque — refuge from the accursed Satan",
       "de": "Beim Betreten der Moschee — Zuflucht vor dem verfluchten Satan",
-      "ar": "عند دخول المسجد"
+      "ar": "عند دخول المسجد",
+      "pl": "Przy wejściu do meczetu — ochrona przed przeklętym szatanem",
+      "tr": "Camiye girerken — kovulmuş şeytandan sığınma"
     }
   }
 };

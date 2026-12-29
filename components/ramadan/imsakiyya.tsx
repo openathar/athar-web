@@ -6,6 +6,7 @@ import { dateTag, type Locale } from "~/lib/i18n";
 import { toArabicDigits } from "~/lib/prayer-times";
 import {
   METHOD_IDS,
+  icsLang,
   isMethodId,
   ramadanIcsUrl,
   webcalUrl,
@@ -92,7 +93,7 @@ export function Imsakiyya({
   }, [query]);
 
   const { hijriYear: year, method } = table;
-  const icsUrl = ramadanIcsUrl({ base: API_BASE_URL, lat: place.lat, lon: place.lon, method, hijriYear: year, adjust, lang: locale });
+  const icsUrl = ramadanIcsUrl({ base: API_BASE_URL, lat: place.lat, lon: place.lon, method, hijriYear: year, adjust, lang: icsLang(locale) });
 
   const region = useMemo(() => new Intl.DisplayNames([dateTag(locale)], { type: "region" }), [locale]);
   const fmtDay = useMemo(

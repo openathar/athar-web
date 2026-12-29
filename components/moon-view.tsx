@@ -7,7 +7,7 @@ import * as THREE from "three";
 import { ZoomableControls, ZoomButtons, type ZoomApi, type ZoomLabels } from "~/components/cosmos-controls";
 import { SceneStars } from "~/components/earth-moon-scene";
 import { moonPhaseAt, nextMoonEvents } from "@openathar/athan-core-ts";
-import { toArabicDigits } from "~/lib/prayer-times";
+import { decimal, percent } from "~/lib/format";
 import { useTheme } from "~/lib/use-theme";
 import { useReducedMotion } from "~/lib/use-reduced-motion";
 import type { Locale } from "~/lib/i18n";
@@ -91,17 +91,14 @@ export function MoonView({
   const theme = useTheme();
   const reduced = useReducedMotion();
   const apiRef = useRef<ZoomApi | null>(null);
-  const rtl = locale === "ar";
-  const num = (v: number | string) => (rtl ? toArabicDigits(v) : String(v));
 
   const phase = moonPhaseAt(new Date());
   const events = nextMoonEvents(new Date());
-  const illuminationPct = Math.round(phase.illumination * 100);
-  const fmt = (v: number) => num(v.toFixed(1));
+  const fmt = (v: number) => decimal(v, 1, locale);
 
   const facts: [string, string, boolean][] = [
     [labels.phase, phaseNames[phase.key], true],
-    [labels.illumination, `${num(illuminationPct)}%`, true],
+    [labels.illumination, percent(phase.illumination, locale), true],
     [labels.age, `${fmt(phase.ageDays)} ${labels.days}`, true],
     [labels.nextNew, `${fmt(events.nextNewMoon)} ${labels.days}`, false],
     [labels.nextFull, `${fmt(events.nextFullMoon)} ${labels.days}`, false],

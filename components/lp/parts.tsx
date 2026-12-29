@@ -8,6 +8,18 @@ export const pad = (n: number, l: Locale) => {
   return l === "ar" ? toArabicDigits(s) : s;
 };
 
+/** Product names keep their own capitals where the text is set in capitals: Turkish would write "İPHONE". */
+export const Brands = ({ text }: { text: string }) =>
+  text.split(/(iPhone|iPad)/).map((part, i) =>
+    i % 2 ? (
+      <span key={i} lang="en">
+        {part}
+      </span>
+    ) : (
+      part
+    ),
+  );
+
 export function Section({
   id,
   eyebrow,

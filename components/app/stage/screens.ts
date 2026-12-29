@@ -52,7 +52,11 @@ export const BEADS = { x: 220, ring: 72, r: 5.2, of: 34, count: 31, gap: 0.32 } 
 
 export const KAABA = { lat: 21.4225241, lng: 39.8261818 } as const;
 
-export const SCREENS: Record<Locale, Screens> = {
+/** The languages the app was captured in; the others show the English captures (and stills). */
+export type ShotLocale = "de" | "en" | "ar";
+export const shotLocale = (l: Locale): ShotLocale => (l === "de" || l === "ar" ? l : "en");
+
+const CAPTURED: Record<ShotLocale, Screens> = {
   de: {
     city: { lat: 52.52, lng: 13.405, bearing: 137, km: 4130 },
     moon: { y: 275 },
@@ -92,4 +96,11 @@ export const SCREENS: Record<Locale, Screens> = {
     names: ["الفجر", "الشروق", "الظهر", "العصر", "المغرب", "العشاء"],
     times: ["05:33", "06:52", "12:33", "15:48", "18:15", "19:45"],
   },
+};
+
+/** English captures, so English positions, city and hours; what leaves the phone is named in the page's language. */
+export const SCREENS: Record<Locale, Screens> = {
+  ...CAPTURED,
+  pl: { ...CAPTURED.en, names: ["Fadżr", "Wschód słońca", "Zuhr", "Asr", "Maghrib", "Isza"] },
+  tr: { ...CAPTURED.en, names: ["Sabah", "Güneş", "Öğle", "İkindi", "Akşam", "Yatsı"] },
 };

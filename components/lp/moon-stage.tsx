@@ -5,7 +5,9 @@ import { Suspense, useEffect, useRef, useState } from "react";
 import { Canvas, useFrame, useLoader } from "@react-three/fiber";
 import * as THREE from "three";
 import { SceneStars } from "~/components/earth-moon-scene";
-import { gregorianToHijri, moonPhaseAt, nextMoonEvents } from "@openathar/athan-core-ts";
+import { moonPhaseAt, nextMoonEvents } from "@openathar/athan-core-ts";
+import { decimal, percent } from "~/lib/format";
+import { hijriOf } from "~/lib/hijri-names";
 import { toArabicDigits } from "~/lib/prayer-times";
 import { visitorNow } from "~/lib/visitor-now";
 import { useReducedMotion } from "~/lib/use-reduced-motion";
@@ -86,12 +88,12 @@ export function MoonStage({
   const num = (v: number | string) => (rtl ? toArabicDigits(v) : String(v));
   const phase = moonPhaseAt(date);
   const ev = nextMoonEvents(date);
-  const h = gregorianToHijri(date, locale);
-  const d1 = (v: number) => num(v.toFixed(1));
+  const h = hijriOf(date, locale);
+  const d1 = (v: number) => decimal(v, 1, locale);
 
   const facts: [string, string][] = [
     [labels.phase, phaseNames[phase.key]],
-    [labels.illumination, `${num(Math.round(phase.illumination * 100))}%`],
+    [labels.illumination, percent(phase.illumination, locale)],
     [labels.age, `${d1(phase.ageDays)} ${labels.days}`],
     [labels.nextFull, `${d1(ev.nextFullMoon)} ${labels.days}`],
     [labels.nextNew, `${d1(ev.nextNewMoon)} ${labels.days}`],
@@ -100,7 +102,7 @@ export function MoonStage({
   return (
     <>
       {part !== "facts" && (
-      <div className="lp-moon" role="img" aria-label={`${phaseNames[phase.key]}, ${Math.round(phase.illumination * 100)}%`}>
+      <div className="lp-moon" role="img" aria-label={`${phaseNames[phase.key]}, ${percent(phase.illumination, locale)}`}>
         <Canvas camera={{ position: CAMERA, fov: 34 }} dpr={[1, 1.75]} gl={{ alpha: true }}>
           <SceneStars />
           <Suspense fallback={null}>

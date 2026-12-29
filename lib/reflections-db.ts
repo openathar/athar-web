@@ -35,9 +35,11 @@ function getPool(): Pool | null {
 export type LiveReflection = {
   id: number;
   verse: string;
-  field: Record<Locale, string>;
-  observation: Record<Locale, string>;
+  /** The table has German, English and Arabic; Polish and Turkish pages show the English text of such a row. */
+  field: Record<DbLocale, string>;
+  observation: Record<DbLocale, string>;
 };
+type DbLocale = Exclude<Locale, "pl" | "tr">;
 
 /** All approved ('live') rows. The table is tiny (dozens), so one query is cheaper than clever sampling. */
 export async function allLiveReflections(): Promise<LiveReflection[]> {

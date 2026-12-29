@@ -33,6 +33,30 @@ const QURAN = {
       "source": "QuranEnc.com",
       "url": "https://quranenc.com/en/browse/german_bubenheim",
       "terms": "https://quranenc.com/en/browse/german_bubenheim"
+    },
+    "tr": {
+      "key": "turkish_shahin",
+      "version": "1.0.1",
+      "lastUpdate": "2026-12-17",
+      "title": "Turkish Translation - Dr. Ali Ozek and others",
+      "publisher": "Translated by Ali Ozek and others, developed under the supervision of Rowad Translation Center. The original translation is available for expressing opinion, evaluation, and continuous development.",
+      "versionFrom": "https://quranenc.com/api/v1/translations/list",
+      "credit": "Dr. Ali Ozek and others",
+      "source": "QuranEnc.com",
+      "url": "https://quranenc.com/en/browse/turkish_shahin",
+      "terms": "https://quranenc.com/en/browse/turkish_shahin"
+    },
+    "pl": {
+      "key": "polish_buczacki",
+      "title": "Koran (Al-Koran), tłum. Jan Murza Tarak Buczacki, Warszawa 1858",
+      "credit": "Jan Murza Tarak Buczacki, 1858",
+      "source": "Wikiźródła (pl.wikisource.org)",
+      "url": "https://pl.wikisource.org/wiki/Koran_(tłum._Buczacki,_1858)",
+      "page": "Koran (tłum. Buczacki, 1858)/całość",
+      "revid": 3591223,
+      "scans": "https://commons.wikimedia.org/wiki/Category:Koran_(Buczacki)",
+      "licence": "public domain",
+      "note": "Public domain (1858; translator died in the 19th century; PD-old on Wikisource). Verse numbers are Buczacki's own — each Hafs key names his verse in `buczacki`. Footnotes (commentary by Władysław Kościuszko) are not taken."
     }
   },
   "verses": {
@@ -45,6 +69,15 @@ const QURAN = {
       "de": {
         "text": "Sag: Er ist Allah, Einer,",
         "footnotes": ""
+      },
+      "tr": {
+        "text": "De ki : O, Allah birdir.",
+        "footnotes": ""
+      },
+      "pl": {
+        "text": "Mów Mahomecie! Bóg jest jeden!",
+        "footnotes": "",
+        "buczacki": "112:1"
       }
     },
     "112:2": {
@@ -56,6 +89,15 @@ const QURAN = {
       "de": {
         "text": "Allah, der Überlegene.",
         "footnotes": ""
+      },
+      "tr": {
+        "text": "Allah sameddir.",
+        "footnotes": ""
+      },
+      "pl": {
+        "text": "Jest on Bogiem do którego wszystkie jestestwa podnoszą głos w swoich potrzebach.",
+        "footnotes": "",
+        "buczacki": "112:2"
       }
     },
     "112:3": {
@@ -67,6 +109,15 @@ const QURAN = {
       "de": {
         "text": "Er hat nicht gezeugt und ist nicht gezeugt worden,",
         "footnotes": ""
+      },
+      "tr": {
+        "text": "O, doğurmamış ve doğmamıştır.",
+        "footnotes": ""
+      },
+      "pl": {
+        "text": "On nie rodził z siebie nikogo, i sam się nie rodził.",
+        "footnotes": "",
+        "buczacki": "112:3"
       }
     },
     "112:4": {
@@ -78,6 +129,15 @@ const QURAN = {
       "de": {
         "text": "und niemand ist Ihm jemals gleich.",
         "footnotes": ""
+      },
+      "tr": {
+        "text": "Onun hiçbir dengi yoktur.",
+        "footnotes": ""
+      },
+      "pl": {
+        "text": "Nikt nie jest Mu równym ani podobnym! On jest bez początku pierwszym, bez końca ostatnim!",
+        "footnotes": "",
+        "buczacki": "112:4"
       }
     },
     "113:1": {
@@ -89,6 +149,15 @@ const QURAN = {
       "de": {
         "text": "Sag: Ich nehme Zuflucht beim Herrn des Tagesanbruchs",
         "footnotes": ""
+      },
+      "tr": {
+        "text": "De ki: Sabahın Rabbine sığınırım!",
+        "footnotes": ""
+      },
+      "pl": {
+        "text": "Mów Mahomecie! Uciekam się pod obronę Pana jutrzenki.",
+        "footnotes": "",
+        "buczacki": "113:1"
       }
     },
     "113:2": {
@@ -100,6 +169,15 @@ const QURAN = {
       "de": {
         "text": "vor dem Übel dessen, was Er erschaffen hat,",
         "footnotes": ""
+      },
+      "tr": {
+        "text": "Yarattığı şeylerin şerrinden,",
+        "footnotes": ""
+      },
+      "pl": {
+        "text": "Strzegąc się złośliwości nie dobrych stworzeń.",
+        "footnotes": "",
+        "buczacki": "113:2"
       }
     },
     "113:3": {
@@ -111,6 +189,15 @@ const QURAN = {
       "de": {
         "text": "und vor dem Übel der Dunkelheit, wenn sie zunimmt,",
         "footnotes": ""
+      },
+      "tr": {
+        "text": "karanlığı çöktüğü zaman gecenin şerrinden,",
+        "footnotes": ""
+      },
+      "pl": {
+        "text": "Nocnych przypadków i nieszczęść które spotykają rodzaj ludzki.",
+        "footnotes": "",
+        "buczacki": "113:3"
       }
     },
     "113:4": {
@@ -122,6 +209,15 @@ const QURAN = {
       "de": {
         "text": "und vor dem Übel der Knotenanbläserinnen",
         "footnotes": ""
+      },
+      "tr": {
+        "text": "düğümlere üfürüp büyü yapan üfürükçülerin şerrinden",
+        "footnotes": ""
+      },
+      "pl": {
+        "text": "Oraz czarów babskich, wiązań węzłów.",
+        "footnotes": "",
+        "buczacki": "113:4"
       }
     },
     "113:5": {
@@ -133,6 +229,15 @@ const QURAN = {
       "de": {
         "text": "und vor dem Übel eines (jeden) Neidenden, wenn er neidet.",
         "footnotes": ""
+      },
+      "tr": {
+        "text": "ve kıskandığı vakit kıskanç kişinin şerrinden.",
+        "footnotes": ""
+      },
+      "pl": {
+        "text": "Złośliwości zazdrośnych i ich czynów.",
+        "footnotes": "",
+        "buczacki": "113:5"
       }
     },
     "114:1": {
@@ -144,6 +249,15 @@ const QURAN = {
       "de": {
         "text": "Sag: Ich nehme Zuflucht beim Herrn der Menschen,",
         "footnotes": ""
+      },
+      "tr": {
+        "text": "De ki: İnsanların ilâhına sığınırım!",
+        "footnotes": ""
+      },
+      "pl": {
+        "text": "Mów Mahomecie! Ufność moją pokładam w Panu ludów,",
+        "footnotes": "",
+        "buczacki": "114:1"
       }
     },
     "114:2": {
@@ -155,6 +269,15 @@ const QURAN = {
       "de": {
         "text": "dem König der Menschen,",
         "footnotes": ""
+      },
+      "tr": {
+        "text": "İnsanların Melikine (mutlak sahip ve hakimine),",
+        "footnotes": ""
+      },
+      "pl": {
+        "text": "Królu ludów.",
+        "footnotes": "",
+        "buczacki": "114:2"
       }
     },
     "114:3": {
@@ -166,6 +289,15 @@ const QURAN = {
       "de": {
         "text": "dem Gott der Menschen,",
         "footnotes": ""
+      },
+      "tr": {
+        "text": "insanların Rabbine sığınırım,",
+        "footnotes": ""
+      },
+      "pl": {
+        "text": "Prawdziwym Bogu wszech świata.",
+        "footnotes": "",
+        "buczacki": "114:3"
       }
     },
     "114:4": {
@@ -177,6 +309,15 @@ const QURAN = {
       "de": {
         "text": "vor dem Übel des Einflüsterers, des Davonschleichers,",
         "footnotes": ""
+      },
+      "tr": {
+        "text": "(insan Allah'ı andığında) pusuya çekilen şeytanının şerrinden,",
+        "footnotes": ""
+      },
+      "pl": {
+        "text": "Strzegąc się złośliwych zwodnictw szatańskich,",
+        "footnotes": "",
+        "buczacki": "114:4"
       }
     },
     "114:5": {
@@ -188,6 +329,15 @@ const QURAN = {
       "de": {
         "text": "der in die Brüste der Menschen einflüstert,",
         "footnotes": ""
+      },
+      "tr": {
+        "text": "insanların kalplerine vesvese sokan,",
+        "footnotes": ""
+      },
+      "pl": {
+        "text": "Które czynią podniety w sercu ludzkiem oraz,",
+        "footnotes": "",
+        "buczacki": "114:5"
       }
     },
     "114:6": {
@@ -199,6 +349,15 @@ const QURAN = {
       "de": {
         "text": "von den Ginn und den Menschen.",
         "footnotes": ""
+      },
+      "tr": {
+        "text": "cin ve insanlardan.",
+        "footnotes": ""
+      },
+      "pl": {
+        "text": "Od napaści złych duchów i ludzi niegodziwych.",
+        "footnotes": "",
+        "buczacki": "114:6"
       }
     },
     "2:285": {
@@ -210,6 +369,15 @@ const QURAN = {
       "de": {
         "text": "Der Gesandte (Allahs) glaubt an das, was zu ihm von seinem Herrn (als Offenbarung) herabgesandt worden ist, und ebenso die Gläubigen; alle glauben an Allah, Seine Engel, Seine Bücher und Seine Gesandten - Wir machen keinen Unterschied bei jemandem von Seinen Gesandten. Und sie sagen: „Wir hören und gehorchen. (Gewähre uns) Deine Vergebung, unser Herr! Und zu Dir ist der Ausgang.",
         "footnotes": ""
+      },
+      "tr": {
+        "text": "Peygamber, Rabbi tarafından kendisine indirilene iman etti, müminler de (iman ettiler). Her biri Allah’a, meleklerine, kitaplarına, peygamberlerine iman ettiler. «Allah'ın peygamberlerinden hiçbirini (diğerinden) ayırt etmeyiz. İşittik ve itaat ettik; Rabbimiz, bağışlamanı dileriz. Dönüş sanadır.» dediler.",
+        "footnotes": ""
+      },
+      "pl": {
+        "text": "Prorok uwierzył w to, co wam Bóg zesłał, wiarę Jego przyjęli wierni i wszyscy uwierzyli w Boga, Jego Aniołów, święte księgi i Jego posłańców; ja między nimi nie czynię różnicy, bo wszyscy powiedzieli: Panie! usłuchaliśmy głosu Twojego i byliśmy Tobie posłuszni, wzywamy Twego miłosierdzia: powrócimy do Ciebie w dzień zmartwychwstania.",
+        "footnotes": "",
+        "buczacki": "2:285"
       }
     },
     "2:286": {
@@ -221,6 +389,15 @@ const QURAN = {
       "de": {
         "text": "Allah erlegt keiner Seele mehr auf, als sie zu leisten vermag. Ihr kommt (nur) zu, was sie verdient hat, und angelastet wird ihr (nur), was sie verdient hat. „Unser Herr, belange uns nicht, wenn wir (etwas) vergessen oder einen Fehler begehen. Unser Herr, lege uns keine Bürde auf, wie Du sie denjenigen vor uns auferlegt hast. Unser Herr, bürde uns nichts auf, wozu wir keine Kraft haben. Verzeihe uns, vergib uns und erbarme Dich unser! Du bist unser Schutzherr. So verhilf uns zum Sieg über das ungläubige Volk!",
         "footnotes": ""
+      },
+      "tr": {
+        "text": "Allah her şahsı, ancak gücünün yettiği ölçüde mükellef kılar. Herkesin kazandığı (hayır) kendine, yapacağı (şer) de kendinedir. Rabbimiz! Unutursak veya hataya düşersek bizi sorumlu tutma. Ey Rabbimiz! Bizden öncekilere yüklediğin gibi bize de ağır bir yük yükleme. Ey Rabbimiz! Bize gücümüzün yetmediği işler de yükleme! Bizi affet! Bizi bağışla! Bize acı! Sen bizim mevlâmızsın. Kâfirler topluluğuna karşı bize yardım et!",
+        "footnotes": ""
+      },
+      "pl": {
+        "text": "Bóg nic nie będzie wymagał nad wasze siły; każdy mieć będzie za sobą swe dobre uczynki, a przeciw sobie złe które sprawił. Panie! nie karz nas za występki, przez zapomnienie lub nieświadomość spełnione. Przebacz nam błędy nasze, i nie wkładaj na nas ciężaru, który nosili nasi ojcowie, ani obciążaj nas nad nasze siły. Przebaczenie i pobłażanie rozciągnij na Twe sługi, miej politowanie nad nimi. Ty jesteś naszym Panem, wspieraj nas przeciw niewiernym narodom.",
+        "footnotes": "",
+        "buczacki": "2:286"
       }
     }
   }

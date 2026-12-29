@@ -5,7 +5,7 @@ import dynamic from "next/dynamic";
 import { EarthMoonSection } from "~/components/earth-moon-section";
 import type { ZoomLabels } from "~/components/cosmos-controls";
 import type { CosmosPlace } from "~/components/cosmos-place";
-import { placeFromTimezone } from "~/lib/timezones";
+import { cityName, placeFromTimezone } from "~/lib/timezones";
 import type { Dict } from "~/lib/dictionaries";
 import type { Locale } from "~/lib/i18n";
 
@@ -44,8 +44,8 @@ export function CosmosTabs({ locale, cosmos, earth, map, zoom, showMoon = true }
     const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
     const known = placeFromTimezone(tz);
     const p = known ?? { city: "Amman", lat: 31.9539, lon: 35.9106 };
-    setPlace({ label: p.city, lat: p.lat, lon: p.lon, zone: known ? tz : "Asia/Amman", current: true });
-  }, []);
+    setPlace({ label: cityName(p, locale), lat: p.lat, lon: p.lon, zone: known ? tz : "Asia/Amman", current: true });
+  }, [locale]);
 
   const strip = { ...earth, ...map, source: earth.source };
 

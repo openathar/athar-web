@@ -28,4 +28,16 @@ export const DAY_COPY: Record<Locale, DayCopy> = {
     clock: "أوقات تقريبية حسب ساعتك.",
     share: "مشاركة",
   },
+  pl: {
+    zone: "Godziny według twojej strefy czasowej, obliczone na twoim urządzeniu.",
+    here: "Godziny dla miejsca, w którym jesteś, obliczone na twoim urządzeniu.",
+    clock: "Godziny przybliżone, według twojego zegara.",
+    share: "Udostępnij",
+  },
+  tr: {
+    zone: "Vakitler saat dilimine göre, cihazında hesaplandı.",
+    here: "Vakitler bulunduğun yere göre, cihazında hesaplandı.",
+    clock: "Saatine göre yaklaşık vakitler.",
+    share: "Paylaş",
+  },
 };

@@ -23,7 +23,7 @@ import { LiveApi } from "~/components/lp/scenes/live-api";
 import { Sprout } from "~/components/lp/scenes/sprout";
 import "~/components/lp/scenes/scenes.css";
 import { TreeStage } from "~/components/lp/tree-stage";
-import { pad } from "~/components/lp/parts";
+import { Brands, pad } from "~/components/lp/parts";
 import { Reveal } from "~/components/reveal";
 import { TwoBooks } from "~/components/lp/signs/two-books";
 import { DRAFT_MODEL, signsFor } from "~/components/lp/signs/signs";
@@ -308,7 +308,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       <section className="lp-wrap" id="app" aria-labelledby="lp-appband-title">
         <div className="lp-appband">
           <div>
-            <p className="lp-eyebrow mono">{app.band.eyebrow}</p>
+            <p className="lp-eyebrow mono"><Brands text={app.band.eyebrow} /></p>
             <h2 className="title-l" id="lp-appband-title">{app.band.title}</h2>
             <p className="lp-lead">{app.band.lead}</p>
             <dl className="lp-only">

@@ -134,8 +134,11 @@ chapter names plain — no poetic metaphors). Server constants (locales,
 
 ## Languages
 
-DE / EN / AR — copy lives in `lib/dictionaries.ts`, locale routing via
-`app/[locale]`.
+EN / DE / AR / PL / TR (`lib/i18n.ts`) — copy lives in `lib/dictionaries.ts` and the
+`lib/*-copy.ts` files, locale routing via `app/[locale]`. Polish and Turkish follow the app's
+wording (`mobile/src/lib/i18n.ts`): Hijri months in `lib/hijri-names.ts`, numbers and percent in
+`lib/format.ts`; Qur'an verses only as the app carries them (`data/quran/app-editions.json`,
+from `scripts/sync-day-duas.mjs`), and the app page shows the English captures.
 
 ## APM (Agent Package Manager)
 

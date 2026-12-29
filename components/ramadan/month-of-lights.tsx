@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { moonPhaseAt } from "@openathar/athan-core-ts";
+import { percent } from "~/lib/format";
 import { dateTag, type Locale } from "~/lib/i18n";
 import { dayAt } from "~/lib/month-arc";
 import { toArabicDigits } from "~/lib/prayer-times";
@@ -188,7 +189,7 @@ export function MonthOfLights({
                   tabIndex={today === null || day === tab ? undefined : -1}
                   aria-current={day === now ? "date" : undefined}
                   suppressHydrationWarning
-                  aria-label={`${dayOf(day)} · ${dateOf(r.date)} · ${moons[i].name} ${num(moons[i].percent)}%`}
+                  aria-label={`${dayOf(day)} · ${dateOf(r.date)} · ${moons[i].name} ${percent(moons[i].percent / 100, locale)}`}
                   onPointerEnter={() => setSeen(day)}
                   onFocus={() => {
                     setSeen(day);

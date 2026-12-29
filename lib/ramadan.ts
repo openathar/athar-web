@@ -1,4 +1,5 @@
 import { Methods, PrayerTimes, formatLocalTime, gregorianToHijri, hijriToGregorian } from "@openathar/athan-core-ts";
+import type { Locale } from "./i18n.ts";
 import { utcOffsetHoursForZone } from "./prayer-times.ts";
 
 /**
@@ -114,6 +115,8 @@ export function buildRamadanTable(opts: {
 }
 
 export type IcsLang = "en" | "de" | "ar";
+/** The API names the events in three languages; the others get English. */
+export const icsLang = (l: Locale): IcsLang => (l === "de" || l === "ar" ? l : "en");
 
 /**
  * Abo-Adresse `GET /v1/ramadan.ics` (gemeinsamer Vertrag mit der API).

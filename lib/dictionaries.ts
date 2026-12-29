@@ -560,4 +560,318 @@ export const dictionaries: Record<Locale, Dict> = {
       backHome: "→ العودة إلى أثر",
     },
   },
+  pl: {
+    meta: {
+      title: "Athar – darmowa platforma islamska bez reklam",
+      description:
+        "Czasy modlitw, kibla, Koran i azkary. W 100% za darmo, bez reklam, bez śledzenia. Otwarty kod, zbudowane jako sadaka dżarija.",
+    },
+    ayah: {
+      text: "I zapisujemy, co oni przygotowali pierwej i co pozostawili (ich athar).",
+      ref: "Sura Ja-Sin 36:12",
+    },
+    hero: {
+      name: "Athar",
+      meaning: "ślad · odcisk stopy · to, co zostaje",
+      cta: "Znajdź swój athar",
+      ctaSecondary: "Zobacz architekturę",
+    },
+    map: {
+      useLocation: "Użyj mojej lokalizacji",
+      locating: "Ustalam położenie…",
+      denied: "Lokalizacja jest niedostępna. Wybierz miasto z listy.",
+      myLocation: "Moja lokalizacja",
+      next: "Następna",
+      source: "Źródło: athan-core",
+      live: "na żywo",
+      offline: "ostatnie znane wartości",
+      names: { fajr: "Fadżr", dhuhr: "Zuhr", asr: "Asr", maghrib: "Maghrib", isha: "Isza" },
+    },
+    cosmos: {
+      label: "słońce i księżyc",
+      heading: "Dwa światła, jeden zegar",
+      intro:
+        "Czasy modlitw wyznacza położenie słońca, a miesiące – księżyc. Te dwa światła odmierzały czas na długo przed nami. Obróć globus, przybliż go i zobacz, jak księżyc krąży po swojej orbicie.",
+      tabs: { earth: "Ziemia", moon: "Księżyc", map: "Mapa" },
+      moonView: {
+        phase: "Faza",
+        illumination: "Oświetlenie",
+        age: "Wiek księżyca",
+        nextNew: "Do nowiu",
+        nextFull: "Do pełni",
+        hint: "Oświetlona część odpowiada prawdziwej fazie z dzisiejszego nieba. Przeciągnij, aby obrócić, przewiń, aby przybliżyć.",
+        days: "dnia",
+      },
+    },
+    status: {
+      badge: "Pre-Alpha",
+      text: "Budujemy na oczach wszystkich. Rdzeń obliczeń jest opublikowany, publiczne API działa, następna w kolejce jest aplikacja mobilna.",
+    },
+    what: {
+      heading: "Co powstaje",
+      items: [
+        { title: "Dokładne czasy modlitw", body: "Obliczenia astronomiczne bez internetu (MWL, ISNA, Umm al-Kura i inne). Wystarczy raz ustalić miejsce, potem połączenie nie jest potrzebne." },
+        { title: "Kompas kibli", body: "Czujniki urządzenia i obliczenia na miejscu. Działa bez sieci." },
+        { title: "Koran i azkary", body: "Mushaf bez internetu w kilku językach i krojach pisma, Hisn al-Muslim, rukja i codzienne azkary." },
+        { title: "Postępy bez podglądania", body: "Cele chatmy, cyfrowy tasbih i panel na ramadan. Twoje dane zostają u ciebie." },
+        { title: "Publiczne API", body: "Darmowe API z limitem zapytań: czasy modlitw, kibla, kalendarz hidżry, księżyc i wyszukiwanie miast. Każdy może na nim budować." },
+      ],
+    },
+    promise: {
+      heading: "Nasza obietnica",
+      items: [
+        "Żadnych reklam. Nigdy.",
+        "Bez śledzenia, bez sprzedaży danych, bez zewnętrznych narzędzi analitycznych.",
+        "Bez płatnych treści, bez wersji premium, bez abonamentów.",
+        "W pełni otwarty kod, który każdy może sprawdzić.",
+      ],
+    },
+    earth: {
+      pickHint: "Kliknij dowolne miejsce na Ziemi, aby zobaczyć tamtejsze czasy modlitw.",
+      currentLocation: "Bieżące miejsce:",
+      timesFor: "Czasy modlitw:",
+      names: { fajr: "Fadżr", dhuhr: "Zuhr", asr: "Asr", maghrib: "Maghrib", isha: "Isza" },
+      dayNight: "Dzień i noc obliczone z położenia słońca",
+      moonPhase: "Księżyc",
+      phaseNames: {
+        "new": "Nów",
+        "waxing-crescent": "Przybywający sierp",
+        "first-quarter": "Pierwsza kwadra",
+        "waxing-gibbous": "Księżyc przybywający",
+        "full": "Pełnia",
+        "waning-gibbous": "Księżyc ubywający",
+        "last-quarter": "Ostatnia kwadra",
+        "waning-crescent": "Ubywający sierp"
+      },
+      source: "źródło",
+    },
+    signs: {
+      heading: "Księga zapisana i księga widzialna",
+      intro:
+        "Tradycja islamska nazywa Koran „księgą zapisaną”, a stworzenie „księgą widzialną”: jedna prawda, dwie księgi. Arabskie słowo aja znaczy zarazem „werset” i „znak”. Żadna z tych ksiąg nie ma tu dowodzić drugiej.",
+      revealed: "Objawienie",
+      observed: "Obserwacja",
+      draft: "szkic: {model}, uruchomiony lokalnie · sprawdzone przez redakcję",
+      next: "Kolejny znak",
+    },
+    dates: {
+      label: "kalendarz islamski",
+      heading: "Co przed nami",
+      intro: "Daty są liczone na miejscu od dzisiejszego dnia. To nie sztywna lista: zawsze widzisz najbliższe terminy.",
+      hijriYear: "r. H.",
+      today: "Dziś",
+    },
+    sky: {
+      label: "dziś na niebie",
+      heading: "Niebo tej nocy",
+      intro: "Obliczone na miejscu dla dzisiejszej daty: prawdziwa faza księżyca i najbliższe zjawiska.",
+      moon: "Księżyc",
+      illuminated: "oświetlenia",
+      nextFull: "Następna pełnia",
+      nextNew: "Następny nów",
+      days: "dni",
+    },
+    legacy: {
+      label: "pytanie, od którego się zaczęło",
+      heading: "Kod przeżywa swoich autorów",
+      body: [
+        "Programy napisane w latach dziewięćdziesiątych działają do dziś. Ich autorzy dawno zajmują się czymś innym, ich nazwisk nigdzie nie widać, a kod pracuje dalej.",
+        "Ta platforma wyrasta z tego samego pytania: co z niej będzie działać, gdy nikt się już nią nie zajmie?",
+      ],
+    },
+    campaign: {
+      label: "mój athar",
+      heading: "Mój athar",
+      meta: ["commit  athar", "autor   ahmad al zoubi", "data    2026 —"],
+      body: [
+        "Buduję tę platformę, żeby została: za darmo, bez reklam, bez śledzenia.",
+        "A dopóki ktoś się z nią modli, nagroda trwa.",
+        "Mój athar to inspirować innych. Twoim może być linijka kodu, drzewo albo ślad w sercu dziecka, które widziało, jak żyjesz.",
+      ],
+      closing: "Znajdź swój athar.",
+      cta: "Śledź projekt",
+    },
+    roadmap: {
+      heading: "Plan",
+      phases: [
+        { title: "Narzędzia w przeglądarce", body: "Czasy modlitw (na żywo, dla twojego miejsca), kompas kibli i kalendarz hidżry działają już w twojej przeglądarce.", state: "Działa" },
+        { title: "Rdzeń obliczeń", body: "Jedna wspólna biblioteka do czasów modlitw, kibli i przeliczania dat hidżry, opublikowana w Maven Central. Strona liczy na miejscu dzięki wersji w TypeScripcie, której zgodności pilnują testy referencyjne; publiczne API korzysta z biblioteki bezpośrednio.", state: "Działa" },
+        { title: "Publiczne API", body: "Darmowe, z limitem zapytań. Pod adresem api.openathar.org działa 21 punktów końcowych: czasy modlitw (dzień, zakres dat, wiele miejsc naraz, następna modlitwa, kanał kalendarza), godziny postu na ramadan (także jako kanał kalendarza), tekst Koranu i przekłady, kibla, kalendarz hidżry, ważne daty, księżyc i wyszukiwanie miast, z trwałym buforowaniem tam, gdzie odpowiedź nie może się zmienić. Są też darmowe klucze API, które tworzysz bez pośredników, i portal dla programistów, w którym wypróbujesz zapytania na żywo. Azkary dopiero dojdą.", state: "Działa" },
+        { title: "Aplikacje mobilne", body: "Android i iOS: praca bez internetu, niezawodne powiadomienia o adhanie, widżety i Live Activities. Pierwsza wersja jest gotowa, teraz pora na publikację w sklepach.", state: "W toku" },
+        { title: "AI objaśnia Koran", body: "AI, która objaśnia Koran w świetle nauki i łączy go z tekstem, filmem i obrazami, jakich dotąd nie było.", state: "Wizja" },
+      ],
+    },
+    theme: { light: "Przełącz na jasny", dark: "Przełącz na ciemny" },
+    nav: { language: "Język", developers: "API" },
+    footer: {
+      madeAs: "Zbudowane jako sadaka dżarija.",
+      source: "Kod źródłowy",
+      imprint: "Nota prawna",
+    },
+    devs: {
+      meta: {
+        title: "Athar API – darmowe czasy modlitw, kibla, kalendarz hidżry i księżyc dla programistów",
+        description:
+          "Darmowe REST API z limitem zapytań: czasy modlitw (dzień, zakres dat, wiele miejsc naraz, kanał kalendarza), kibla, kalendarz hidżry, daty islamskie, faza księżyca i wyszukiwanie miast. Bez konta, bez e-maila, z kluczem API na wyższy limit, który tworzysz bez pośredników.",
+      },
+      backHome: "← Wróć do Athar",
+    },
+  },
+  tr: {
+    meta: {
+      title: "Athar – ücretsiz, reklamsız İslami platform",
+      description:
+        "Namaz vakitleri, kıble, Kur’an ve zikirler. %100 ücretsiz, reklam yok, takip yok. Açık kaynak, sadaka-i cariye olarak yapıldı.",
+    },
+    ayah: {
+      text: "İşlediklerini ve eserlerini (âsârahum) yazan Biziz.",
+      ref: "Yasin Suresi 36:12",
+    },
+    hero: {
+      name: "Athar",
+      meaning: "iz · ayak izi · geride kalan",
+      cta: "Kendi izini bul",
+      ctaSecondary: "Mimariye göz at",
+    },
+    map: {
+      useLocation: "Konumumu kullan",
+      locating: "Konum bulunuyor…",
+      denied: "Konum alınamadı. Lütfen bir şehir seç.",
+      myLocation: "Konumum",
+      next: "Sıradaki",
+      source: "Kaynak: athan-core",
+      live: "canlı",
+      offline: "bilinen son değerler",
+      names: { fajr: "Sabah", dhuhr: "Öğle", asr: "İkindi", maghrib: "Akşam", isha: "Yatsı" },
+    },
+    cosmos: {
+      label: "güneş ve ay",
+      heading: "İki ışık, tek saat",
+      intro:
+        "Namaz vakitlerini güneşin konumu, ayları ise ay belirler. Bu iki ışık, zamanı bizden çok önce de ölçüyordu. Küreyi çevir, yakınlaş ve ayın yörüngesinde dönüşünü izle.",
+      tabs: { earth: "Dünya", moon: "Ay", map: "Harita" },
+      moonView: {
+        phase: "Evre",
+        illumination: "Aydınlanma",
+        age: "Ayın yaşı",
+        nextNew: "Yeni aya kalan",
+        nextFull: "Dolunaya kalan",
+        hint: "Aydınlık kısım, ayın bu geceki gerçek evresini gösterir. Döndürmek için sürükle, yakınlaşmak için kaydır.",
+        days: "gün",
+      },
+    },
+    status: {
+      badge: "Pre-Alpha",
+      text: "Her şeyi açıkta yapıyoruz. Hesaplama çekirdeği yayınlandı, herkese açık API çalışıyor, sırada mobil uygulama var.",
+    },
+    what: {
+      heading: "Neler yapıyoruz",
+      items: [
+        { title: "Hassas hesaplanmış namaz vakitleri", body: "İnternetsiz astronomik hesap (MWL, ISNA, Ümmü’l-Kurâ ve diğerleri). Konumun bir kez belirlenmesi yeter, sonrasında bağlantı gerekmez." },
+        { title: "Kıble pusulası", body: "Cihazın sensörleri ve cihazda yapılan hesap. İnternet olmadan çalışır." },
+        { title: "Kur’an ve zikirler", body: "Birden çok dilde ve yazı tipinde çevrimdışı Mushaf, Hısnü’l-Müslim, rukye ve günlük zikirler." },
+        { title: "Gözetlemeden takip", body: "Hatim hedefleri, dijital tesbih ve Ramazan paneli. Verilerin sende kalır." },
+        { title: "Herkese açık API", body: "Namaz vakitleri, kıble, hicri takvim, ay ve şehir arama için ücretsiz, istek sınırı olan bir API. Başka geliştiriciler de üzerine bir şeyler kurabilsin diye." },
+      ],
+    },
+    promise: {
+      heading: "Sözümüz",
+      items: [
+        "Reklam yok. Hiçbir zaman.",
+        "Takip yok, veri satışı yok, üçüncü taraf analiz araçları yok.",
+        "Ücretli içerik yok, premium sürüm yok, abonelik yok.",
+        "Tamamen açık kaynak, herkes inceleyebilir.",
+      ],
+    },
+    earth: {
+      pickHint: "Oradaki namaz vakitlerini görmek için dünyada bir noktaya tıkla.",
+      currentLocation: "Şu anki konum:",
+      timesFor: "Namaz vakitleri:",
+      names: { fajr: "Sabah", dhuhr: "Öğle", asr: "İkindi", maghrib: "Akşam", isha: "Yatsı" },
+      dayNight: "Gece ve gündüz, güneşin konumundan hesaplanır",
+      moonPhase: "Ay",
+      phaseNames: {
+        "new": "Yeni ay",
+        "waxing-crescent": "Büyüyen hilal",
+        "first-quarter": "İlk dördün",
+        "waxing-gibbous": "Büyüyen ay",
+        "full": "Dolunay",
+        "waning-gibbous": "Küçülen ay",
+        "last-quarter": "Son dördün",
+        "waning-crescent": "Küçülen hilal"
+      },
+      source: "kaynak",
+    },
+    signs: {
+      heading: "Yazılı kitap ve görünen kitap",
+      intro:
+        "İslam geleneği Kur’an’a “yazılı kitap”, kâinata “görünen kitap” der: tek hakikat, iki kitap. Arapçada ayet kelimesi hem Kur’an ayeti hem de “işaret” demektir. Burada iki kitaptan hiçbiri ötekine delil olarak sunulmaz.",
+      revealed: "Vahiy",
+      observed: "Gözlem",
+      draft: "taslak: {model}, yerel olarak çalıştırıldı · editör kontrolünden geçti",
+      next: "Başka bir ayet",
+    },
+    dates: {
+      label: "hicri takvim",
+      heading: "Yaklaşan günler",
+      intro: "Bugünün tarihinden yola çıkarak cihazda hesaplanır. Sabit bir liste değil, hep sıradaki gerçek tarihler.",
+      hijriYear: "hicri",
+      today: "Bugün",
+    },
+    sky: {
+      label: "bugün gökyüzünde",
+      heading: "Bu geceki gökyüzü",
+      intro: "Bugünün tarihine göre cihazda hesaplanır: ayın gerçek evresi ve yaklaşan gök olayları.",
+      moon: "Ay",
+      illuminated: "aydınlık",
+      nextFull: "Sonraki dolunay",
+      nextNew: "Sonraki yeni ay",
+      days: "gün",
+    },
+    legacy: {
+      label: "her şeyin başındaki soru",
+      heading: "Kod, yazanından uzun yaşar",
+      body: [
+        "Doksanlarda yazılmış programlar bugün hâlâ çalışıyor. Yazanlar çoktan başka yerlerde, adları hiçbir yerde geçmiyor, ama kod işini yapmaya devam ediyor.",
+        "Bu platform da aynı soruyla kuruldu: Kimse ilgilenmediğinde geriye çalışan ne kalır?",
+      ],
+    },
+    campaign: {
+      label: "benim izim",
+      heading: "Benim izim",
+      meta: ["commit  athar", "yazar   ahmad al zoubi", "tarih   2026 —"],
+      body: [
+        "Bu platformu kalıcı olsun diye yapıyorum: ücretsiz, reklamsız, takipsiz.",
+        "Biri onunla namaz kıldığı sürece sevabı da sürer.",
+        "Benim izim ilham vermek. Seninki belki bir satır kod, belki bir ağaç, belki de nasıl yaşadığını görmüş bir çocuğun kalbinde kalan izdir.",
+      ],
+      closing: "Kendi izini bul.",
+      cta: "Projeyi takip et",
+    },
+    roadmap: {
+      heading: "Yol haritası",
+      phases: [
+        { title: "Web araçları", body: "Namaz vakitleri (canlı, bulunduğun yere göre), kıble pusulası ve hicri takvim şu anda tarayıcında çalışıyor.", state: "Yayında" },
+        { title: "Hesaplama çekirdeği", body: "Namaz vakitleri, kıble ve hicri tarih dönüşümü için tek bir ortak kütüphane; Maven Central’da yayınlandı. Site, referans testleriyle uyumlu tutulan TypeScript sürümüyle cihazda hesaplar; herkese açık API ise kütüphaneyi doğrudan kullanır.", state: "Yayında" },
+        { title: "Herkese açık API", body: "Ücretsiz, istek sınırı var. api.openathar.org adresinde 21 uç noktayla yayında: namaz vakitleri (gün, tarih aralığı, toplu sorgu, sıradaki namaz, takvim aboneliği), Ramazan imsakiyesi (takvim aboneliği olarak da), Kur’an metni ve mealleri, kıble, hicri takvim, önemli günler, ay ve şehir arama. Cevabın değişemeyeceği yerlerde sonuçlar önbelleğe alınabilir. Kendin oluşturabildiğin ücretsiz API anahtarları ve canlı deneme alanı olan geliştirici portalı da yayında. Zikirler daha sonra gelecek.", state: "Yayında" },
+        { title: "Mobil uygulamalar", body: "Android ve iOS: internetsiz de çalışır, güvenilir ezan bildirimleri, widget’lar ve Live Activities. İlk sürüm hazır, sırada mağaza yayınları var.", state: "Sürüyor" },
+        { title: "Yapay zekâ ile Kur’an açıklaması", body: "Kur’an’ı bilimin ışığında açıklayan, onu daha önce hiç var olmamış metin, video ve görsellerle buluşturan bir yapay zekâ.", state: "Vizyon" },
+      ],
+    },
+    theme: { light: "Açık görünüme geç", dark: "Koyu görünüme geç" },
+    nav: { language: "Dil", developers: "API" },
+    footer: {
+      madeAs: "Sadaka-i cariye olarak yapıldı.",
+      source: "Kaynak kod",
+      imprint: "Yasal bilgiler",
+    },
+    devs: {
+      meta: {
+        title: "Athar API – geliştiriciler için ücretsiz namaz vakitleri, kıble, hicri takvim ve ay",
+        description:
+          "Namaz vakitleri (gün, tarih aralığı, toplu sorgu, takvim aboneliği), kıble, hicri takvim, İslami günler, ay evresi ve şehir arama için ücretsiz, istek sınırı olan bir REST API. Hesap yok, e-posta yok; daha yüksek sınır için API anahtarını kendin oluşturursun.",
+      },
+      backHome: "← Athar’a dön",
+    },
+  },
 };

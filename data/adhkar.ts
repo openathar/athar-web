@@ -46,6 +46,8 @@ const QULS_OCCASION: Record<Locale, string> = {
   en: 'Evening and morning, three times — they will suffice you against everything',
   de: 'Abends und morgens, dreimal — sie genügen dir gegen alles',
   ar: 'حين تمسي وحين تصبح، ثلاث مرات — تكفيك من كل شيء',
+  pl: 'Wieczorem i rano, trzy razy — wystarczą ci przeciw wszystkiemu',
+  tr: 'Akşam ve sabah, üç kez — sana her şeye karşı yeter',
 };
 export const QULS: Dhikr[] = [
   { kind: 'quran', id: 'ikhlas', verse: verse('112:1–4', ['112:1', '112:2', '112:3', '112:4']), count: 3, source: QULS_SOURCE, occasion: QULS_OCCASION },
@@ -64,6 +66,8 @@ export const BAQARAH_END: Dhikr = {
     en: 'In the night — whoever recites these two verses, they suffice him',
     de: 'In der Nacht — wer diese zwei Verse rezitiert, dem genügen sie',
     ar: 'في ليلة — من قرأ بالآيتين من آخر سورة البقرة كفتاه',
+    pl: 'W nocy — temu, kto wyrecytuje te dwa wersety, one wystarczą',
+    tr: 'Gece — bu iki ayeti okuyana onlar yeter',
   },
 };
 

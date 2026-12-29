@@ -20,9 +20,21 @@ export const blogCopy: Record<Locale, { title: string; metaDescription: string; 
     intro: "مقالات قصيرة عن طريقة عمل أثر ولماذا بُني بهذا الشكل. فقط ما هو موجود في المنتج اليوم.",
     back: "→ كل المقالات",
   },
+  pl: {
+    title: "Blog",
+    metaDescription: "Krótkie artykuły o tym, jak działa Athar: obliczenia na urządzeniu, rdzeń z otwartym kodem i publiczne API.",
+    intro: "Krótkie artykuły o tym, jak działa Athar i dlaczego jest zbudowany właśnie tak. Tylko to, co już dziś jest w produkcie.",
+    back: "← Wszystkie artykuły",
+  },
+  tr: {
+    title: "Blog",
+    metaDescription: "Athar’ın nasıl çalıştığına dair kısa yazılar: cihazda hesaplama, açık kaynak çekirdek ve herkese açık API.",
+    intro: "Athar’ın nasıl çalıştığına ve neden böyle yapıldığına dair kısa yazılar. Yalnızca bugün üründe olanlar.",
+    back: "← Tüm yazılar",
+  },
 };
 
-const dateLocale: Record<Locale, string> = { en: "en-GB", de: "de-DE", ar: "ar" };
+const dateLocale: Record<Locale, string> = { en: "en-GB", de: "de-DE", ar: "ar", pl: "pl-PL", tr: "tr-TR" };
 
 /** Datum fest in UTC formatieren, damit Server und Browser dasselbe anzeigen. */
 export function formatBlogDate(iso: string, l: Locale): string {

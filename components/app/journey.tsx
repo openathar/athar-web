@@ -1,13 +1,14 @@
 import type { ReactNode } from "react";
 import { isRtl, type Locale } from "~/lib/i18n";
 import { APP_VERSION_SHOWN, appCopy, isLive, qiblaLine, versionLabel, type StopKey } from "~/lib/app-copy";
+import { shotLocale } from "./stage/screens";
 import { DayArc } from "./day-arc";
 import { JourneyLive } from "./journey-live";
 import { JourneyPhone } from "./phone";
 import "./journey.css";
 
 /** The letters of the app's compass, north first and clockwise (`mobile/src/lib/i18n.ts`). */
-const WINDS: Record<Locale, readonly string[]> = { en: ["N", "E", "S", "W"], de: ["N", "O", "S", "W"], ar: ["ش", "ق", "ج", "غ"] };
+const WINDS: Record<Locale, readonly string[]> = { en: ["N", "E", "S", "W"], de: ["N", "O", "S", "W"], ar: ["ش", "ق", "ج", "غ"], pl: ["N", "E", "S", "W"], tr: ["K", "D", "G", "B"] };
 
 /** "From version 1.4" at what the App Store does not have yet; gone once APP_VERSION_LIVE says so. */
 export function Since({ locale, since, note }: { locale: Locale; since?: string; note?: string }) {
@@ -17,7 +18,7 @@ export function Since({ locale, since, note }: { locale: Locale; since?: string;
 
 /** A stop as it looks without motion: the phone and what has come out of it, one picture (tools/stills.mjs). */
 function Still({ locale, name, alt }: { locale: Locale; name: "hero" | Exclude<StopKey, "times">; alt: string }) {
-  const base = `/app/stills/${name}-${locale}`;
+  const base = `/app/stills/${name}-${shotLocale(locale)}`;
   return (
     <figure className={`ap-still is-${name}`}>
       <picture>

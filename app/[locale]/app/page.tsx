@@ -5,7 +5,7 @@ import { locales, type Locale } from "~/lib/i18n";
 import { appCopy, APP_STORE_ID, APP_STORE_URL, APP_VERSION_LIVE, APP_VERSION_SHOWN, isLive, PLAY_LIVE, PLAY_STORE_URL, versionLabel } from "~/lib/app-copy";
 import { StoreQr } from "~/components/lp/store-qr";
 import { LpShell } from "~/components/lp/shell";
-import { pad } from "~/components/lp/parts";
+import { Brands, pad } from "~/components/lp/parts";
 import { StoreButtons } from "~/components/lp/app-store";
 import { Journey, Since } from "~/components/app/journey";
 import { ForceDark } from "~/components/force-dark";
@@ -73,7 +73,7 @@ export default async function AppPage({ params }: { params: Promise<{ locale: st
         locale={l}
         hero={
           <>
-            <p className="lp-eyebrow mono">{c.eyebrow}</p>
+            <p className="lp-eyebrow mono"><Brands text={c.eyebrow} /></p>
             <h1 className="title-xl">
               {c.title[0]}
               <br />

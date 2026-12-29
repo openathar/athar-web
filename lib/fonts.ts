@@ -28,6 +28,10 @@ import {
  * Stil statt je eines pro Schnitt. Italic wird gebraucht, weil einige
  * Gold-Labels `display italic` setzen; ohne echte Kursive wuerde der Browser
  * die Aufrechte nur schraeg stellen.
+ *
+ * `subsets` entscheidet nur, was VORGELADEN wird: next/font liefert alle Schnitte der Familie mit unicode-range aus,
+ * also auch latin-ext (ąćęłńóśźż, ğışİ). Polnische und tuerkische Seiten holen ihn, sobald sie ihn brauchen; ihn
+ * hier einzutragen wuerde ihn jedem Besucher vorab schicken.
  */
 export const sans = Plus_Jakarta_Sans({
   subsets: ["latin"],
