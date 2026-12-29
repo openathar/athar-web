@@ -1,3 +1,5 @@
+import type { Locale } from "./i18n.ts";
+
 /**
  * IANA-Zeitzone → ungefähre Stadtkoordinaten.
  *
@@ -112,6 +114,26 @@ export const timezonePlaces: Record<string, Place> = {
   "Australia/Perth": { city: "Perth", lat: -31.9523, lon: 115.8613 },
   "Pacific/Auckland": { city: "Auckland", lat: -36.8485, lon: 174.7633 },
 };
+
+/** Polnische und türkische Städtenamen, wo sie vom englischen abweichen. */
+const CITY_NAMES: Partial<Record<Locale, Record<string, string>>> = {
+  pl: {
+    Riyadh: "Rijad", Dubai: "Dubaj", "Kuwait City": "Kuwejt", Muscat: "Maskat", Baghdad: "Bagdad", Damascus: "Damaszek", Beirut: "Bejrut", Jerusalem: "Jerozolima", Cairo: "Kair",
+    Khartoum: "Chartum", Tripoli: "Trypolis", Algiers: "Algier", Tehran: "Teheran", Vienna: "Wiedeń", Zurich: "Zurych", Paris: "Paryż", London: "Londyn", Madrid: "Madryt", Lisbon: "Lizbona",
+    Rome: "Rzym", Brussels: "Bruksela", Copenhagen: "Kopenhaga", Stockholm: "Sztokholm", Warsaw: "Warszawa", Prague: "Praga", Budapest: "Budapeszt", Bucharest: "Bukareszt",
+    Athens: "Ateny", Istanbul: "Stambuł", Moscow: "Moskwa", Kyiv: "Kijów", Belgrade: "Belgrad", Sarajevo: "Sarajewo", Karachi: "Karaczi", Tashkent: "Taszkent",
+    Almaty: "Ałmaty", Jakarta: "Dżakarta", Singapore: "Singapur", Shanghai: "Szanghaj", Tokyo: "Tokio", Seoul: "Seul", "Hong Kong": "Hongkong",
+    Accra: "Akra", "Addis Ababa": "Addis Abeba", Mogadishu: "Mogadiszu", "New York": "Nowy Jork", "Mexico City": "Meksyk",
+  },
+  tr: {
+    Riyadh: "Riyad", "Kuwait City": "Kuveyt", Muscat: "Maskat", Baghdad: "Bağdat", Damascus: "Şam", Beirut: "Beyrut", Jerusalem: "Kudüs", Hebron: "El Halil", Gaza: "Gazze", Cairo: "Kahire",
+    Khartoum: "Hartum", Tripoli: "Trablus", Tunis: "Tunus", Algiers: "Cezayir", Casablanca: "Kazablanka", Tehran: "Tahran", Vienna: "Viyana", Zurich: "Zürih", London: "Londra", Lisbon: "Lizbon",
+    Rome: "Roma", Brussels: "Brüksel", Copenhagen: "Kopenhag", Stockholm: "Stokholm", Warsaw: "Varşova", Prague: "Prag", Budapest: "Budapeşte", Bucharest: "Bükreş", Sofia: "Sofya",
+    Athens: "Atina", Istanbul: "İstanbul", Moscow: "Moskova", Belgrade: "Belgrad", Sarajevo: "Saraybosna", Tirana: "Tiran", Skopje: "Üsküp", Kyiv: "Kiev", Karachi: "Karaçi", Dhaka: "Dakka",
+    Kabul: "Kâbil", Tashkent: "Taşkent", Almaty: "Almatı", Baku: "Bakü", Jakarta: "Cakarta", Singapore: "Singapur", Shanghai: "Şanghay", Seoul: "Seul", Accra: "Akra", "Mexico City": "Meksiko",
+  },
+};
+export const cityName = (p: Place, l: Locale): string => CITY_NAMES[l]?.[p.city] ?? p.city;
 
 /** Ort aus der Browser-Zeitzone. `null`, wenn die Zone unbekannt ist. */
 export function placeFromTimezone(timezone: string): Place | null {

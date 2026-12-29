@@ -21,7 +21,7 @@ const SIGNS = ["love", "faith", "raja", "sadness", "quwwa", "hate", "shukr", "gh
 const PAD = 0.03;
 const byId = new Map(FEELINGS.map((f) => [f.id, f]));
 
-/** Vergleichbar machen: ohne Akzente, Tashkil und Hamza-Formen. */
+/** Vergleichbar machen: ohne Akzente, Tashkil und Hamza-Formen; ł und ı zerlegt NFKD nicht. */
 const plain = (s: string) =>
   s
     .normalize("NFKD")
@@ -29,8 +29,10 @@ const plain = (s: string) =>
     .replace(/[أإآٱ]/g, "ا")
     .replace(/ى/g, "ي")
     .replace(/ة/g, "ه")
-    .toLowerCase();
-const HAY = FEELINGS.map((f) => plain(`${f.de} ${f.en} ${f.ar}`));
+    .toLowerCase()
+    .replace(/ł/g, "l")
+    .replace(/ı/g, "i");
+const HAY = FEELINGS.map((f) => plain(`${f.de} ${f.en} ${f.ar} ${f.pl} ${f.tr}`));
 
 const top = (p: Place, s: { up: number; down: number }) => ((s.up + PAD - p.y) / (s.up + s.down + 2 * PAD)) * 100;
 const spot = (f: Feeling): CSSProperties => ({

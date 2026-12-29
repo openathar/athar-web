@@ -15,7 +15,7 @@ import type { Locale } from "./i18n";
  * Ändert sich eines davon, muss der betroffene Artikel mit.
  *
  * Texte je Sprache handgeschrieben, keine Maschinenübersetzung.
- * Arabisch: noch ohne muttersprachliche Prüfung.
+ * Arabisch, Polnisch und Türkisch: noch ohne muttersprachliche Prüfung.
  */
 
 /** `store`: unter dem Abschnitt die App-Store-Knöpfe (wie auf /app). */
@@ -141,6 +141,74 @@ export const blogPosts: BlogPost[] = [
           },
         ],
       },
+      pl: {
+        title: "Czasy modlitw, które nie opuszczają twojego urządzenia",
+        description:
+          "Dlaczego Athar oblicza czasy modlitw, kierunek kibli i datę hidżry w przeglądarce i co to oznacza dla twojej lokalizacji.",
+        sections: [
+          {
+            p: [
+              "Większość aplikacji z czasami modlitw działa tak samo. Twoja lokalizacja trafia na serwer, a z serwera wraca odpowiedź. To działa. Oznacza jednak też, że ktoś gdzieś wie, gdzie modlisz się pięć razy dziennie.",
+              "Athar robi to odwrotnie.",
+            ],
+          },
+          {
+            h: "Obliczenia odbywają się tam, gdzie jesteś",
+            p: [
+              "Gdy otwierasz openathar.org i pozwalasz przeglądarce użyć lokalizacji, czasy modlitw są obliczane w samej przeglądarce. Tak samo kierunek kibli, data hidżry i dzisiejsza faza księżyca.",
+              "Twoje współrzędne są używane na twoim urządzeniu i na nim zostają. Żadne zapytanie nie przesyła ich do nas, bo po naszej stronie nic ich nie potrzebuje.",
+            ],
+          },
+          {
+            h: "Dlaczego to w ogóle możliwe",
+            p: [
+              "Czasy modlitw to astronomia, a nie tajemnica. Wystarczą miejsce, data i metoda obliczeń, o reszcie decyduje położenie słońca. To kilkaset linii starannej matematyki, z którą telefon albo laptop radzi sobie w ułamku milisekundy.",
+              "Pytanie nigdy więc nie brzmiało, czy da się to liczyć lokalnie. Pytanie brzmiało, czy lokalny wynik jest poprawny. O tym jest następny artykuł: jeden rdzeń obliczeniowy napisany w Javie, jego odpowiednik w TypeScripcie i testy referencyjne, które trzymają je razem.",
+            ],
+          },
+          {
+            h: "Czego u nas nie ma",
+            p: [
+              "Żadnych plików cookie, żadnej analityki, żadnych reklam, żadnych skryptów innych firm. Wybór jasnego lub ciemnego wyglądu zapisuje się w twojej przeglądarce i nigdzie nie jest wysyłany. Strona o prywatności wymienia każdy wyjątek, na przykład to, że wersety Koranu pobiera nasz serwer, a nie twoja przeglądarka.",
+              "To nie jest funkcja, na której kiedyś zaczniemy zarabiać. Athar powstaje jako sadaka dżarija: za darmo, bez reklam, z otwartym kodem.",
+            ],
+          },
+        ],
+      },
+      tr: {
+        title: "Cihazından çıkmayan namaz vakitleri",
+        description:
+          "Athar namaz vakitlerini, kıbleyi ve hicri tarihi neden tarayıcında hesaplıyor ve bu, konumun için ne anlama geliyor?",
+        sections: [
+          {
+            p: [
+              "Namaz vakti uygulamalarının çoğu aynı şekilde çalışır. Konumun bir sunucuya gider, oradan bir cevap gelir. İşe yarar. Ama bir yerlerde birinin, günde beş vakit nerede namaz kıldığını bildiği anlamına da gelir.",
+              "Athar bunu tersinden yapıyor.",
+            ],
+          },
+          {
+            h: "Hesap, sen neredeysen orada yapılır",
+            p: [
+              "openathar.org’u açıp tarayıcının konumunu kullanmasına izin verdiğinde namaz vakitleri tarayıcının içinde hesaplanır. Kıble yönü, hicri tarih ve ayın bu geceki evresi de öyle.",
+              "Koordinatların cihazında kullanılır ve orada kalır. Onları bize taşıyan bir istek yok, çünkü bizim tarafta onlara ihtiyaç duyan bir şey yok.",
+            ],
+          },
+          {
+            h: "Bu nasıl mümkün oluyor?",
+            p: [
+              "Namaz vakitleri sır değil, astronomidir. Yer, tarih ve hesaplama yöntemi belliyse gerisini güneşin konumu belirler. Bu, özenle yazılmış birkaç yüz satır matematik demek; telefon ya da bilgisayar bunu milisaniyenin çok küçük bir bölümünde yapar.",
+              "Yani soru hiçbir zaman bunun cihazda hesaplanıp hesaplanamayacağı değildi. Soru, çıkan sonucun doğru olup olmadığıydı. Bir sonraki yazı bunu anlatıyor: Java ile yazılmış tek bir hesap çekirdeği, onun TypeScript’teki karşılığı ve ikisini bir arada tutan referans testleri.",
+            ],
+          },
+          {
+            h: "Bizde olmayanlar",
+            p: [
+              "Çerez yok, analiz yok, reklam yok, üçüncü taraf betiği yok. Açık ya da koyu görünüm tercihin kendi tarayıcında saklanır, hiçbir yere gönderilmez. Gizlilik sayfası her istisnayı tek tek yazar; örneğin Kur’an ayetlerini senin tarayıcının değil, bizim sunucumuzun aldığını.",
+              "Bu, ileride paraya çevireceğimiz bir özellik değil. Athar bir sadaka-i cariye olarak yapıldı: ücretsiz, reklamsız, açık kaynak.",
+            ],
+          },
+        ],
+      },
     },
   },
   {
@@ -239,6 +307,70 @@ export const blogPosts: BlogPost[] = [
             h: "لماذا يهم هذا خارج أثر أيضًا",
             p: [
               "المكتبتان مفتوحتا المصدر. من يبني شاشة لمسجد، أو جدولًا لمدرسة، أو تطبيقًا خاصًا به، لا يحتاج إلى البدء من مقال ومعادلة. يأخذ النواة، ويشغّل الاختبارات نفسها، ويعرف أن أرقامه تطابق أرقامنا.",
+            ],
+          },
+        ],
+      },
+      pl: {
+        title: "Jedno obliczenie, dwa języki",
+        description:
+          "Jak Athar pilnuje, żeby rdzeń obliczeniowy w Javie i jego port w TypeScripcie, działający w przeglądarce, nigdy się nie rozeszły.",
+        sections: [
+          {
+            p: [
+              "Liczenie czasów modlitw na urządzeniu ma sens tylko wtedy, gdy wynik jest poprawny. A gdy to samo obliczenie istnieje w dwóch miejscach, prędzej czy później zacznie sobie przeczyć. Poprawka trafia w jedno miejsce, a w drugie nie, i nikt tego nie zauważa, dopóki czyjś fadżr nie wypadnie cztery minuty obok.",
+            ],
+          },
+          {
+            h: "Jedno źródło prawdy",
+            p: [
+              "Obliczenia Athar są w jednej bibliotece: athan-core, napisanej w Javie i opublikowanej w Maven Central (org.openathar:athan-core). Obejmuje czasy modlitw jako port metody PrayTimes.org, kierunek kibli i przeliczanie dat hidżry według kalendarza Umm al-Kura.",
+              "Publiczne API korzysta dokładnie z tej biblioteki, pobieranej z Maven Central jak każda inna zależność. Drugiej kopii tych obliczeń w nim nie ma.",
+            ],
+          },
+          {
+            h: "Port, który musi się wykazać",
+            p: [
+              "Przeglądarka nie uruchomi Javy, dlatego strona używa portu tego samego rdzenia w TypeScripcie. Port to obietnica, a obietnice z czasem się rozmywają. Dlatego port musi dawać te same wyniki co Java: przy każdym buildzie wartości referencyjne z testów w Javie są porównywane z wersją w TypeScripcie.",
+              "Jeśli kiedyś się rozejdą, build się nie powiedzie, zanim cokolwiek trafi na stronę. Zasada w projekcie jest krótka: żadnego obliczenia nie piszemy po raz drugi bez testu referencyjnego, który wiąże je z rdzeniem.",
+            ],
+          },
+          {
+            h: "Dlaczego to ważne nie tylko dla Athar",
+            p: [
+              "Obie biblioteki mają otwarty kod. Jeśli tworzysz tablicę z czasami modlitw dla meczetu, plan dla szkoły albo własną aplikację, nie musisz zaczynać od wpisu na blogu i wzoru. Możesz wziąć rdzeń, uruchomić te same testy i mieć pewność, że twoje liczby zgadzają się z naszymi.",
+            ],
+          },
+        ],
+      },
+      tr: {
+        title: "Tek hesap, iki dil",
+        description:
+          "Athar, Java ile yazılmış hesap çekirdeği ile tarayıcıdaki TypeScript portunun birbirinden ayrılmasını nasıl önlüyor?",
+        sections: [
+          {
+            p: [
+              "Namaz vakitlerini cihazda hesaplamak ancak sonuç doğruysa işe yarar. Aynı hesap iki yerde durduğunda ise er geç kendisiyle çelişir. Bir düzeltme bir tarafa yapılır, öbür tarafa yapılmaz; birinin sabah vakti dört dakika şaşana kadar da kimse fark etmez.",
+            ],
+          },
+          {
+            h: "Doğrunun tek kaynağı",
+            p: [
+              "Athar’ın bütün hesapları tek bir kütüphanede: athan-core. Java ile yazıldı ve Maven Central’da yayımlandı (org.openathar:athan-core). İçinde PrayTimes.org yönteminin portu olarak namaz vakitleri, kıble açısı ve Ümmü’l-Kurâ takvimine göre hicri tarih çevirisi var.",
+              "Herkese açık API de tam olarak bu kütüphaneyi kullanıyor; onu diğer bağımlılıklar gibi Maven Central’dan alıyor. İçinde aynı matematiğin ikinci bir kopyası yok.",
+            ],
+          },
+          {
+            h: "Kendini kanıtlamak zorunda olan port",
+            p: [
+              "Tarayıcı Java çalıştıramaz. Bu yüzden site, aynı çekirdeğin TypeScript portunu kullanıyor. Port, verilmiş bir söz gibidir; sözler de zamanla gevşer. O yüzden port, Java’nın sonuçlarını tutturmak zorunda: Java testlerindeki referans değerler her derlemede TypeScript sürümüyle karşılaştırılıyor.",
+              "İkisi bir gün ayrışırsa, siteye herhangi bir şey ulaşmadan derleme durur. Projedeki kural kısa: Onu çekirdeğe bağlayan bir referans testi olmadan hiçbir hesap ikinci kez yazılmaz.",
+            ],
+          },
+          {
+            h: "Bu neden yalnızca Athar için önemli değil?",
+            p: [
+              "İki kütüphane de açık kaynak. Bir cami ekranı, bir okul çizelgesi ya da kendi uygulamanı yapıyorsan işe bir blog yazısı ve bir formülle başlaman gerekmez. Çekirdeği alır, aynı testleri çalıştırır ve sayılarının bizimkilerle aynı olduğunu bilirsin.",
             ],
           },
         ],
@@ -344,6 +476,72 @@ export const blogPosts: BlogPost[] = [
             p: [
               "منذ كانون الأول تقدّم الواجهة نص القرآن مع ترجمات، ومع كلٍّ منها مصدره ورخصته. أما الأذكار فليست في الواجهة بعد. نريد مصدرًا للنص تسمح رخصته بوضوح بإعادة النشر المجاني قبل أن ننشره، ونفضّل الانتظار على التخمين.",
               "بوابة المطوّرين على openathar.org تعرض كل نقطة وصول مع أمثلة وبيئة تجربة. وإن كان شيء تحتاجه ناقصًا، افتح طلبًا (issue) على GitHub؛ هكذا تُرسم خارطة الطريق.",
+            ],
+          },
+        ],
+      },
+      pl: {
+        title: "Publiczne API, które niczego nie sprzedaje",
+        description:
+          "Co API Athar oferuje dzisiaj, jak bez kont pozostaje darmowe i uczciwe wobec wszystkich i czego jeszcze w nim brakuje.",
+        sections: [
+          {
+            p: [
+              "Każdy, kto tworzy oprogramowanie dla muzułmanów, w końcu rozwiązuje te same problemy: czasy modlitw dla miasta, data hidżry, kierunek kibli. Większość zaczyna od zera albo od płatnego API z darmowym planem, którego warunki pewnego dnia się zmieniają.",
+              "API Athar ma być tą nudną alternatywą: darmową, udokumentowaną i bez niczego, co ktoś próbowałby ci później sprzedać.",
+            ],
+          },
+          {
+            h: "Co jest już dzisiaj",
+            p: [
+              "Pierwsza wersja działa pod adresem api.openathar.org: czasy modlitw na jeden dzień, na wybrany okres albo dla wielu miejsc naraz, bieżąca i następna modlitwa oraz kanał iCalendar, który można zasubskrybować w dowolnym kalendarzu. Do tego metody obliczeń, kierunek kibli, przeliczanie dat hidżry i kalendarze, wydarzenia islamskie, faza księżyca i wyszukiwarka miejsc.",
+              "Za każdym czasem modlitwy stoi ten sam otwarty rdzeń, z którego korzysta strona, więc API i openathar.org zawsze podają tę samą odpowiedź.",
+            ],
+          },
+          {
+            h: "Uczciwie, bez kont",
+            p: [
+              "Nie ma rejestracji. Żeby usługa była dostępna dla wszystkich na równych zasadach, zapytania są liczone dla każdego adresu IP w oknie jednej minuty. Jeśli potrzebujesz więcej, możesz samodzielnie utworzyć klucz API. Klucz to losowa wartość z opcjonalną etykietą, czasem utworzenia i licznikiem zapytań. Bez imienia i nazwiska, bez adresu e-mail.",
+            ],
+          },
+          {
+            h: "Czego jeszcze nie ma",
+            p: [
+              "Od grudnia API udostępnia także tekst Koranu z przekładami, każdy ze źródłem i licencją. Azkarów w API jeszcze nie ma. Zanim je opublikujemy, chcemy mieć źródło tekstu, którego licencja jasno pozwala na swobodne rozpowszechnianie. Wolimy poczekać, niż zgadywać.",
+              "Portal dla programistów na openathar.org opisuje każdy endpoint, z przykładami i miejscem do testowania. Jeśli brakuje czegoś, czego potrzebujesz, otwórz zgłoszenie (issue) na GitHubie. Tak powstają nasze plany.",
+            ],
+          },
+        ],
+      },
+      tr: {
+        title: "Satacak bir şeyi olmayan, herkese açık bir API",
+        description:
+          "Athar API’si bugün neler sunuyor, hesap açtırmadan nasıl ücretsiz ve adil kalıyor ve henüz neler eksik?",
+        sections: [
+          {
+            p: [
+              "Müslümanlar için bir şey geliştiren herkes sonunda aynı sorunlarla uğraşır: bir şehrin namaz vakitleri, hicri tarih, kıble. Çoğu kişi ya sıfırdan başlar ya da ücretsiz paketinin koşulları bir gün değişen ücretli bir API’den.",
+              "Athar API’si işin sıkıcı seçeneği olmak istiyor: ücretsiz, belgelenmiş ve sonradan sana satılacak hiçbir şeyi yok.",
+            ],
+          },
+          {
+            h: "Bugün neler var?",
+            p: [
+              "İlk sürüm api.openathar.org adresinde yayında: tek bir gün, bir tarih aralığı ya da aynı anda birçok yer için namaz vakitleri, içinde bulunulan ve sıradaki namaz, bir de her takvim uygulamasından abone olunabilen bir iCalendar akışı. Bunların yanında hesaplama yöntemleri, kıble açısı, hicri tarih çevirisi ve takvimler, dini günler, ayın evresi ve yer arama var.",
+              "Her namaz vaktinin arkasında sitenin de kullandığı aynı açık kaynak çekirdek duruyor. Bu yüzden API ile openathar.org her zaman aynı cevabı verir.",
+            ],
+          },
+          {
+            h: "Hesap açmadan adil kullanım",
+            p: [
+              "Kayıt yok. Hizmet herkes için adil kalsın diye istekler, IP adresi başına bir dakikalık bir pencerede sayılıyor. Daha fazlasına ihtiyacın varsa kendine bir API anahtarı oluşturabilirsin. Anahtar; rastgele bir değer, isteğe bağlı bir etiket, oluşturulma zamanı ve bir istek sayacından oluşur. İsim yok, e-posta adresi yok.",
+            ],
+          },
+          {
+            h: "Henüz neler yok?",
+            p: [
+              "API, aralık ayından beri Kur’an metnini ve meallerini de sunuyor; her biri kaynağı ve lisansıyla birlikte. Zikirler ise henüz API’de yok. Yayımlamadan önce, lisansı serbestçe paylaşmaya açıkça izin veren bir metin kaynağı istiyoruz. Tahmin yürütmektense beklemeyi yeğleriz.",
+              "openathar.org’daki geliştirici portalında her uç nokta, örnekleri ve deneme alanıyla birlikte yer alıyor. İhtiyaç duyduğun bir şey eksikse GitHub’da bir issue aç. Yol haritası böyle belirleniyor.",
             ],
           },
         ],
@@ -475,6 +673,90 @@ export const blogPosts: BlogPost[] = [
             p: [
               "آيفون: انتهت مراجعة Apple، والإصدار ١٫٠ متاح الآن في متجر App Store.",
               "أندرويد يلحق به. تطلب Google من حسابات المطوّرين الجديدة اختبارًا مغلقًا أولًا مع اثني عشر مختبِرًا على الأقل لأربعة عشر يومًا. إن كان لديك هاتف أندرويد وتودّ أن تكون منهم، افتح طلبًا (issue) على GitHub في openathar/athar وسنضيفك.",
+            ],
+            store: true,
+          },
+        ],
+      },
+      pl: {
+        title: "Athar trafia na twój telefon",
+        description:
+          "Aplikacja Athar 1.0: czasy modlitw, alarmy adhanu, kierunek kibli i księżyc, obliczane na twoim telefonie, oraz drzewo, które rośnie razem z twoim dhikrem. W ten weekend trafia do App Store.",
+        sections: [
+          {
+            p: [
+              "Do tej pory Athar mieszkał w przeglądarce. W ten weekend oddajemy wersję 1.0 aplikacji Athar do weryfikacji Apple. To ta sama noc, to samo złoto i ten sam księżyc co na tej stronie, tylko w twojej kieszeni i bez potrzeby połączenia z siecią.",
+            ],
+          },
+          {
+            h: "Co jest w środku",
+            p: [
+              "Czasy modlitw dla miejsca, w którym jesteś, z odliczaniem na żywo do następnej modlitwy. Obliczenia odbywają się na telefonie, na tym samym rdzeniu w TypeScripcie co na tej stronie, dlatego aplikacja działa offline.",
+              "Alarmy adhanu dla każdej z pięciu modlitw. Ustawia je sam telefon, na siedem dni naprzód, nigdy przez usługę push, bo nie ma pewności, że wiadomość push dotrze co do minuty.",
+              "Kompas kibli, prawdziwy księżyc tej nocy z jego wiekiem oraz najbliższym nowiem i pełnią, miesiąc hidżry, najbliższe daty islamskie, du’a na daną porę dnia ze źródłem w hadisach. Do tego angielski, niemiecki, arabski, polski i turecki, z pełnym układem od prawej do lewej.",
+            ],
+          },
+          {
+            h: "Drzewo, które rośnie razem z twoim dhikrem",
+            p: [
+              "Nowością jest drzewo. To licznik tasbihu: 33 razy SubhanAllah, 33 razy Alhamdulillah, 34 razy Allahu akbar, czyli runda, której Prorok ﷺ nauczył Fatimę (Sahih al-Bukhari 6318, Sahih Muslim 2727).",
+              "Z każdym policzonym dhikrem drzewo trochę rośnie: najpierw pień, potem gałęzie, potem liście. Każda pełna runda, czyli 100, otwiera złoty kwiat. Drzewo rysuje kod, nie jest to gotowy obrazek, a jego kształt bierze się z nasiona zasadzonego na twoim telefonie, więc nie ma dwóch takich samych drzew. Athar znaczy ślad. Na ten możesz patrzeć, jak rośnie.",
+              "Licznik zostaje na twoim telefonie. Nie ma konta, na które mógłby zostać wysłany. Niżej jest drzewo uczuć z tej strony: gałęzie w piersi, korzenie w brzuchu, 133 uczucia do dotknięcia.",
+            ],
+          },
+          {
+            h: "Ta sama obietnica",
+            p: [
+              "Bez konta, bez reklam, bez śledzenia, bez analityki. Twoja lokalizacja jest używana na telefonie i na nim zostaje. Jedyne, co aplikacja kiedykolwiek wysyła, to nazwa miasta wpisana w wyszukiwarkę, a ta trafia do naszego własnego API, nie do innej firmy.",
+            ],
+          },
+          {
+            h: "Kiedy i jak możesz pomóc",
+            p: [
+              "iPhone: weryfikacja Apple już za nami. Wersja 1.0 jest teraz w App Store.",
+              "Android będzie następny. Od nowych kont deweloperskich Google wymaga najpierw zamkniętego testu, w którym co najmniej dwanaście osób testuje aplikację przez czternaście dni. Jeśli masz telefon z Androidem i chcesz dołączyć, otwórz zgłoszenie (issue) na GitHubie w openathar/athar, a dodamy cię do testu.",
+            ],
+            store: true,
+          },
+        ],
+      },
+      tr: {
+        title: "Athar telefonuna geliyor",
+        description:
+          "Athar uygulaması 1.0: telefonunda hesaplanan namaz vakitleri, ezan alarmları, kıble ve ay, bir de zikrinle büyüyen bir ağaç. Bu hafta sonu App Store’a gönderiliyor.",
+        sections: [
+          {
+            p: [
+              "Athar bugüne kadar tarayıcıda yaşıyordu. Bu hafta sonu Athar uygulamasının 1.0 sürümünü Apple’ın incelemesine veriyoruz. Bu sitedeki aynı gece, aynı altın rengi ve aynı ay; bu kez cebinde ve bağlantı gerektirmeden.",
+            ],
+          },
+          {
+            h: "İçinde neler var?",
+            p: [
+              "Bulunduğun yerin namaz vakitleri ve sıradaki namaza canlı geri sayım. Hesap, bu sitedeki TypeScript çekirdeğinin aynısıyla telefonda yapılır; uygulama bu sayede çevrimdışı da çalışır.",
+              "Beş vaktin her biri için ezan alarmı. Alarmlar yedi gün önceden, doğrudan telefonun kendisinde kurulur; hiçbir zaman bir push servisinden geçmez, çünkü bir push bildiriminin tam dakikasında geleceğine güvenilemez.",
+              "Kıble pusulası, yaşı ve sonraki yeni ay ile dolunay tarihleriyle bu gecenin gerçek ayı, hicri ay, yaklaşan dini günler, günün vaktine uygun, hadis kaynağı belirtilmiş bir dua. Diller: sağdan sola düzeni eksiksiz olmak üzere İngilizce, Almanca, Arapça, Lehçe ve Türkçe.",
+            ],
+          },
+          {
+            h: "Zikrinle büyüyen bir ağaç",
+            p: [
+              "Yeni olan, ağaç. Bu bir tesbih sayacı: 33 kez Sübhanallah, 33 kez Elhamdülillah, 34 kez Allahu ekber; Peygamberimizin ﷺ Hz. Fatıma’ya öğrettiği tesbih (Sahih-i Buhari 6318, Sahih-i Müslim 2727).",
+              "Her sayışta ağaç biraz büyür: önce gövde, sonra dallar, sonra yapraklar. 100’e tamamlanan her turda altın bir çiçek açar. Ağaç bir resim değil, kodla çiziliyor. Şeklini telefonunda ekilen bir tohumdan alıyor; bu yüzden hiçbir ağaç diğerine benzemiyor. Athar, iz demek. Bu, büyüdüğünü görebildiğin bir iz.",
+              "Sayım telefonunda kalır. Gönderilebileceği bir hesap yok. Onun altında bu sitedeki duygu ağacı var: dalları göğüste, kökleri karında, dokunabileceğin 133 duygu.",
+            ],
+          },
+          {
+            h: "Aynı söz",
+            p: [
+              "Hesap yok, reklam yok, takip yok, analiz yok. Konumun telefonda kullanılır ve orada kalır. Uygulamanın gönderdiği tek şey, aramaya yazdığın şehir adıdır; o da üçüncü bir tarafa değil, bizim kendi API’mize gider.",
+            ],
+          },
+          {
+            h: "Ne zaman ve sen nasıl yardım edebilirsin?",
+            p: [
+              "iPhone: Apple’ın incelemesi tamamlandı. 1.0 sürümü şimdi App Store’da.",
+              "Sırada Android var. Google, yeni geliştirici hesaplarından önce en az on iki kişiyle on dört gün süren kapalı bir test istiyor. Android telefonun varsa ve bu teste katılmak istersen GitHub’da openathar/athar altında bir issue aç, seni ekleyelim.",
             ],
             store: true,
           },
@@ -647,6 +929,116 @@ export const blogPosts: BlogPost[] = [
             h: "قبل أن يدخل شعبان",
             p: [
               "اختر مدينتك مرة واحدة، وأرسل الإمساكية إلى من لا يزال يعلّق الورقية على باب الثلاجة. واطبعها له إن لزم الأمر. وفي مساء التاسع والعشرين اخرج وانظر، حتى إن قالت الخريطة إنه لا شيء يُرى. فالناس رفعوا أبصارهم إلى السماء قبل أن تكون هناك خرائط.",
+            ],
+          },
+        ],
+      },
+      pl: {
+        title: "Gdzie będzie widać półksiężyc?",
+        description:
+          "Do ramadanu 1448 zostało około sześciu tygodni. Athar ma teraz mapę półksiężyca, godziny postu dla twojego miasta i odliczanie w aplikacji. Mówi też jasno, o czym obliczenia nie mogą rozstrzygnąć.",
+        sections: [
+          {
+            p: [
+              "Co roku ten sam wieczór. Rodziny czekają, rozświetlają się telefony i krąży jedno pytanie: czy ktoś go zobaczył?",
+              "Według obliczeń pierwszy dzień postu ramadanu 1448 przypada w poniedziałek, 8 lutego 2027. Półksiężyca wypatruje się w sobotę wieczorem, 6 lutego, 29 szabana. Tygodnie przed tym wieczorem poświęciliśmy na to, żeby przygotować na niego Athar.",
+            ],
+          },
+          {
+            h: "Mapa na jeden wieczór",
+            p: [
+              "Na stronie o ramadanie na openathar.org jest teraz mapa świata. Pokazuje, gdzie po zachodzie słońca może być widoczny nowy półksiężyc: łatwo gołym okiem, tylko przez lornetkę albo wcale. Dotknij dowolnego miejsca, a zobaczysz, kiedy zachodzi tam słońce, jak długo księżyc zostaje potem na niebie i kiedy najlepiej patrzeć.",
+              "Dla 6 lutego mapa jest pusta. Nów wypada o 15:56 UTC, a w Ammanie i Mekce słońce jest już wtedy po zachodzie. Nasze obliczenia nie znajdują na mapie miejsca, w którym tego wieczoru dałoby się zobaczyć półksiężyc.",
+              "Wieczór później wygląda to inaczej. 7 lutego księżyc zostaje w Ammanie na niebie jeszcze około 49 minut po zachodzie słońca. Przez lornetkę powinno się go znaleźć, a przy zupełnie czystym niebie być może także gołym okiem. W Dakarze powinien być dobrze widoczny.",
+            ],
+          },
+          {
+            h: "O czym mapa nie rozstrzyga",
+            p: [
+              "To prognoza astronomiczna, a nie obserwacja. Miesiąc zaczyna się wtedy, gdy półksiężyc naprawdę zostanie zobaczony, albo zgodnie z decyzją instytucji, której się trzymasz. Kalendarze obliczane, takie jak Umm al-Kura, mają własną regułę i mogą się różnić od mapy.",
+              "Dlatego przy godzinach postu jest przełącznik: dzień wcześniej, według obliczeń, dzień później. Decyduje twoja wspólnota, a Athar się do tego dostosowuje.",
+            ],
+          },
+          {
+            h: "Godziny postu dla twojego miasta",
+            p: [
+              "Nad mapą jest imsakijja, czyli rozkład na cały ramadan: kiedy kończy się suhur i kiedy przerywa się post, na każdy dzień miesiąca. Wybierz miasto i metodę obliczeń, której używa twój meczet, a potem wydrukuj stronę albo zasubskrybuj ją w swoim kalendarzu.",
+              "Godziny są obliczane w twojej przeglądarce. Przy subskrypcji twój kalendarz pobiera je z naszego serwera, a adres zawiera miejsce zaokrąglone do około jednego kilometra. Wolimy powiedzieć ci o tym sami, niż czekać, aż to odkryjesz.",
+            ],
+          },
+          {
+            h: "W aplikacji",
+            p: [
+              "Wersja 1.2 na iPhone’a i iPada jest już w App Store. Od pierwszego dnia szabana odlicza czas do ramadanu i może przypomnieć ci o wieczorze wypatrywania półksiężyca. W samym ramadanie pokazuje, ile zostało do końca suhuru i do iftaru oraz który to dzień postu.",
+              "Nowy jest też kalendarz hidżry z dniami postu według sunny i 46 du’a, które Koran przytacza z ust 13 proroków. Aplikacja nadal jest darmowa, bez reklam i bez konta.",
+            ],
+            store: true,
+          },
+          {
+            h: "Dla programistów",
+            p: [
+              "Ten sam rozkład jest w publicznym API, jako dane i jako kanał kalendarza. API udostępnia teraz także tekst Koranu i przekłady, a każda odpowiedź podaje źródło, wersję i licencję. Azkarów wciąż tam brakuje.",
+            ],
+          },
+          {
+            h: "Zanim zacznie się szaban",
+            p: [
+              "Wybierz raz swoje miasto i wyślij godziny postu komuś, u kogo na lodówce wciąż wisi papierowy rozkład. Jeśli trzeba, wydrukuj mu go. A 29 szabana wieczorem i tak wyjdź na zewnątrz, nawet jeśli mapa mówi, że nic nie będzie widać. Ludzie patrzyli w niebo na długo przed tym, zanim powstały mapy.",
+            ],
+          },
+        ],
+      },
+      tr: {
+        title: "Hilal nerede görülecek?",
+        description:
+          "Ramazan 1448’e yaklaşık altı hafta kaldı. Athar’da artık bir hilal haritası, şehrin için bir imsakiye ve uygulamada bir geri sayım var. Hesabın neye karar veremeyeceğini de açıkça söylüyor.",
+        sections: [
+          {
+            p: [
+              "Her yıl aynı akşam. Aileler bekler, telefonların ekranı yanar ve herkes aynı şeyi sorar: Görüldü mü?",
+              "Hesaba göre Ramazan 1448’in ilk orucu 8 Şubat 2027 Pazartesi günü. Hilal ise 6 Şubat Cumartesi akşamı, 29 Şaban’da gözlenecek. Öncesindeki haftaları Athar’ı o akşama hazırlamak için kullandık.",
+            ],
+          },
+          {
+            h: "Tek bir akşam için bir harita",
+            p: [
+              "openathar.org’daki Ramazan sayfasında artık bir dünya haritası var. Gün batımından sonra yeni hilalin nerede görülebileceğini gösteriyor: çıplak gözle rahatça, yalnızca dürbünle ya da hiç. Herhangi bir yere dokun; orada güneşin ne zaman battığını, ayın ondan sonra ne kadar gökyüzünde kaldığını ve bakmak için en iyi zamanı görürsün.",
+              "6 Şubat için harita boş. Yeni ay saat 15:56 UTC’de gerçekleşiyor; o sırada Amman’da ve Mekke’de güneş çoktan batmış oluyor. Hesabımız, haritada hilalin o akşam görülebileceği hiçbir yer bulmuyor.",
+              "Bir akşam sonra durum değişiyor. 7 Şubat’ta ay, Amman’da gün batımından sonra yaklaşık 49 dakika daha gökyüzünde kalıyor. Dürbünle bulunması beklenir; hava tamamen açıksa belki çıplak gözle de görülebilir. Dakar’da ise rahatça görülmesi beklenir.",
+            ],
+          },
+          {
+            h: "Haritanın karar vermediği şey",
+            p: [
+              "Bu bir astronomi tahmini, hilalin görülmesi değil. Ay, hilalin gerçekten görülmesiyle ya da uyduğun kurumun kararıyla başlar. Ümmü’l-Kurâ gibi hesaba dayalı takvimlerin kendi kuralı vardır ve haritadan farklı olabilirler.",
+              "İmsakiyede bu yüzden bir seçenek var: bir gün önce, hesaplandığı gibi, bir gün sonra. Kararı cemaatin verir, Athar ona uyar.",
+            ],
+          },
+          {
+            h: "Şehrinin imsakiyesi",
+            p: [
+              "Haritanın üstünde imsakiye yer alıyor: ayın her günü için imsak ve iftar vakti. Şehrini ve camiinin kullandığı hesaplama yöntemini seç, sonra sayfayı yazdır ya da takviminden abone ol.",
+              "Vakitler tarayıcında hesaplanır. Abone olursan takvim uygulaman onları bizim sunucumuzdan alır; adreste, yaklaşık bir kilometreye yuvarlanmış yer bilgisi bulunur. Bunu sonradan kendin fark etmendense, baştan biz söyleyelim istedik.",
+            ],
+          },
+          {
+            h: "Uygulamada",
+            p: [
+              "iPhone ve iPad için 1.2 sürümü App Store’da. 1 Şaban’dan itibaren Ramazan’a geri sayıyor ve istersen sana hilalin gözleneceği akşamı hatırlatıyor. Ramazan boyunca imsaka ve iftara ne kadar kaldığını, orucun kaçıncı gününde olduğunu gösteriyor.",
+              "Sünnet oruç günlerini gösteren hicri takvim de yeni, Kur’an’ın 13 peygamberden aktardığı 46 dua da. Uygulama hâlâ ücretsiz, reklamsız ve hesapsız.",
+            ],
+            store: true,
+          },
+          {
+            h: "Geliştiriciler için",
+            p: [
+              "Aynı imsakiye, veri olarak da takvim akışı olarak da herkese açık API’de var. API artık Kur’an metnini ve meallerini de sunuyor; her cevapta kaynak, sürüm ve lisans belirtiliyor. Zikirler orada hâlâ eksik.",
+            ],
+          },
+          {
+            h: "Şaban başlamadan",
+            p: [
+              "Şehrini bir kez seç ve imsakiyeyi, buzdolabında hâlâ kâğıt olanı asılı duran birine gönder. Gerekirse onun için yazdır. Şaban’ın 29’u akşamı da, harita görülecek bir şey yok dese bile, dışarı çık. İnsanlar haritalar yokken de başını kaldırıp göğe bakardı.",
             ],
           },
         ],

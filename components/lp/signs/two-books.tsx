@@ -9,7 +9,8 @@ import { painter, type Picture } from "~/components/lp/scenes/painter";
 import { Scene } from "~/components/lp/scenes/scene";
 import { NIGHT } from "~/components/lp/scenes/window-scenes";
 
-export type Sign = { verse: VerseText; field: string; observation: string };
+/** `lang`: the language of `field` and `observation`. */
+export type Sign = { verse: VerseText; lang: Locale; field: string; observation: string };
 type Labels = { revealed: string; observed: string; draft: string; next: string };
 
 /**
@@ -151,7 +152,7 @@ export function TwoBooks({ signs, locale, labels, first }: { signs: Sign[]; loca
               <p lang="ar" dir="rtl" className="quran bk-verse">
                 {v.arabic}
               </p>
-              <p className="bk-meaning">{v.rendered}</p>
+              <p className="bk-meaning" lang={v.lang}>{v.rendered}</p>
               {v.footnotes && <p className="bk-fine bk-notes">{v.footnotes}</p>}
               <p className="bk-fine">
                 {v.attribution} ·{" "}
@@ -168,9 +169,9 @@ export function TwoBooks({ signs, locale, labels, first }: { signs: Sign[]; loca
             <article className="bk-face bk-back" aria-hidden={!turned}>
               <header>
                 <b>{labels.observed}</b>
-                <span>{sign.field}</span>
+                <span lang={sign.lang}>{sign.field}</span>
               </header>
-              <p className="bk-observation">{sign.observation}</p>
+              <p className="bk-observation" lang={sign.lang}>{sign.observation}</p>
               <p className="bk-fine">{labels.draft}</p>
               {foot(!turned)}
             </article>

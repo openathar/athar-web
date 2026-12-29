@@ -80,7 +80,7 @@ export const landingCopy: Record<Locale, LandingCopy> = {
       stats: [
         { value: "100 %", label: "lokal berechnet, kein Server nötig" },
         { value: "0", label: "Tracker, Werbebanner, Konten" },
-        { value: "3", label: "Sprachen: Deutsch, English, العربية" },
+        { value: "5", label: "Sprachen: Deutsch, English, العربية, Polski, Türkçe" },
       ],
     },
     what: {
@@ -172,7 +172,7 @@ export const landingCopy: Record<Locale, LandingCopy> = {
       stats: [
         { value: "100%", label: "calculated locally, no server needed" },
         { value: "0", label: "trackers, ads, accounts" },
-        { value: "3", label: "languages: English, Deutsch, العربية" },
+        { value: "5", label: "languages: English, Deutsch, العربية, Polski, Türkçe" },
       ],
     },
     what: {
@@ -264,7 +264,7 @@ export const landingCopy: Record<Locale, LandingCopy> = {
       stats: [
         { value: "100%", label: "تُحسب على جهازك، دون حاجة إلى خادم" },
         { value: "0", label: "أدوات تتبّع وإعلانات وحسابات" },
-        { value: "3", label: "لغات: العربية، English، Deutsch" },
+        { value: "5", label: "لغات: العربية، English، Deutsch، Polski، Türkçe" },
       ],
     },
     what: {
@@ -333,5 +333,189 @@ export const landingCopy: Record<Locale, LandingCopy> = {
       bridgeAlt: "شجرتا زيتون يلتقي نورهما في الجذور، وتنبت بينهما شجرة ثالثة",
     },
     closingAlt: "شجرة الزيتون تحت القمر، وحولها بستان من الأشجار",
+  },
+
+  pl: {
+    skip: "Przejdź do treści",
+    menu: "Rozdziały",
+    nav: [
+      { label: "Co tu jest", href: "#what" },
+      { label: "Niebo", href: "#cosmos" },
+      { label: "Znaki", href: "#signs" },
+      { label: "Obietnica", href: "#promise" },
+      { label: "Dla programistów", href: "#dev" },
+    ],
+    join: "Dołącz",
+    cosmos: { zoomIn: "Przybliż", zoomOut: "Oddal", zoomReset: "Przywróć widok", zoomHint: "Przeciągnij, aby obrócić · Ctrl/⌘ + przewijanie lub dwa palce, aby przybliżyć" },
+    treeAlt: "Drzewo oliwne ze światła, z korzeniami, pniem i koroną",
+    cosmosOrbAlt: "Kula z jaśniejących korzeni i gałęzi, jak sieć wokół Ziemi",
+    hero: {
+      eyebrow: "Platforma islamska · za darmo · otwarta",
+      title: ["Ślad,", "który trwa."],
+      lead: "Czasy modlitw, kibla, księżyc, kalendarz hidżry i du’a. Za darmo, bez reklam, bez śledzenia, z otwartym kodem. Zbudowane jako sadaka dżarija, żeby nagroda płynęła dalej.",
+      stats: [
+        { value: "100%", label: "obliczeń na miejscu, bez serwera" },
+        { value: "0", label: "śledzenia, reklam i kont" },
+        { value: "5", label: "języków: Polski, English, Deutsch, العربية, Türkçe" },
+      ],
+    },
+    what: {
+      imgAlt: "Przekrój pnia ze słojami ze światła",
+      items: [
+        { title: "Czasy modlitw", body: "Dla każdego miasta, obliczone w twojej przeglądarce. Wybierz miejsce na globusie.", href: "#chapter-roots" },
+        { title: "Du’a przez cały dzień", body: "Od przebudzenia do środka nocy. Każde ze źródłem i obrazem w świetle swojej godziny.", href: "#duas" },
+        { title: "Księżyc i kalendarz hidżry", body: "Dzisiejsza faza, księżyc z ważnego dla ciebie dnia i najbliższe daty.", href: "#moon" },
+        { title: "Ramadan", body: "Godziny postu na cały miesiąc i mapa, gdzie najpewniej będzie widać półksiężyc.", href: "/ramadan" },
+        { title: "Uczucia", body: "Drzewo ze 133 uczuciami według modelu Amina Sabriego. Znajdź swoje.", href: "#feelings" },
+        { title: "Otwarte API", body: "Za darmo i bez konta: czasy modlitw, kibla, kalendarz hidżry, faza księżyca i wyszukiwanie miast.", href: "/developers" },
+      ],
+      elsewhere: "Kompas kibli, tasbih i przypomnienia są w aplikacji",
+    },
+    ways: {
+      label: "o co w tym chodzi",
+      words: ["Czytaj.", "Módl się.", "Podaj dalej."],
+      bodies: [
+        "Werset i obserwacja obok siebie. Faza księżyca, czas modlitwy i data hidżry wychodzą z tych samych obliczeń.",
+        "Godziny liczy twoje urządzenie. Bez konta, bez chmury, bez niczego, co za tobą chodzi.",
+        "Kod jest otwarty i leży na GitHubie. Każda dopisana linijka działa dalej, nawet gdy jej autor od dawna zajmuje się czymś innym.",
+      ],
+      imgAlt: "Dwie gałązki oliwne ze światła, których końce prawie się stykają",
+    },
+    promise: {
+      title: "Za darmo. Bez drobnego druku.",
+      lead: "Nie potrzebujesz konta ani adresu e-mail. Za nic się tu nie płaci, niczego się nie sprzedaje i nic nie podgląda cię w tle.",
+      zero: "0",
+      zeroCaption: "Śledzenia. Reklam. Handlu danymi.",
+      badges: ["Otwarty kod", "Licencja MIT", "Bez konta"],
+    },
+    dev: {
+      label: "dla programistów",
+      title: "Sprawdź nasze rachunki.",
+      lead: "Obliczenia to pakiet w TypeScripcie, testowany względem biblioteki w Javie. Każdy czas modlitwy przeliczysz bez internetu, na własnym komputerze.",
+      points: [
+        "Z typami: czasy modlitw, daty hidżry, fazy księżyca",
+        "Działa bez sieci",
+        "Testy referencyjne względem źródła w Javie",
+        "Licencja MIT, nic cię nie wiąże",
+      ],
+      cta: "Do portalu dla programistów →",
+    },
+    state: { label: "na czym stoimy", title: "Co działa, co będzie." },
+    take: {
+      label: "dołącz",
+      title: "Trzy sposoby, żeby dołączyć.",
+      lead: "Dwa drzewa dzielą się światłem, a między nimi wyrasta trzecie. Tak powstaje też Athar: co doda jedna osoba, pomaga następnej. Nie musisz umieć programować.",
+      cards: [
+        {
+          title: "Korzystaj",
+          body: "Tu na stronie albo w aplikacji, w obu miejscach bez rejestracji. Jeśli ci pomaga, powiedz o tym komuś.",
+          cta: "Do aplikacji →",
+        },
+        {
+          title: "Buduj z nami",
+          body: "Zgłaszaj błędy, tłumacz, dopisuj kod. Liczy się każda pomoc, ta drobna też.",
+          cta: "Buduj z nami na GitHubie →",
+        },
+        {
+          title: "Zbuduj coś swojego",
+          body: "API jest darmowe i nie wymaga konta. Stwórz coś, czego jeszcze nie ma.",
+          cta: "Do API →",
+        },
+      ],
+      bridgeAlt: "Dwa drzewa oliwne, których światło spotyka się w korzeniach; między nimi wyrasta trzecie",
+    },
+    closingAlt: "Drzewo oliwne pod księżycem, a wokół niego gaj innych drzew",
+  },
+
+  tr: {
+    skip: "İçeriğe geç",
+    menu: "Bölümler",
+    nav: [
+      { label: "Neler var", href: "#what" },
+      { label: "Gökyüzü", href: "#cosmos" },
+      { label: "Ayetler", href: "#signs" },
+      { label: "Sözümüz", href: "#promise" },
+      { label: "Geliştiriciler", href: "#dev" },
+    ],
+    join: "Katıl",
+    cosmos: { zoomIn: "Yakınlaştır", zoomOut: "Uzaklaştır", zoomReset: "Görünümü sıfırla", zoomHint: "Döndürmek için sürükle · Yakınlaşmak için Ctrl/⌘ + kaydır ya da iki parmağını aç" },
+    treeAlt: "Işıktan bir zeytin ağacı: kökleri, gövdesi ve tacıyla",
+    cosmosOrbAlt: "Parlayan kök ve dallardan bir küre, dünyayı saran bir ağ gibi",
+    hero: {
+      eyebrow: "İslami platform · ücretsiz · açık",
+      title: ["Süren", "bir iz."],
+      lead: "Namaz vakitleri, kıble, ay, hicri takvim ve dualar. Ücretsiz, reklamsız, takipsiz, kodu açık. Sevabı sürsün diye sadaka-i cariye olarak yapıldı.",
+      stats: [
+        { value: "%100", label: "cihazda hesaplanır, sunucu gerekmez" },
+        { value: "0", label: "takip, reklam, hesap" },
+        { value: "5", label: "dil: Türkçe, English, Deutsch, العربية, Polski" },
+      ],
+    },
+    what: {
+      imgAlt: "Yaş halkaları ışıktan olan bir ağaç gövdesi kesiti",
+      items: [
+        { title: "Namaz vakitleri", body: "Her şehir için, tarayıcında hesaplanır. Küreden bir yer seç.", href: "#chapter-roots" },
+        { title: "Gün boyu dualar", body: "Uyanıştan gece yarısına kadar. Her birinin kaynağı ve kendi saatinin ışığında bir resmi var.", href: "#duas" },
+        { title: "Ay ve hicri takvim", body: "Bu gecenin ay evresi, senin için önemli bir günün ayı ve yaklaşan tarihler.", href: "#moon" },
+        { title: "Ramazan", body: "Bütün ayın imsakiyesi ve hilalin nerelerde görülebileceğini gösteren bir harita.", href: "/ramadan" },
+        { title: "Duygular", body: "Amin Sabry’nin modeline göre 133 duyguluk bir ağaç. Seninkini bul.", href: "#feelings" },
+        { title: "Açık API", body: "Ücretsiz ve hesapsız: namaz vakitleri, kıble, hicri takvim, ay evresi ve şehir arama.", href: "/developers" },
+      ],
+      elsewhere: "Kıble pusulası, tesbih ve hatırlatmalar uygulamada",
+    },
+    ways: {
+      label: "işin özü",
+      words: ["Oku.", "Namaz kıl.", "Paylaş."],
+      bodies: [
+        "Bir ayet ve bir gözlem yan yana. Ayın evresi, namaz vakti ve hicri tarih aynı hesaptan çıkar.",
+        "Vakitleri cihazın hesaplar. Hesap açmak yok, bulut yok, peşine düşen hiçbir şey yok.",
+        "Kod GitHub’da herkese açık. Birinin eklediği her satır, o çoktan başka işlere geçse de çalışmaya devam eder.",
+      ],
+      imgAlt: "Işıktan iki zeytin dalı; uçları neredeyse birbirine değiyor",
+    },
+    promise: {
+      title: "Ücretsiz. Küçük harfli şartlar yok.",
+      lead: "Ne hesap gerekiyor ne de e-posta adresi. Ödenecek bir şey yok, satılan bir şey yok, arka planda seni izleyen bir şey de yok.",
+      zero: "0",
+      zeroCaption: "Takip. Reklam. Veri satışı.",
+      badges: ["Açık kaynak", "MIT lisansı", "Hesap yok"],
+    },
+    dev: {
+      label: "geliştiriciler için",
+      title: "Hesabı kendin kontrol et.",
+      lead: "Hesaplama, Java kütüphanesiyle karşılaştırılarak test edilen bir TypeScript paketi. Her namaz vaktini kendi bilgisayarında, internetsiz kontrol edebilirsin.",
+      points: [
+        "Tür tanımlı: namaz vakitleri, hicri tarihler, ay evreleri",
+        "İnternet olmadan çalışır",
+        "Java kaynağına karşı referans testleri",
+        "MIT lisansı, seni bağlayan bir şey yok",
+      ],
+      cta: "Geliştirici portalına git →",
+    },
+    state: { label: "şu anki durum", title: "Ne çalışıyor, sırada ne var." },
+    take: {
+      label: "katıl",
+      title: "Katılmanın üç yolu.",
+      lead: "İki ağaç ışığını paylaşır, aralarında üçüncüsü büyür. Athar da böyle oluşuyor: Birinin kattığı, sonrakine yarar. Kod yazmayı bilmen gerekmez.",
+      cards: [
+        {
+          title: "Kullan",
+          body: "Burada, sitede ya da uygulamada; ikisinde de kayıt yok. İşine yararsa birine söyle.",
+          cta: "Uygulamaya git →",
+        },
+        {
+          title: "Birlikte geliştir",
+          body: "Hata bildir, çeviri yap, kod gönder. Her katkı değerli, küçükleri de.",
+          cta: "GitHub’da katkı ver →",
+        },
+        {
+          title: "Üzerine bir şey kur",
+          body: "API ücretsiz ve hesap istemiyor. Henüz olmayan bir şey yap.",
+          cta: "API’ye git →",
+        },
+      ],
+      bridgeAlt: "Işıkları köklerinde buluşan iki zeytin ağacı; aralarında üçüncü bir ağaç büyüyor",
+    },
+    closingAlt: "Ayın altındaki zeytin ağacı, çevresinde başka ağaçlardan bir koru",
   },
 };

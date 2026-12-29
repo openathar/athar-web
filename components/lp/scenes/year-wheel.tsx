@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState, type ReactNode } from "react";
-import { gregorianToHijri, hijriMonthNames } from "@openathar/athan-core-ts";
+import { hijriMonthsFor, hijriOf } from "~/lib/hijri-names";
 import type { Locale } from "~/lib/i18n";
 import { toArabicDigits } from "~/lib/prayer-times";
 import { sceneCopy } from "~/lib/scene-copy";
@@ -25,7 +25,7 @@ export function YearWheel({ dates, locale, children }: { dates: WheelDate[]; loc
   const [now, setNow] = useState<{ month: number; day: number; ms: number } | null>(null);
   useEffect(() => {
     const d = new Date();
-    const h = gregorianToHijri(d, locale);
+    const h = hijriOf(d, locale);
     setNow({ month: h.month, day: h.day, ms: Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) });
   }, [locale]);
   const pick = (k: number) => {
@@ -36,7 +36,7 @@ export function YearWheel({ dates, locale, children }: { dates: WheelDate[]; loc
   };
   const cur = dates[i];
   const left = now ? Math.round((Date.parse(cur.iso) - now.ms) / 86_400_000) : null;
-  const names = hijriMonthNames(locale);
+  const names = hijriMonthsFor(locale);
   const here = now && at(angle(now.month, now.day), 262);
 
   return (

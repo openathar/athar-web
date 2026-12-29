@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState, type PointerEvent } from "react";
-import { gregorianToHijri, moonPhaseAt, type MoonPhaseKey } from "@openathar/athan-core-ts";
+import { moonPhaseAt, type MoonPhaseKey } from "@openathar/athan-core-ts";
+import { hijriOf } from "~/lib/hijri-names";
 import { dateTag, type Locale } from "~/lib/i18n";
 import { toArabicDigits } from "~/lib/prayer-times";
 import { sceneCopy } from "~/lib/scene-copy";
@@ -84,7 +85,7 @@ export function MoonOrbit({ locale, phaseNames }: { locale: Locale; phaseNames: 
   const real = home && date ? moonPhaseAt(date) : null;
   const key = real?.key ?? keyOf(f);
   const lit = real?.illumination ?? (1 - Math.cos(f * Math.PI * 2)) / 2;
-  const hijri = date && gregorianToHijri(date, locale);
+  const hijri = date && hijriOf(date, locale);
   const num = (v: number) => (locale === "ar" ? toArabicDigits(v) : String(v));
   const face = useMemo(() => ({ id: "moon face", source: FACE, texture: "/textures/moon_lroc_2k.jpg", phase: f }), [f]);
 

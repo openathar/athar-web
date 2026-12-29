@@ -1,6 +1,6 @@
 import type { Locale } from "~/lib/i18n";
 import { appCopy, APP_STORE_URL, PLAY_LIVE, PLAY_STORE_URL } from "~/lib/app-copy";
-import type { ShotKey } from "~/components/app/stage/screens";
+import { shotLocale, type ShotKey } from "~/components/app/stage/screens";
 
 /**
  * Bausteine der App-Werbung (App-Seite, Startseite). Server-Komponenten, kein Script.
@@ -11,10 +11,11 @@ export type Shot = { key: ShotKey; base: string };
 
 /**
  * Die Screenshots einer Sprache, echte Aufnahmen der App (components/app/tools/shots.mjs):
- * `public/app/screenshots/<locale>/<key>-<Breite>.avif` in 660 und 990 px, dazu ein WebP.
+ * `public/app/screenshots/<locale>/<key>-<Breite>.avif` in 660 und 990 px, dazu ein WebP. Polnisch und Türkisch
+ * zeigen die englischen Aufnahmen (`shotLocale`).
  */
 export function screenshotsFor(l: Locale): Shot[] {
-  return (["moon", "times", "dua", "qibla", "tasbih"] as const).map((key) => ({ key, base: `/app/screenshots/${l}/${key}` }));
+  return (["moon", "times", "dua", "qibla", "tasbih"] as const).map((key) => ({ key, base: `/app/screenshots/${shotLocale(l)}/${key}` }));
 }
 
 /** Pixelmaße für width/height am <img> (Seitenverhältnis 1320 × 2868). */

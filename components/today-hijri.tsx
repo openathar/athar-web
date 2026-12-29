@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from "react";
 import type { Locale } from "~/lib/i18n";
-import { gregorianToHijri, type HijriDate } from "@openathar/athan-core-ts";
+import type { HijriDate } from "@openathar/athan-core-ts";
+import { hijriOf } from "~/lib/hijri-names";
 import { hijriEventFor, type EventDef } from "~/lib/islamic-dates";
 
 type Labels = {
@@ -29,7 +30,7 @@ export function TodayHijri({
   const [event, setEvent] = useState<EventDef | null>(() => hijriEventFor(initialHijri));
 
   useEffect(() => {
-    const h = gregorianToHijri(new Date(), locale);
+    const h = hijriOf(new Date(), locale);
     setHijri(h);
     setEvent(hijriEventFor(h));
   }, [locale]);

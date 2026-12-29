@@ -11,7 +11,7 @@ import { ThemeToggle } from "~/components/theme";
  *
  * Das Locale gehoert dabei VOR den Pfad (`/en/developers`), weil die Route
  * `app/[locale]/developers` so aufgebaut ist — die umgekehrte Reihenfolge
- * ergab `/developers/en` und damit drei 404er in der Sprachwahl.
+ * ergab `/developers/en` und damit nur 404er in der Sprachwahl.
  */
 export function SiteHeader({
   locale,
@@ -47,7 +47,7 @@ export function SiteHeader({
               lang={c}
               title={localeNames[c]}
               aria-current={c === locale ? "page" : undefined}
-              className={`mono rounded-full px-3 py-1 text-xs uppercase tracking-wider transition ${
+              className={`mono rounded-full px-2.5 py-1 text-xs uppercase tracking-wider transition ${
                 c === locale ? "bg-accent text-paper" : "text-muted hover:text-ink"
               }`}
             >

@@ -1,13 +1,14 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState, type MouseEvent } from "react";
-import { gregorianToHijri, hijriToGregorian } from "@openathar/athan-core-ts";
+import { hijriToGregorian } from "@openathar/athan-core-ts";
 import { gridSize, visibilityOf, type CrescentEvening, type GridSpec, type Visibility } from "~/lib/crescent";
 import type { CrescentRequest, CrescentResponse } from "~/lib/crescent-worker";
+import { hijriOf } from "~/lib/hijri-names";
 import { dateTag, type Locale } from "~/lib/i18n";
 import { toArabicDigits } from "~/lib/prayer-times";
 import { fill, type RamadanCopy } from "~/lib/ramadan-copy";
-import { nearestPlace, timezoneForCoords } from "~/lib/timezones";
+import { cityName, nearestPlace, timezoneForCoords } from "~/lib/timezones";
 import type { Place } from "~/components/ramadan/ramadan-tools";
 
 /**
@@ -58,14 +59,14 @@ export function CrescentMap({
   place: Place;
 }) {
   const ar = locale === "ar";
-  const num = (v: string | number) => (ar ? toArabicDigits(String(v).replace(".", "٫")) : String(v));
+  const num = (v: string | number) => (ar ? toArabicDigits(String(v).replace(".", "٫")) : locale === "en" ? String(v) : String(v).replace(".", ","));
 
   // Abend des 29. Scha'ban (Umm al-Qura) und der Abend danach.
   const evenings = useMemo(() => {
     const d29 = hijriToGregorian(hijriYear, 8, 29);
     if (!d29) return [];
     return [d29, new Date(d29.getTime() + DAY_MS)].map((d) => {
-      const h = gregorianToHijri(d, locale);
+      const h = hijriOf(d, locale);
       return { iso: d.toISOString().slice(0, 10), date: d, hijri: `${num(h.day)} ${h.monthName}` };
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps -- num haengt nur an locale
@@ -216,7 +217,7 @@ export function CrescentMap({
         />
         {picked && (
           <Result
-            title={pickedNear ? `${c.pickedPlace} · ${pickedNear.city}` : c.pickedPlace}
+            title={pickedNear ? `${c.pickedPlace} · ${cityName(pickedNear, locale)}` : c.pickedPlace}
             sub={coords(picked)}
             result={points[pointKey(date, picked)]}
             zone={timezoneForCoords(picked.lat, picked.lon) ?? "UTC"}

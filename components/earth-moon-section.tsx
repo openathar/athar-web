@@ -3,7 +3,7 @@
 import { useRef } from "react";
 import dynamic from "next/dynamic";
 import { moonPhaseAt } from "@openathar/athan-core-ts";
-import { nearestPlace, timezoneForCoords } from "~/lib/timezones";
+import { cityName, nearestPlace, timezoneForCoords } from "~/lib/timezones";
 import { toArabicDigits } from "~/lib/prayer-times";
 import { ZoomButtons, type ZoomApi, type ZoomLabels } from "~/components/cosmos-controls";
 import type { CosmosPlace, StripLabels } from "~/components/cosmos-place";
@@ -56,7 +56,7 @@ export function EarthMoonSection({
     // Naechste bekannte Stadt statt nackter Koordinaten — erst im Ozean
     // bleiben die Zahlen stehen.
     const near = nearestPlace(p.lat, p.lon);
-    const label = near ? near.city : `${num(p.lat)}°, ${num(p.lon)}°`;
+    const label = near ? cityName(near, locale) : `${num(p.lat)}°, ${num(p.lon)}°`;
     onPlace({
       label,
       lat: p.lat,

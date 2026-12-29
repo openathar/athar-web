@@ -95,7 +95,8 @@ export function startJourney(root: HTMLElement, labels: JourneyLabels): (() => v
     stations.forEach((s, i) => {
       s.nameWidth = (s.name.firstElementChild as SVGTextElement).getComputedTextLength();
       s.timeWidth = (s.time.firstElementChild as SVGTextElement).getComputedTextLength();
-      const gap = s.nameWidth + 6;
+      // Never narrower than the longest English name: Polish and Turkish names stand on the English captures.
+      const gap = Math.max(s.nameWidth + 6, 80);
       nameGaps[i].style.width = `calc(var(--u) * ${gap})`;
       if (labels.rtl) nameGaps[i].style.insetInlineStart = `calc(var(--u) * ${423 - gap})`;
     });

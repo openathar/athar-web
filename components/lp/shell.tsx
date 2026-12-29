@@ -1,8 +1,10 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { dictionaries } from "~/lib/dictionaries";
 import { locales, localeNames, type Locale } from "~/lib/i18n";
 import { lpCopy } from "~/lib/lp-copy";
 import { appCopy, APP_STORE_URL, PLAY_LIVE, PLAY_STORE_URL } from "~/lib/app-copy";
+import { LangMenu } from "./lang-menu";
 import "./lp.css";
 
 export const GITHUB_ORG = "https://github.com/openathar";
@@ -33,6 +35,8 @@ export function LpShell({
   const base = home ? `/${locale}` : `/${locale}/${variant}`;
   const c = lpCopy[locale].common;
   const a = appCopy[locale];
+  const language = dictionaries[locale].nav.language;
+  const rest = path ?? (home ? "" : `/${variant}`);
   return (
     <div className={`lp lp-v${variant}`}>
       <a href="#main" className="skip-link">
@@ -70,11 +74,11 @@ export function LpShell({
               </Link>
             ))}
           </div>}
-          <div role="group" aria-label="Language" className="lp-pills">
+          <div role="group" aria-label={language} className="lp-pills">
             {locales.map((code) => (
               <Link
                 key={code}
-                href={path ? `/${code}${path}` : home ? `/${code}` : `/${code}/${variant}`}
+                href={`/${code}${rest}`}
                 lang={code}
                 title={localeNames[code]}
                 aria-current={code === locale ? "page" : undefined}
@@ -83,6 +87,7 @@ export function LpShell({
               </Link>
             ))}
           </div>
+          <LangMenu locale={locale} label={language} rest={rest} />
         </nav>
       </header>
       <main id="main">{children}</main>
