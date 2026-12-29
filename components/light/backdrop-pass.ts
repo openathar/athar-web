@@ -1,3 +1,4 @@
+import { MAX_STROKES, STROKE, numberStrokes } from "~/lib/lantern-number";
 import { BODY, FIELD } from "~/lib/light-lantern";
 import { COLOURS, KHATAM, LAMP, SURFACE } from "./glsl";
 import { ZONES, ZONE_GLSL, link, uniforms } from "./gl";
@@ -6,7 +7,7 @@ import type { Lamp } from "./lantern-pass";
 /**
  * The soft light behind everything, at half resolution: either the star pattern the lantern throws onto the dark, or
  * the still water of the feelings. For the pattern every point asks through which opening of the lantern the flame
- * sees it, so it moves exactly as the lantern swings and turns.
+ * sees it, so it moves exactly as the lantern swings and turns. Within the pattern the same light throws a number.
  */
 
 export type Water = {
@@ -22,8 +23,11 @@ export type Water = {
   mirror: number;
 };
 
+/** The number in the light: where on the wall and how high its digits, in the lantern's units from the flame at rest, y up. */
+export type Cast = { value: number; arabic: boolean; x: number; y: number; size: number };
+
 export type Backdrop = {
-  lamp?: { at: Lamp; /** 0–1: how far the pattern has opened. */ open: number; level: number; moon?: { x: number; y: number; r: number } };
+  lamp?: { cast?: Cast; at: Lamp; /** 0–1: how far the pattern has opened. */ open: number; level: number; moon?: { x: number; y: number; r: number } };
   water?: Water;
 };
 
@@ -37,6 +41,9 @@ uniform float shrink, time;
 uniform int what; // 1 the lantern's pattern, 2 the water
 uniform vec4 throwing; // open, level
 uniform vec3 moon;
+uniform vec4 figure;         // the number: x, y, height of its digits; half its width against that height
+uniform vec4 stroke[${MAX_STROKES}];
+uniform int strokes;
 uniform vec4 water, waterLook; // x, y, scale, depth; level, wave, phase, mirror
 out vec4 color;
 ${COLOURS}
@@ -83,6 +90,16 @@ vec3 through(vec3 d, float soft) {
   return c * light;
 }
 
+/** Distance to the number's strokes, its digits one unit high. */
+float number(vec2 v) {
+  float d = 1e3;
+  for (int i = 0; i < strokes; i++) {
+    vec2 a = v - stroke[i].xy, b = stroke[i].zw - stroke[i].xy;
+    d = min(d, length(a - b * clamp(dot(a, b) / max(dot(b, b), 1e-8), 0.0, 1.0)));
+  }
+  return d - ${STROKE.toFixed(3)};
+}
+
 void main() {
   vec2 p = gl_FragCoord.xy / shrink;
   p.y = res.y - p.y;
@@ -108,6 +125,30 @@ void main() {
       dust += through(back * v, 0.2) * smoothstep(0.32, 0.5, l) / (0.25 + l * l * 1.8);
     }
     c += dust * 0.085;
+    if (strokes > 0) {
+      // The number wanders over the wall as the lantern turns and leans, and tilts as it swings.
+      vec2 aim = -lampTurn[2].xy / lampTurn[2].z * WALL - vec2(-0.162, 0.041);
+      vec2 up = normalize(lampTurn[1].xy);
+      vec2 v = w - figure.xy - aim * 0.6;
+      v = vec2(v.x * up.y - v.y * up.x, dot(v, up)) / figure.z;
+      // It falls on the wall at a slant: the farther from the lantern, the larger.
+      v /= 1.0 + 0.2 * clamp(v.x * sign(figure.x), -1.0, 1.0);
+      vec2 e = max(abs(v) - vec2(figure.w, 0.5), 0.0);
+      float away = length(e);
+      if (away < 1.2) {
+        // It comes out of the glow into focus; the flame keeps its edge alive.
+        float sharp = smoothstep(0.35, 0.85, throwing.x);
+        float blur = mix(0.42, 0.04, sharp) * (1.0 + 0.3 * sin(time * 7.3) * sin(time * 3.1)) + 0.6 / (lamp.z * figure.z);
+        float d = number(v);
+        float light = smoothstep(blur, -blur, d) * mix(0.35, 1.0, sharp);
+        // The brass between flame and wall draws its lines in it.
+        vec2 k = khatam(v * 7.0);
+        float glass = mix(1.0, smoothstep(0.02, 0.16, k.x), 0.34 * sharp * smoothstep(50.0, 120.0, lamp.z * figure.z)) * (k.y < 0.5 || k.y > 3.5 ? 1.12 : 0.9);
+        // The stars step back around it.
+        c *= 1.0 - 0.92 * smoothstep(0.35, 0.8, throwing.x) * smoothstep(0.6, 0.05, away);
+        c += (FIRE * light * glass * 1.4 + FIRE * vec3(1.0, 0.8, 0.55) * exp(-max(d, 0.0) / 0.14) * 0.10) * smoothstep(0.2, 0.6, throwing.x) * smoothstep(1.2, 0.5, away);
+      }
+    }
     c *= mix(0.82, 1.12, noise(p * 0.02 + 7.0)) * (0.965 + 0.035 * sin(time * 9.0) * sin(time * 2.7));
     // It opens from the lantern outward.
     float front = throwing.x * throwing.x * 7.0;
@@ -161,6 +202,9 @@ export class BackdropPass {
   private readonly image: WebGLTexture;
   private readonly into: WebGLFramebuffer;
   private readonly soft = new Float32Array(ZONES * 2);
+  /** What the strokes in the program show. */
+  private shown = "";
+  private half = 0;
   private w = 0;
   private h = 0;
 
@@ -213,11 +257,22 @@ export class BackdropPass {
     gl.uniform2fv(u("zoneLook"), this.soft);
     gl.uniform1i(u("what"), b.lamp ? 1 : 2);
     if (b.lamp) {
-      const { at, moon } = b.lamp;
+      const { at, moon, cast } = b.lamp;
       gl.uniform4f(u("lamp"), at.x, at.y, at.scale, at.pivot);
       gl.uniformMatrix3fv(u("lampTurn"), false, at.turn);
       gl.uniform4f(u("throwing"), b.lamp.open, b.lamp.level * at.lit, 0, 0);
       gl.uniform3f(u("moon"), moon?.x ?? 0, moon?.y ?? 0, moon?.r ?? 0);
+      if (cast) {
+        const now = `${cast.value} ${cast.arabic}`;
+        if (now !== this.shown) {
+          this.shown = now;
+          const { strokes, width: wide } = numberStrokes(cast.value, cast.arabic);
+          this.half = wide / 2;
+          gl.uniform4fv(u("stroke"), strokes.flat());
+          gl.uniform1i(u("strokes"), strokes.length);
+        }
+        gl.uniform4f(u("figure"), cast.x, cast.y, cast.size, this.half);
+      }
     } else if (b.water) {
       const a = b.water;
       gl.uniform4f(u("water"), a.x, a.y, a.scale, a.depth);
