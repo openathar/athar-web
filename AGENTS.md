@@ -61,7 +61,7 @@ chapter names plain — no poetic metaphors). Server constants (locales,
   (`lib/light-kit.ts`, `light-forms.ts`, `light-lantern.ts`, `light-water.ts`),
   grown in `forms-worker.ts`; after changing them run
   `node scripts/render-light.mjs` (stills for reduced motion, no WebGL, no JS).
-  In the same context: `lantern-pass.ts` (the solid lantern), `tree-pass.ts` (wood
+  In the same context: `lantern-pass.ts` (the solid lantern, and on the plate before its flame the days to Ramadan, `lib/lantern-number.ts`), `tree-pass.ts` (wood
   and blossoms of both trees in the app's colours, tonight's moon behind the first;
   its shape comes from the same functions, `lib/light-tree-body.ts`) and
   `backdrop-pass.ts` (the pattern it throws, the water of the feelings). The

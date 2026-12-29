@@ -108,6 +108,8 @@ export function startHomeSwarm(host: HTMLElement, page: HTMLElement, moment: Ram
   /** How strongly the lantern burns: a good flame from the first day it hangs here, full in Ramadan. */
   const burns = moment === null ? 0 : moment.state === "soon" ? 0.74 + 0.26 * near : 1;
   const lantern = moment !== null;
+  /** On its plate: the days to Ramadan, in Ramadan the day of the fast. */
+  const plate = moment === null || moment.state === "eid" ? undefined : { value: moment.state === "soon" ? moment.daysUntil : moment.day, arabic: rtl };
   const river: Target = { mode: Mode.River, x: 0, y: 0, scale: 1, ...season };
   const released: Target = { mode: Mode.Sky, x: 0, y: 0, scale: 1, level: 1, share: small ? 0.32 : 0.3 };
   const sky: Target = { mode: Mode.Sky, x: 0, y: 0, scale: 1, level: 0.5, share: 0.045 };
@@ -194,6 +196,7 @@ export function startHomeSwarm(host: HTMLElement, page: HTMLElement, moment: Ram
       turn,
       solid: smooth(2.0, 4.0, opening),
       lit: burns * (0.05 * smooth(2.4, 3.6, opening) + 0.95 * smooth(3.7, 4.9, opening) * flicker) * (1 + 0.035 * Math.sin(time * 7.3) * Math.sin(time * 3.1)),
+      count: plate,
     };
   };
   /** The thrown pattern reaches down the page, but is gone before the verse. */
