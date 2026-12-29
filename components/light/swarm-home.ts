@@ -4,11 +4,12 @@ import { GIRIH_CELL } from "~/lib/light-forms";
 import { FLAME_Y, HOOK_Y } from "~/lib/light-lantern";
 import type { RamadanMoment } from "~/lib/ramadan-soon";
 import { visitorNow } from "~/lib/visitor-now";
-import type { Backdrop } from "./backdrop-pass";
+import type { Backdrop, Cast } from "./backdrop-pass";
 import { FEEL, REST, type Feel } from "./feeling-motion";
 import { Slot, type FormsReply, type FormsRequest } from "./forms-slots";
 import { GROUND, Grove, Together } from "./grove";
 import type { Lamp } from "./lantern-pass";
+import { numberStrokes } from "~/lib/lantern-number";
 import { LightEngine, Mode, type Group, type Scene, type Target, type Zone } from "./light-engine";
 
 /**
@@ -108,8 +109,9 @@ export function startHomeSwarm(host: HTMLElement, page: HTMLElement, moment: Ram
   /** How strongly the lantern burns: a good flame from the first day it hangs here, full in Ramadan. */
   const burns = moment === null ? 0 : moment.state === "soon" ? 0.74 + 0.26 * near : 1;
   const lantern = moment !== null;
-  /** On its plate: the days to Ramadan, in Ramadan the day of the fast. */
-  const plate = moment === null || moment.state === "eid" ? undefined : { value: moment.state === "soon" ? moment.daysUntil : moment.day, arabic: rtl };
+  /** In its light on the wall: the days to Ramadan, in Ramadan the day of the fast. */
+  const days = moment === null || moment.state === "eid" ? undefined : { value: moment.state === "soon" ? moment.daysUntil : moment.day, arabic: rtl };
+  const wide = days ? numberStrokes(days.value, rtl).width : 0;
   const river: Target = { mode: Mode.River, x: 0, y: 0, scale: 1, ...season };
   const released: Target = { mode: Mode.Sky, x: 0, y: 0, scale: 1, level: 1, share: small ? 0.32 : 0.3 };
   const sky: Target = { mode: Mode.Sky, x: 0, y: 0, scale: 1, level: 0.5, share: 0.045 };
@@ -196,14 +198,23 @@ export function startHomeSwarm(host: HTMLElement, page: HTMLElement, moment: Ram
       turn,
       solid: smooth(2.0, 4.0, opening),
       lit: burns * (0.05 * smooth(2.4, 3.6, opening) + 0.95 * smooth(3.7, 4.9, opening) * flicker) * (1 + 0.035 * Math.sin(time * 7.3) * Math.sin(time * 3.1)),
-      count: plate,
     };
   };
   /** The thrown pattern reaches down the page, but is gone before the verse. */
   const thrown = (scroll: number): Backdrop | undefined => {
     const level = (0.62 + 0.38 * near) * (1 - smooth(0.35, 1.05, scroll / height));
     if (!lamp || level <= 0 || opening < 3.7) return undefined;
-    return { lamp: { at: lamp, open: clamp((opening - 3.9) / 3.2), level, moon: moonAt } };
+    return { lamp: { cast: castAt(lamp), at: lamp, open: clamp((opening - 3.9) / 3.2), level, moon: moonAt } };
+  };
+  /** Under the moon, beside the foot of the lantern: there the wall is free on every screen. */
+  const castAt = (l: Lamp): Cast | undefined => {
+    if (!days || !moonAt) return undefined;
+    const side = Math.sign(moonAt.x - l.x) || 1;
+    // On a narrow phone smaller, so that it stays on the screen while it sways.
+    const room = (side > 0 ? width - l.x : l.x) - l.scale * 0.62 - 14;
+    const size = Math.min(l.scale * (small ? 0.52 : 0.5), room / (wide * 1.12));
+    const x = (l.scale * 0.5 + (size * wide) / 2) * side;
+    return { ...days, x: x / l.scale, y: (l.y - (moonAt.y + moonAt.r + size * 0.8)) / l.scale, size: size / l.scale };
   };
   let moonAt: { x: number; y: number; r: number } | undefined;
   const atLamp = (): Target => ({ mode: Mode.Lamp, form: Slot.Lamp, x: 0, y: 0, scale: 1, level: 1.05 - 0.8 * smooth(2.6, 4.2, opening), share: 1 });

@@ -1,13 +1,13 @@
 /*
- * The number in the Ramadan lantern: digits bent out of brass wire, as strokes. The lantern's shaders draw them as
- * distances, so they stay sharp at any size and need no font. Western and Arabic-Indic digits.
+ * The number the Ramadan lantern throws on the wall behind it: digits as strokes. The shaders draw them as distances,
+ * so they can come into focus like a projection and need no font. Western and Arabic-Indic digits.
  * The app and the website carry the same file (`mobile/src/lib`, `web/lib`).
  */
 
 type Point = readonly [x: number, y: number];
-/** A straight piece of wire: from x, y to x, y. */
+/** A straight piece of a digit: from x, y to x, y. */
 export type Stroke = readonly [x0: number, y0: number, x1: number, y1: number];
-/** Width and wire, in a box one unit high, y up. */
+/** Width and strokes, in a box one unit high, y up. */
 type Digit = { w: number; at: Stroke[] };
 
 const line = (...p: Point[]): Stroke[] => p.slice(1).map((b, i) => [p[i][0], p[i][1], b[0], b[1]]);
@@ -50,19 +50,19 @@ const ARABIC_INDIC: Digit[] = [
 
 /** Most strokes a number may have (two digits): the length of the website's uniform array. */
 export const MAX_STROKES = 40;
-/** Half the thickness of the wire, against the height of a digit. */
-export const WIRE = 0.085;
+/** Half the thickness of a stroke, against the height of a digit. */
+export const STROKE = 0.075;
 
-/** A whole number from 0 to 99 as strokes around 0, 0, and how high its digits stand in the lantern's units. */
-export function numberStrokes(value: number, arabic = false): { strokes: Stroke[]; height: number } {
+/** A whole number from 0 to 99 as strokes around 0, 0, its digits one unit high, and how wide it is. */
+export function numberStrokes(value: number, arabic = false): { strokes: Stroke[]; width: number } {
   const digits = [...String(value)].map((d) => (arabic ? ARABIC_INDIC : WESTERN)[Number(d)]);
   const GAP = 0.25;
-  const height = digits.length === 1 ? 0.28 : 0.225;
-  let x = -(digits.reduce((sum, d) => sum + d.w, 0) + GAP * (digits.length - 1)) / 2;
+  const width = digits.reduce((sum, d) => sum + d.w, 0) + GAP * (digits.length - 1);
+  let x = -width / 2;
   const strokes: Stroke[] = [];
   for (const d of digits) {
-    for (const [a, b, c, e] of d.at) strokes.push([(x + a) * height, (b - 0.5) * height, (x + c) * height, (e - 0.5) * height]);
+    for (const [a, b, c, e] of d.at) strokes.push([x + a, b - 0.5, x + c, e - 0.5]);
     x += d.w + GAP;
   }
-  return { strokes, height };
+  return { strokes, width };
 }
