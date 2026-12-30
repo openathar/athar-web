@@ -80,7 +80,8 @@ vec3 through(vec3 d, float soft) {
   float frame = smoothstep(0.0, soft * 0.8, ${(FIELD / 2).toFixed(3)} * CELL - abs(u) * CELL);
   float light = smoothstep(0.035, 0.045 + soft * 2.0, k.x) * frame * dimmed;
   // Each star keeps its shape: a gold heart, eight green points, and only a breath of green between the stars.
-  vec3 c = k.y < 0.5 ? FIRE * 1.1 : k.y < 2.5 ? GREEN * vec3(0.75, 1.3, 0.85) : k.y > 3.5 ? FIRE * 0.35 : GREEN * 0.07;
+  // Quiet enough to stay behind the text, the moon and the sparks (the app uses the same values).
+  vec3 c = k.y < 0.5 ? FIRE * 0.36 : k.y < 2.5 ? GREEN * vec3(0.40, 0.68, 0.45) : k.y > 3.5 ? FIRE * 0.12 : GREEN * 0.05;
   return c * light;
 }
 
@@ -96,7 +97,7 @@ void main() {
     float r = length(w);
     // The dark behind the lantern, a little more than its own height away.
     const float WALL = 0.8;
-    vec3 seen = through(back * vec3(w, -WALL), 0.045 + 0.018 * min(r, 4.0));
+    vec3 seen = through(back * vec3(w, -WALL), 0.085 + 0.022 * min(r, 4.0));
     float dist = length(vec3(w, WALL));
     c = seen * 1.55 / (0.55 + dist * dist * 0.42);
     // The same light on dust between lantern and wall.
