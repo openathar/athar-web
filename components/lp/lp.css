@@ -455,6 +455,18 @@ html[lang="ar"] .lp-app-closing .title-l { max-width: 22ch; }
 @media (prefers-reduced-motion: reduce) { .lp-app-arrow { transition: none; } }
 @media (max-width: 420px) { .lp-logo .brand-logo { height: 2.6rem; } .lp-header-nav { gap: 0.5rem; } }
 
+/* ---------- Ten seconds of light at a prayer's time and its iqama (prayer-moment-view.tsx) ---------- */
+.lp-moment { position: fixed; inset: 0; z-index: 100; background: rgb(8 11 17 / 0.975); cursor: pointer; animation: lp-moment linear both; }
+.lp-moment canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* The words stand under the picture: its middle and measure as in momentPlace (lib/prayer-moment.ts). */
+.lp-moment-words { position: absolute; inset-inline: 1.5rem; inset-block-start: calc(42% + min(50vw, 38vh) * 0.98); text-align: center; animation: lp-moment-words 1.2s 1s ease-out both; }
+.lp-moment-name { margin: 0; font-size: clamp(2.2rem, 5vw, 3.4rem); font-weight: 300; line-height: 1.25; letter-spacing: -0.03em; color: var(--lp-ink); }
+html[lang="ar"] .lp-moment-name { letter-spacing: 0; line-height: 1.5; }
+.lp-moment-line { margin: 0.25rem 0 0; color: var(--lp-mute); }
+.lp-moment-close { position: absolute; inset-block-start: 1.25rem; inset-inline-end: 1.25rem; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 1px solid var(--lp-rule); border-radius: 50%; background: none; color: var(--lp-ink); cursor: pointer; }
+@keyframes lp-moment { 0%, 100% { opacity: 0; } 7%, 89% { opacity: 1; } }
+@keyframes lp-moment-words { from { opacity: 0; } }
+
 /* ---------- Store-QR-Codes ---------- */
 .lp-qr-row { display: flex; flex-wrap: wrap; gap: 1.5rem; }
 .lp-qr { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 0.6rem; }

@@ -4,13 +4,14 @@ import { useEffect, useState } from "react";
 import { getPrayerTimesForCoords, nextPrayerKey, type PrayerKey } from "~/lib/prayer-times";
 import { placeFromTimezone, type Place } from "~/lib/timezones";
 import type { Locale } from "~/lib/i18n";
+import { visitorNow } from "~/lib/visitor-now";
 
 /**
  * Countdown to the next prayer. The place comes from the time zone (lib/timezones.ts); the visitor is never asked for a
  * position here. Worked out on the device (@openathar/athan-core-ts via lib/prayer-times), no request.
  */
 
-const PRAYER_NAME: Record<PrayerKey, Record<Locale, string>> = {
+export const PRAYER_NAME: Record<PrayerKey, Record<Locale, string>> = {
   fajr: { en: "Fajr", de: "Fadschr", ar: "الفجر", pl: "Fadżr", tr: "Sabah" },
   dhuhr: { en: "Dhuhr", de: "Dhuhr", ar: "الظهر", pl: "Zuhr", tr: "Öğle" },
   asr: { en: "Asr", de: "Asr", ar: "العصر", pl: "Asr", tr: "İkindi" },
@@ -45,16 +46,21 @@ function fmtCountdown(ms: number, l: Locale): string {
 }
 
 export function PrayerCountdown({ locale }: { locale: Locale }) {
-  const [now, setNow] = useState<Date>(() => new Date());
+  // Nothing before the page runs: the server knows neither the visitor's second nor their city, and React would keep
+  // the name of the prayer it wrote.
+  const [now, setNow] = useState<Date | null>(null);
   const [loc, setLoc] = useState<Place>(MECCA);
 
   useEffect(() => {
-    const t = setInterval(() => setNow(new Date()), 1000);
+    setNow(visitorNow());
+    const t = setInterval(() => setNow(visitorNow()), 1000);
     const here = placeFromTimezone(Intl.DateTimeFormat().resolvedOptions().timeZone);
     if (here) setLoc(here);
     return () => clearInterval(t);
   }, []);
 
+  // An empty line holds the place.
+  if (!now) return <span className="lp-count">{"\u00a0"}</span>;
   const data = getPrayerTimesForCoords(loc.lat, loc.lon, loc.city, undefined, now);
   const nowStr = now.toTimeString().slice(0, 5);
   const key = nextPrayerKey(data.timings, nowStr);
@@ -65,9 +71,8 @@ export function PrayerCountdown({ locale }: { locale: Locale }) {
   target.setHours(h, m, 0, 0);
   if (target.getTime() <= now.getTime()) target.setDate(target.getDate() + 1);
 
-  // Der Server kennt weder Sekunde noch Zeitzone des Besuchers; der erste Takt stellt richtig.
   return (
-    <span className="lp-count" aria-live="off" suppressHydrationWarning>
+    <span className="lp-count" aria-live="off">
       {PRAYER_NAME[key][locale]} · {fmtCountdown(target.getTime() - now.getTime(), locale)}
     </span>
   );
