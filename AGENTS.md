@@ -88,6 +88,9 @@ chapter names plain — no poetic metaphors). Server constants (locales,
   around the sphere, an API answer worked out in the browser. The visitor's own moon
   (a birthday) is part of the orbit, not a section. The wheel must not sit in a `Reveal` (a quiet
   zone for the lights).
+- **The prayer's moment** (`components/lp/prayer-moment.tsx`, start page): ten seconds of light when the countdown
+  reaches a prayer and at its iqama (the usual minutes, said as such). Picture and times: `lib/prayer-moment.ts`, the same
+  file as in the app (`mobile/src/lib`) — change both. Preview: `?ramadan=2027-02-20T17:31`, development builds only.
 - **No position without a tap:** the page never asks for the location by itself; times
   start from the time zone (`lib/timezones.ts`), only "use my location" asks.
 - **Safari on the iPhone:** check it in the simulator before a release. `mix-blend-mode`

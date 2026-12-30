@@ -31,6 +31,7 @@ import "~/components/lp/signs/two-books.css";
 import { DayDuas } from "~/components/lp/day-duas/day-duas";
 import { NameOfDay } from "~/components/lp/name-of-day";
 import { PrayerCountdown } from "~/components/lp/prayer-countdown";
+import { PrayerMoment } from "~/components/lp/prayer-moment";
 import { RamadanSoon } from "~/components/lp/ramadan-soon";
 import { ramadanMoment } from "~/lib/ramadan-soon";
 import { Feelings } from "~/components/lp/feelings";
@@ -127,6 +128,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           />
           <p className="lp-count-wrap mono">
             <PrayerCountdown locale={l} />
+            <PrayerMoment locale={l} />
           </p>
         </div>
         <div className="lp-hero2-moon">
