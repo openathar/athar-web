@@ -142,9 +142,9 @@ export const blogPosts: BlogPost[] = [
         ],
       },
       pl: {
-        title: "Czasy modlitw, które nie opuszczają twojego urządzenia",
+        title: "Czasy modlitw, które zostają na twoim urządzeniu",
         description:
-          "Dlaczego Athar oblicza czasy modlitw, kierunek kibli i datę hidżry w przeglądarce i co to oznacza dla twojej lokalizacji.",
+          "Dlaczego Athar wyznacza czasy modlitw, kierunek modlitwy i datę w kalendarzu hidżry w twojej przeglądarce? Co to oznacza dla danych o twojej lokalizacji?",
         sections: [
           {
             p: [
@@ -155,21 +155,21 @@ export const blogPosts: BlogPost[] = [
           {
             h: "Obliczenia odbywają się tam, gdzie jesteś",
             p: [
-              "Gdy otwierasz openathar.org i pozwalasz przeglądarce użyć lokalizacji, czasy modlitw są obliczane w samej przeglądarce. Tak samo kierunek kibli, data hidżry i dzisiejsza faza księżyca.",
-              "Twoje współrzędne są używane na twoim urządzeniu i na nim zostają. Żadne zapytanie nie przesyła ich do nas, bo po naszej stronie nic ich nie potrzebuje.",
+              "Gdy otwierasz openathar.org i zezwalasz przeglądarce na dostęp do swojej lokalizacji, to ona oblicza czasy modlitw. Wyznacza też kierunek modlitwy i podaje datę w kalendarzu hidżry oraz fazę księżyca na dzisiejszą noc.",
+              "Athar korzysta z twoich współrzędnych tylko na twoim urządzeniu. Nie wysyła ich do nas w żadnym zapytaniu, bo nasz serwer ich nie potrzebuje.",
             ],
           },
           {
-            h: "Dlaczego to w ogóle możliwe",
+            h: "Jak to w ogóle możliwe?",
             p: [
-              "Czasy modlitw to astronomia, a nie tajemnica. Wystarczą miejsce, data i metoda obliczeń, o reszcie decyduje położenie słońca. To kilkaset linii starannej matematyki, z którą telefon albo laptop radzi sobie w ułamku milisekundy.",
-              "Pytanie nigdy więc nie brzmiało, czy da się to liczyć lokalnie. Pytanie brzmiało, czy lokalny wynik jest poprawny. O tym jest następny artykuł: jeden rdzeń obliczeniowy napisany w Javie, jego odpowiednik w TypeScripcie i testy referencyjne, które trzymają je razem.",
+              "Za czasami modlitw stoi astronomia, nie tajemnica. Wystarczy znać miejsce, datę i metodę obliczeń. O reszcie decyduje położenie słońca. Obliczenia mieszczą się w kilkuset wierszach starannie napisanego kodu. Telefon albo laptop wykonuje je w ułamku milisekundy.",
+              "Nie chodziło więc o to, czy da się to obliczyć na urządzeniu, tylko o to, czy wynik będzie poprawny. O tym jest następny artykuł: o rdzeniu obliczeniowym napisanym w Javie, jego odpowiedniku w TypeScripcie i testach referencyjnych, które sprawdzają zgodność wyników.",
             ],
           },
           {
             h: "Czego u nas nie ma",
             p: [
-              "Żadnych plików cookie, żadnej analityki, żadnych reklam, żadnych skryptów innych firm. Wybór jasnego lub ciemnego wyglądu zapisuje się w twojej przeglądarce i nigdzie nie jest wysyłany. Strona o prywatności wymienia każdy wyjątek, na przykład to, że wersety Koranu pobiera nasz serwer, a nie twoja przeglądarka.",
+              "Bez plików cookie, statystyk odwiedzin, reklam i skryptów od zewnętrznych dostawców. Twój wybór jasnego lub ciemnego motywu przeglądarka zapisuje tylko u ciebie i nigdzie go nie wysyła. Na stronie o prywatności opisujemy wszystkie wyjątki. Na przykład wersety Koranu pobiera nasz serwer, a nie twoja przeglądarka.",
               "To nie jest funkcja, na której kiedyś zaczniemy zarabiać. Athar powstaje jako sadaka dżarija: za darmo, bez reklam, z otwartym kodem.",
             ],
           },
@@ -314,31 +314,31 @@ export const blogPosts: BlogPost[] = [
       pl: {
         title: "Jedno obliczenie, dwa języki",
         description:
-          "Jak Athar pilnuje, żeby rdzeń obliczeniowy w Javie i jego port w TypeScripcie, działający w przeglądarce, nigdy się nie rozeszły.",
+          "Jak Athar dba o to, żeby rdzeń obliczeniowy w Javie i jego przeglądarkowa wersja w TypeScripcie zawsze dawały te same wyniki.",
         sections: [
           {
             p: [
-              "Liczenie czasów modlitw na urządzeniu ma sens tylko wtedy, gdy wynik jest poprawny. A gdy to samo obliczenie istnieje w dwóch miejscach, prędzej czy później zacznie sobie przeczyć. Poprawka trafia w jedno miejsce, a w drugie nie, i nikt tego nie zauważa, dopóki czyjś fadżr nie wypadnie cztery minuty obok.",
+              "Obliczanie czasów modlitw na urządzeniu ma sens tylko wtedy, gdy wynik jest poprawny. Gdy ten sam algorytm ma dwie wersje, ich wyniki prędzej czy później zaczną się różnić. Wystarczy wprowadzić poprawkę tylko w jednej z nich. Nikt niczego nie zauważy, dopóki aplikacja nie poda komuś godziny modlitwy fadżr z błędem czterech minut.",
             ],
           },
           {
             h: "Jedno źródło prawdy",
             p: [
-              "Obliczenia Athar są w jednej bibliotece: athan-core, napisanej w Javie i opublikowanej w Maven Central (org.openathar:athan-core). Obejmuje czasy modlitw jako port metody PrayTimes.org, kierunek kibli i przeliczanie dat hidżry według kalendarza Umm al-Kura.",
+              "Athar korzysta z jednej biblioteki obliczeniowej: athan-core, napisanej w Javie i dostępnej w Maven Central (org.openathar:athan-core). Biblioteka oblicza czasy modlitw metodą z PrayTimes.org, wyznacza kierunek modlitwy i przelicza daty według kalendarza Umm al-Kura.",
               "Publiczne API korzysta dokładnie z tej biblioteki, pobieranej z Maven Central jak każda inna zależność. Drugiej kopii tych obliczeń w nim nie ma.",
             ],
           },
           {
             h: "Port, który musi się wykazać",
             p: [
-              "Przeglądarka nie uruchomi Javy, dlatego strona używa portu tego samego rdzenia w TypeScripcie. Port to obietnica, a obietnice z czasem się rozmywają. Dlatego port musi dawać te same wyniki co Java: przy każdym buildzie wartości referencyjne z testów w Javie są porównywane z wersją w TypeScripcie.",
-              "Jeśli kiedyś się rozejdą, build się nie powiedzie, zanim cokolwiek trafi na stronę. Zasada w projekcie jest krótka: żadnego obliczenia nie piszemy po raz drugi bez testu referencyjnego, który wiąże je z rdzeniem.",
+              "Przeglądarka nie wykonuje kodu w Javie, dlatego strona korzysta z wersji tego samego rdzenia napisanej w TypeScripcie. Przenosząc kod, obiecujemy te same wyniki, ale z czasem łatwo o rozbieżności. Dlatego przy każdym budowaniu aplikacji porównujemy wyniki wersji w TypeScripcie z wartościami wzorcowymi z testów wersji w Javie.",
+              "Jeśli wyniki się różnią, proces budowania zostaje przerwany, zanim zmiany trafią na stronę. W projekcie obowiązuje prosta zasada: nie piszemy drugiej wersji obliczenia bez testu referencyjnego, który porównuje jej wynik z wynikiem rdzenia.",
             ],
           },
           {
             h: "Dlaczego to ważne nie tylko dla Athar",
             p: [
-              "Obie biblioteki mają otwarty kod. Jeśli tworzysz tablicę z czasami modlitw dla meczetu, plan dla szkoły albo własną aplikację, nie musisz zaczynać od wpisu na blogu i wzoru. Możesz wziąć rdzeń, uruchomić te same testy i mieć pewność, że twoje liczby zgadzają się z naszymi.",
+              "Obie biblioteki mają otwarty kod. Jeśli tworzysz tablicę z czasami modlitw dla meczetu, plan lekcji dla szkoły albo własną aplikację, nie musisz zaczynać od wpisu na blogu i wzoru. Możesz skorzystać z rdzenia, uruchomić te same testy i mieć pewność, że dostajesz takie same wyniki jak my.",
             ],
           },
         ],
@@ -483,32 +483,32 @@ export const blogPosts: BlogPost[] = [
       pl: {
         title: "Publiczne API, które niczego nie sprzedaje",
         description:
-          "Co API Athar oferuje dzisiaj, jak bez kont pozostaje darmowe i uczciwe wobec wszystkich i czego jeszcze w nim brakuje.",
+          "Co już oferuje API Athar, jak zapewniamy wszystkim bezpłatny dostęp na równych zasadach bez zakładania konta i czego jeszcze brakuje.",
         sections: [
           {
             p: [
-              "Każdy, kto tworzy oprogramowanie dla muzułmanów, w końcu rozwiązuje te same problemy: czasy modlitw dla miasta, data hidżry, kierunek kibli. Większość zaczyna od zera albo od płatnego API z darmowym planem, którego warunki pewnego dnia się zmieniają.",
-              "API Athar ma być tą nudną alternatywą: darmową, udokumentowaną i bez niczego, co ktoś próbowałby ci później sprzedać.",
+              "Każdy, kto tworzy oprogramowanie dla muzułmanów, w końcu staje przed tymi samymi pytaniami: jak wyznaczyć czasy modlitw w danym mieście, ustalić datę w kalendarzu hidżry i wskazać kierunek modlitwy? Większość zaczyna od zera albo korzysta z płatnego API z darmowym planem, którego warunki pewnego dnia się zmieniają.",
+              "API Athar ma być przewidywalne aż do znudzenia: jest darmowe, ma dokumentację i nikt nie będzie cię namawiać na płatny plan.",
             ],
           },
           {
-            h: "Co jest już dzisiaj",
+            h: "Co już działa",
             p: [
-              "Pierwsza wersja działa pod adresem api.openathar.org: czasy modlitw na jeden dzień, na wybrany okres albo dla wielu miejsc naraz, bieżąca i następna modlitwa oraz kanał iCalendar, który można zasubskrybować w dowolnym kalendarzu. Do tego metody obliczeń, kierunek kibli, przeliczanie dat hidżry i kalendarze, wydarzenia islamskie, faza księżyca i wyszukiwarka miejsc.",
-              "Za każdym czasem modlitwy stoi ten sam otwarty rdzeń, z którego korzysta strona, więc API i openathar.org zawsze podają tę samą odpowiedź.",
+              "Pierwsza wersja działa pod adresem api.openathar.org. Podaje czasy modlitw na jeden dzień, na wybrany okres albo dla wielu miejsc naraz. Wskazuje, na którą modlitwę jest teraz pora i która będzie następna. Udostępnia też kanał iCalendar, który możesz subskrybować w dowolnej aplikacji kalendarzowej. Znajdziesz tam również metody obliczeń, kierunek modlitwy, przelicznik dat i kalendarze hidżry, wydarzenia islamskie, fazę księżyca oraz wyszukiwarkę miejsc.",
+              "API oblicza czasy modlitw za pomocą tego samego otwartego rdzenia co strona openathar.org, więc w obu miejscach dostajesz ten sam wynik.",
             ],
           },
           {
-            h: "Uczciwie, bez kont",
+            h: "Równe zasady bez zakładania konta",
             p: [
-              "Nie ma rejestracji. Żeby usługa była dostępna dla wszystkich na równych zasadach, zapytania są liczone dla każdego adresu IP w oknie jednej minuty. Jeśli potrzebujesz więcej, możesz samodzielnie utworzyć klucz API. Klucz to losowa wartość z opcjonalną etykietą, czasem utworzenia i licznikiem zapytań. Bez imienia i nazwiska, bez adresu e-mail.",
+              "Nie ma rejestracji. Żeby wszyscy mogli korzystać z usługi na równych zasadach, osobno dla każdego adresu IP liczymy zapytania z okresu jednej minuty. Jeśli potrzebujesz wyższego limitu, możesz samodzielnie utworzyć klucz API. Klucz ma losową wartość. Zapisujemy czas jego utworzenia, liczbę zapytań i etykietę, jeśli ją dodasz. Nie podajesz imienia, nazwiska ani adresu e-mail.",
             ],
           },
           {
             h: "Czego jeszcze nie ma",
             p: [
-              "Od grudnia API udostępnia także tekst Koranu z przekładami, każdy ze źródłem i licencją. Azkarów w API jeszcze nie ma. Zanim je opublikujemy, chcemy mieć źródło tekstu, którego licencja jasno pozwala na swobodne rozpowszechnianie. Wolimy poczekać, niż zgadywać.",
-              "Portal dla programistów na openathar.org opisuje każdy endpoint, z przykładami i miejscem do testowania. Jeśli brakuje czegoś, czego potrzebujesz, otwórz zgłoszenie (issue) na GitHubie. Tak powstają nasze plany.",
+              "Od grudnia API udostępnia także tekst Koranu z przekładami. Zarówno przy tekście oryginalnym, jak i przy każdym przekładzie podajemy źródło i licencję. Azkarów w API jeszcze nie ma. Zanim je opublikujemy, chcemy znaleźć źródło, którego licencja wyraźnie pozwala na swobodne rozpowszechnianie tekstu. Wolimy poczekać, niż zgadywać.",
+              "W portalu dla programistów na openathar.org znajdziesz opis każdego endpointu, przykłady i miejsce, w którym możesz wypróbować zapytania. Jeśli czegoś potrzebujesz, a nie ma tego w API, zgłoś to na GitHubie. Tak ustalamy, nad czym będziemy pracować.",
             ],
           },
         ],
@@ -681,40 +681,40 @@ export const blogPosts: BlogPost[] = [
       pl: {
         title: "Athar trafia na twój telefon",
         description:
-          "Aplikacja Athar 1.0: czasy modlitw, alarmy adhanu, kierunek kibli i księżyc, obliczane na twoim telefonie, oraz drzewo, które rośnie razem z twoim dhikrem. W ten weekend trafia do App Store.",
+          "Athar 1.0 oblicza na twoim telefonie czasy modlitw, kierunek modlitwy i fazę księżyca. Ustawia alarmy adhanu, a z każdym powtórzeniem dhikru rośnie twoje drzewo. W ten weekend przekazujemy aplikację do weryfikacji w App Store.",
         sections: [
           {
             p: [
-              "Do tej pory Athar mieszkał w przeglądarce. W ten weekend oddajemy wersję 1.0 aplikacji Athar do weryfikacji Apple. To ta sama noc, to samo złoto i ten sam księżyc co na tej stronie, tylko w twojej kieszeni i bez potrzeby połączenia z siecią.",
+              "Do tej pory Athar działał tylko w przeglądarce. W ten weekend przekazujemy wersję 1.0 aplikacji Athar firmie Apple do weryfikacji. Ta sama noc, to samo złoto i ten sam księżyc co na stronie. Tyle że teraz w twojej kieszeni, nawet bez połączenia z siecią.",
             ],
           },
           {
             h: "Co jest w środku",
             p: [
-              "Czasy modlitw dla miejsca, w którym jesteś, z odliczaniem na żywo do następnej modlitwy. Obliczenia odbywają się na telefonie, na tym samym rdzeniu w TypeScripcie co na tej stronie, dlatego aplikacja działa offline.",
-              "Alarmy adhanu dla każdej z pięciu modlitw. Ustawia je sam telefon, na siedem dni naprzód, nigdy przez usługę push, bo nie ma pewności, że wiadomość push dotrze co do minuty.",
-              "Kompas kibli, prawdziwy księżyc tej nocy z jego wiekiem oraz najbliższym nowiem i pełnią, miesiąc hidżry, najbliższe daty islamskie, du’a na daną porę dnia ze źródłem w hadisach. Do tego angielski, niemiecki, arabski, polski i turecki, z pełnym układem od prawej do lewej.",
+              "Czasy modlitw dla miejsca, w którym jesteś, i odliczanie do następnej modlitwy. Aplikacja wykonuje obliczenia na telefonie. Korzysta z tego samego rdzenia w TypeScripcie co strona, więc działa także bez internetu.",
+              "Alarm z adhanem na każdą z pięciu modlitw. Aplikacja ustawia alarmy bezpośrednio na telefonie na siedem dni naprzód. Nie korzysta przy tym z powiadomień push, bo nie ma gwarancji, że powiadomienie dotrze dokładnie o wyznaczonej porze.",
+              "Kompas wskazuje kierunek modlitwy. Możesz też zobaczyć, jak tej nocy wygląda księżyc, ile czasu minęło od nowiu i kiedy przypadną najbliższy nów i pełnia. Znajdziesz tu również bieżący miesiąc w kalendarzu hidżry, daty nadchodzących wydarzeń islamskich i du’a na daną porę dnia ze wskazaniem hadisu, z którego pochodzi. Aplikacja działa po angielsku, niemiecku, arabsku, polsku i turecku. W wersji arabskiej cały interfejs ma układ od prawej do lewej.",
             ],
           },
           {
             h: "Drzewo, które rośnie razem z twoim dhikrem",
             p: [
-              "Nowością jest drzewo. To licznik tasbihu: 33 razy SubhanAllah, 33 razy Alhamdulillah, 34 razy Allahu akbar, czyli runda, której Prorok ﷺ nauczył Fatimę (Sahih al-Bukhari 6318, Sahih Muslim 2727).",
-              "Z każdym policzonym dhikrem drzewo trochę rośnie: najpierw pień, potem gałęzie, potem liście. Każda pełna runda, czyli 100, otwiera złoty kwiat. Drzewo rysuje kod, nie jest to gotowy obrazek, a jego kształt bierze się z nasiona zasadzonego na twoim telefonie, więc nie ma dwóch takich samych drzew. Athar znaczy ślad. Na ten możesz patrzeć, jak rośnie.",
-              "Licznik zostaje na twoim telefonie. Nie ma konta, na które mógłby zostać wysłany. Niżej jest drzewo uczuć z tej strony: gałęzie w piersi, korzenie w brzuchu, 133 uczucia do dotknięcia.",
+              "Nowością jest drzewo. To licznik tasbihu: 33 razy SubhanAllah, 33 razy Alhamdulillah i 34 razy Allahu akbar. Takiego dhikru Prorok ﷺ nauczył Fatimę (Sahih al-Bukhari 6318, Sahih Muslim 2727).",
+              "Z każdym powtórzeniem drzewo trochę rośnie: najpierw pień, potem gałęzie, potem liście. Po każdych 100 powtórzeniach rozkwita złoty kwiat. To nie jest gotowy obrazek. Aplikacja rysuje drzewo, a jego kształt zależy od nasiona zasianego na twoim telefonie. Nie ma więc dwóch takich samych drzew. Athar znaczy „ślad”. Możesz patrzeć, jak ten ślad rośnie.",
+              "Liczba powtórzeń zostaje na twoim telefonie. Nie ma konta, na które aplikacja mogłaby ją wysłać. Poniżej znajdziesz znane ze strony drzewo uczuć: gałęzie w piersi, korzenie w brzuchu. Możesz dotknąć na ekranie każdego ze 133 uczuć.",
             ],
           },
           {
             h: "Ta sama obietnica",
             p: [
-              "Bez konta, bez reklam, bez śledzenia, bez analityki. Twoja lokalizacja jest używana na telefonie i na nim zostaje. Jedyne, co aplikacja kiedykolwiek wysyła, to nazwa miasta wpisana w wyszukiwarkę, a ta trafia do naszego własnego API, nie do innej firmy.",
+              "Bez konta, reklam, śledzenia i zbierania statystyk. Aplikacja korzysta z twojej lokalizacji tylko na telefonie. Wysyła jedynie nazwę miasta, jeśli wpiszesz ją w wyszukiwarce. Nazwa trafia do naszego API, nie do zewnętrznego dostawcy.",
             ],
           },
           {
             h: "Kiedy i jak możesz pomóc",
             p: [
-              "iPhone: weryfikacja Apple już za nami. Wersja 1.0 jest teraz w App Store.",
-              "Android będzie następny. Od nowych kont deweloperskich Google wymaga najpierw zamkniętego testu, w którym co najmniej dwanaście osób testuje aplikację przez czternaście dni. Jeśli masz telefon z Androidem i chcesz dołączyć, otwórz zgłoszenie (issue) na GitHubie w openathar/athar, a dodamy cię do testu.",
+              "iPhone: Apple zatwierdziło aplikację. Wersja 1.0 jest już w App Store.",
+              "Wersja na Androida pojawi się później. Osoby z nowym kontem deweloperskim Google muszą najpierw przeprowadzić zamknięty test z udziałem co najmniej dwunastu osób przez czternaście dni. Jeśli masz telefon z Androidem i chcesz wziąć udział, zgłoś się w repozytorium openathar/athar na GitHubie przez kartę Issues, a dodamy cię do testu.",
             ],
             store: true,
           },
@@ -936,54 +936,54 @@ export const blogPosts: BlogPost[] = [
       pl: {
         title: "Gdzie będzie widać półksiężyc?",
         description:
-          "Do ramadanu 1448 zostało około sześciu tygodni. Athar ma teraz mapę półksiężyca, godziny postu dla twojego miasta i odliczanie w aplikacji. Mówi też jasno, o czym obliczenia nie mogą rozstrzygnąć.",
+          "Do ramadanu 1448 zostało około sześciu tygodni. W Athar znajdziesz teraz mapę widoczności półksiężyca, godziny postu dla twojego miasta i odliczanie w aplikacji. Wyjaśniamy też, czego nie da się rozstrzygnąć na podstawie samych obliczeń.",
         sections: [
           {
             p: [
-              "Co roku ten sam wieczór. Rodziny czekają, rozświetlają się telefony i krąży jedno pytanie: czy ktoś go zobaczył?",
-              "Według obliczeń pierwszy dzień postu ramadanu 1448 przypada w poniedziałek, 8 lutego 2027. Półksiężyca wypatruje się w sobotę wieczorem, 6 lutego, 29 szabana. Tygodnie przed tym wieczorem poświęciliśmy na to, żeby przygotować na niego Athar.",
+              "Co roku ten sam wieczór. Rodziny czekają, rozświetlają się ekrany telefonów. Wszyscy pytają o jedno: czy ktoś już widział półksiężyc?",
+              "Według obliczeń pierwszy dzień postu w ramadanie 1448 przypada w poniedziałek, 8 lutego 2027 roku. Półksiężyca wypatruje się w sobotę wieczorem, 6 lutego, czyli 29 szabana. Przez ostatnie tygodnie przygotowywaliśmy Athar na ten wieczór.",
             ],
           },
           {
             h: "Mapa na jeden wieczór",
             p: [
-              "Na stronie o ramadanie na openathar.org jest teraz mapa świata. Pokazuje, gdzie po zachodzie słońca może być widoczny nowy półksiężyc: łatwo gołym okiem, tylko przez lornetkę albo wcale. Dotknij dowolnego miejsca, a zobaczysz, kiedy zachodzi tam słońce, jak długo księżyc zostaje potem na niebie i kiedy najlepiej patrzeć.",
-              "Dla 6 lutego mapa jest pusta. Nów wypada o 15:56 UTC, a w Ammanie i Mekce słońce jest już wtedy po zachodzie. Nasze obliczenia nie znajdują na mapie miejsca, w którym tego wieczoru dałoby się zobaczyć półksiężyc.",
-              "Wieczór później wygląda to inaczej. 7 lutego księżyc zostaje w Ammanie na niebie jeszcze około 49 minut po zachodzie słońca. Przez lornetkę powinno się go znaleźć, a przy zupełnie czystym niebie być może także gołym okiem. W Dakarze powinien być dobrze widoczny.",
+              "Na stronie poświęconej ramadanowi w serwisie openathar.org znajdziesz teraz mapę świata. Pokazuje, gdzie po zachodzie słońca półksiężyc powinno być łatwo dostrzec gołym okiem, gdzie może być widoczny tylko przez lornetkę, a gdzie nie będzie go widać wcale. Dotknij dowolnego miejsca na mapie, a zobaczysz, o której zachodzi tam słońce, jak długo potem księżyc pozostaje nad horyzontem i kiedy najlepiej go wypatrywać.",
+              "Mapa na 6 lutego jest pusta. Nów przypada o 15:56 UTC, gdy w Ammanie i Mekce słońce jest już poniżej horyzontu. Z naszych obliczeń wynika, że tego wieczoru nigdzie na mapie nie da się dostrzec półksiężyca.",
+              "Następnego wieczoru wygląda to inaczej. 7 lutego w Ammanie księżyc pozostaje nad horyzontem jeszcze przez około 49 minut po zachodzie słońca. Jego sierp powinien być widoczny przez lornetkę, a przy zupełnie czystym niebie może nawet gołym okiem. W Dakarze powinno być łatwo go dostrzec.",
             ],
           },
           {
             h: "O czym mapa nie rozstrzyga",
             p: [
-              "To prognoza astronomiczna, a nie obserwacja. Miesiąc zaczyna się wtedy, gdy półksiężyc naprawdę zostanie zobaczony, albo zgodnie z decyzją instytucji, której się trzymasz. Kalendarze obliczane, takie jak Umm al-Kura, mają własną regułę i mogą się różnić od mapy.",
-              "Dlatego przy godzinach postu jest przełącznik: dzień wcześniej, według obliczeń, dzień później. Decyduje twoja wspólnota, a Athar się do tego dostosowuje.",
+              "Mapa pokazuje prognozę astronomiczną, a nie wynik obserwacji. Początek miesiąca wyznacza faktyczne dostrzeżenie półksiężyca albo decyzja władz religijnych, których rozstrzygnięcia uznajesz. Kalendarze oparte na obliczeniach, takie jak Umm al-Kura, stosują własne zasady i mogą wskazać inną datę, niż wynikałoby z mapy.",
+              "Dlatego w rozkładzie możesz ustawić początek postu na dzień wcześniej, zgodnie z obliczeniami albo na dzień później. Decyduje twoja wspólnota, a Athar się do tego dostosowuje.",
             ],
           },
           {
             h: "Godziny postu dla twojego miasta",
             p: [
-              "Nad mapą jest imsakijja, czyli rozkład na cały ramadan: kiedy kończy się suhur i kiedy przerywa się post, na każdy dzień miesiąca. Wybierz miasto i metodę obliczeń, której używa twój meczet, a potem wydrukuj stronę albo zasubskrybuj ją w swoim kalendarzu.",
-              "Godziny są obliczane w twojej przeglądarce. Przy subskrypcji twój kalendarz pobiera je z naszego serwera, a adres zawiera miejsce zaokrąglone do około jednego kilometra. Wolimy powiedzieć ci o tym sami, niż czekać, aż to odkryjesz.",
+              "Nad mapą znajdziesz imsakijję, czyli rozkład na cały ramadan. Dla każdego dnia podaje, do której godziny można zjeść suhur i o której można zakończyć post. Wybierz swoje miasto i metodę obliczeń stosowaną w twoim meczecie. Potem możesz wydrukować stronę albo subskrybować rozkład w swoim kalendarzu.",
+              "Godziny postu oblicza twoja przeglądarka. Jeśli włączysz subskrypcję, aplikacja kalendarzowa będzie je pobierać z naszego serwera. Adres subskrypcji zawiera współrzędne miejsca podane z dokładnością do około jednego kilometra. Wolimy powiedzieć ci o tym wprost.",
             ],
           },
           {
             h: "W aplikacji",
             p: [
-              "Wersja 1.2 na iPhone’a i iPada jest już w App Store. Od pierwszego dnia szabana odlicza czas do ramadanu i może przypomnieć ci o wieczorze wypatrywania półksiężyca. W samym ramadanie pokazuje, ile zostało do końca suhuru i do iftaru oraz który to dzień postu.",
-              "Nowy jest też kalendarz hidżry z dniami postu według sunny i 46 du’a, które Koran przytacza z ust 13 proroków. Aplikacja nadal jest darmowa, bez reklam i bez konta.",
+              "Wersja 1.2 na iPhone’a i iPada jest już w App Store. Od pierwszego dnia szabana odlicza czas do ramadanu. Może ci też przypomnieć, kiedy wieczorem wypatrywać półksiężyca. W ramadanie pokazuje, ile czasu zostało do końca suhuru i do iftaru oraz który to dzień postu.",
+              "Nowością jest też kalendarz hidżry z zaznaczonymi dniami postu zgodnymi z sunną. W aplikacji znajdziesz również 46 du’a, czyli modlitw błagalnych 13 proroków przytoczonych w Koranie. Aplikacja nadal jest darmowa, bez reklam i bez konta.",
             ],
             store: true,
           },
           {
             h: "Dla programistów",
             p: [
-              "Ten sam rozkład jest w publicznym API, jako dane i jako kanał kalendarza. API udostępnia teraz także tekst Koranu i przekłady, a każda odpowiedź podaje źródło, wersję i licencję. Azkarów wciąż tam brakuje.",
+              "Ten sam rozkład możesz pobrać przez publiczne API w postaci danych lub subskrybować jako kanał kalendarza. API udostępnia teraz także tekst Koranu i przekłady, a każda odpowiedź zawiera źródło, wersję i licencję. Azkarów wciąż tam brakuje.",
             ],
           },
           {
             h: "Zanim zacznie się szaban",
             p: [
-              "Wybierz raz swoje miasto i wyślij godziny postu komuś, u kogo na lodówce wciąż wisi papierowy rozkład. Jeśli trzeba, wydrukuj mu go. A 29 szabana wieczorem i tak wyjdź na zewnątrz, nawet jeśli mapa mówi, że nic nie będzie widać. Ludzie patrzyli w niebo na długo przed tym, zanim powstały mapy.",
+              "Wystarczy raz wybrać swoje miasto. Wyślij rozkład komuś, kto wciąż trzyma papierową rozpiskę na lodówce. Jeśli trzeba, wydrukuj ją dla tej osoby. A wieczorem 29 szabana i tak wyjdź na dwór, nawet jeśli według mapy nic nie będzie widać. Ludzie patrzyli w niebo na długo przed tym, zanim powstały mapy.",
             ],
           },
         ],

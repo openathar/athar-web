@@ -484,15 +484,15 @@ export const ramadanCopy: Record<Locale, RamadanCopy> = {
   pl: {
     metaTitle: "Ramadan {year} – godziny suhuru i iftaru w twoim mieście · Athar",
     metaDescription:
-      "Imsakijja na ramadan {year}: kiedy kończy się suhur i kiedy przerywa się post, na każdy dzień miesiąca, dla twojego miasta. Obliczana w przeglądarce, do druku i do subskrypcji w kalendarzu.",
+      "Imsakijja na ramadan {year}: sprawdź, o której kończy się suhur i kiedy możesz przerwać post w swoim mieście w każdym dniu miesiąca. Przeglądarka obliczy godziny. Rozkład możesz wydrukować lub zasubskrybować w kalendarzu.",
     eyebrow: "Ramadan {year}",
     title: ["Ramadan {year}", "Godziny postu w twoim mieście"],
-    lead: "Kiedy kończy się suhur i kiedy przerywa się post, na każdy dzień miesiąca. Wszystko oblicza twoja przeglądarka – wybierz miasto, wydrukuj rozkład albo dodaj go do kalendarza.",
+    lead: "Sprawdź, o której kończy się suhur i kiedy możesz przerwać post w każdym dniu miesiąca. Wybierz miasto, a przeglądarka obliczy godziny. Rozkład możesz wydrukować lub dodać do kalendarza.",
     hijriSuffix: "r. hidżry",
     daysLabel: "Dni ramadanu",
     place: {
       search: "Miasto",
-      placeholder: "Szukaj miasta, np. Kraków",
+      placeholder: "Wpisz nazwę miasta, np. Kraków",
       searching: "Szukam…",
       none: "Nie znaleziono miasta.",
       failed: "Wyszukiwarka miast jest teraz niedostępna. Użyj swojej lokalizacji albo spróbuj ponownie.",
