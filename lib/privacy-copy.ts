@@ -220,7 +220,7 @@ export const privacyCopy: Record<Locale, PrivacyCopy> = {
   pl: {
     title: "Prywatność",
     metaDescription:
-      "Co Athar robi z twoimi danymi, a czego nie robi: bez kont, bez reklam, bez śledzenia – na stronie, w aplikacji i w API.",
+      "Jak Athar korzysta z twoich danych? Na stronie, w aplikacji i w API nie ma kont, reklam ani śledzenia.",
     updated: "Ostatnia aktualizacja: 16 grudnia 2026",
     intro:
       "Athar powstaje jako sadaka dżarija: za darmo, bez reklam, bez kont i bez śledzenia. Ta strona wyjaśnia dokładnie, co to oznacza w praktyce – dla strony internetowej, aplikacji i publicznego API.",
@@ -229,7 +229,7 @@ export const privacyCopy: Record<Locale, PrivacyCopy> = {
         id: "short",
         h: "W skrócie",
         p: [
-          "Nie wyświetlamy reklam i nie używamy narzędzi analitycznych ani śledzących. Nie ma kont ani rejestracji. Czasy modlitw, kierunek kibli, kalendarz hidżry i księżyc są obliczane na twoim urządzeniu. Twoja lokalizacja nigdy nie jest do nas wysyłana – chyba że samodzielnie zasubskrybujesz kalendarz dla swojego miejsca.",
+          "Nie wyświetlamy reklam i nie używamy narzędzi analitycznych ani śledzących. Nie ma kont ani rejestracji. Twoje urządzenie oblicza czasy modlitw, kierunek modlitwy, daty w kalendarzu hidżry i fazy księżyca. Twoja lokalizacja trafia do nas tylko wtedy, gdy zasubskrybujesz kalendarz dla tej lokalizacji.",
         ],
       },
       {
@@ -237,9 +237,9 @@ export const privacyCopy: Record<Locale, PrivacyCopy> = {
         h: "Strona internetowa (openathar.org)",
         p: [
           "Żadnych plików cookie, analityki, reklam, wtyczek mediów społecznościowych ani skryptów podmiotów trzecich. Czcionki i obrazy pochodzą z naszego własnego serwera – twoja przeglądarka nie łączy się z Google ani z żadnym innym dostawcą czcionek lub obrazów.",
-          "Wybór jasnego lub ciemnego wyglądu jest zapisywany w twojej przeglądarce (pamięć lokalna, klucz „athar-theme”). Pozostaje na twoim urządzeniu i nigdy nie jest do nas wysyłany.",
-          "Jeśli pozwolisz przeglądarce udostępnić lokalizację (na potrzeby odliczania lub opcji „Użyj mojej lokalizacji”), jest ona używana w przeglądarce do obliczenia czasów modlitw. Nie jest przesyłana.",
-          "Na stronie o ramadanie wyszukiwarka miast wysyła do api.openathar.org tylko wpisany przez ciebie tekst, aby znaleźć miejsce. Jeśli zasubskrybujesz tam kalendarz ramadanu, twoja aplikacja kalendarza pobiera go z api.openathar.org; jego adres zawiera miejsce zaokrąglone do około jednego kilometra, metodę obliczeń i język. Niczego przy tym nie zapisujemy.",
+          "Przeglądarka zapamiętuje, czy wybierasz jasny, czy ciemny motyw (pamięć lokalna, klucz „athar-theme”). To ustawienie pozostaje na twoim urządzeniu i nigdy do nas nie trafia.",
+          "Jeśli zezwolisz na dostęp do lokalizacji na potrzeby odliczania lub wybierzesz opcję „Użyj mojej lokalizacji” i udzielisz takiej zgody, przeglądarka obliczy czasy modlitw dla twojego położenia. Nie wysyła twojej lokalizacji.",
+          "Na stronie o ramadanie wyszukiwarka miast wysyła do api.openathar.org tylko tekst wpisany w polu wyszukiwania. Jeśli zasubskrybujesz tam kalendarz na ramadan, twoja aplikacja kalendarzowa pobierze go z api.openathar.org. Adres kalendarza zawiera lokalizację podaną z dokładnością do około jednego kilometra, metodę obliczeń i język. Niczego przy tym nie zapisujemy.",
           "Wersety Koranu i ich przekłady są przechowywane na naszym własnym serwerze (tekst arabski: Tanzil Project, tanzil.net; przekład polski: Jan Murza Tarak Buczacki, 1858, pl.wikisource.org; pozostałe przekłady: QuranEnc.com) – ani twoja przeglądarka, ani nasz serwer nie łączą się z inną usługą, aby je wyświetlić. Linki do tanzil.net, QuranEnc.com, GitHuba i innych stron prowadzą poza tę stronę – tam obowiązują ich własne zasady prywatności.",
         ],
       },
@@ -247,10 +247,10 @@ export const privacyCopy: Record<Locale, PrivacyCopy> = {
         id: "app",
         h: "Aplikacja mobilna",
         p: [
-          "Wszystkie obliczenia odbywają się na twoim telefonie. Twoja lokalizacja zostaje na telefonie. Alarmy adhanu to powiadomienia lokalne – bez usługi push, bez konta.",
-          "Jedyne, co aplikacja kiedykolwiek wysyła przez sieć, to tekst wpisany w wyszukiwarkę miast; trafia on do api.openathar.org, aby znaleźć miejsce. Aplikacja nie wysyła twoich współrzędnych. Nie zawiera żadnego komponentu do analityki, raportowania awarii ani reklam.",
-          "Twoje ustawienia (metoda obliczeń, język, wygląd, przełączniki alarmów, ostatnie miasta) są zapisywane tylko na twoim urządzeniu.",
-          "Uprawnienia: lokalizacja podczas używania aplikacji (aby obliczać czasy dla miejsca, w którym jesteś; zamiast tego możesz wybrać miasto), powiadomienia (dla alarmów adhanu), a na Androidzie także dokładne alarmy (aby alarm zadzwonił co do minuty).",
+          "Telefon wykonuje wszystkie obliczenia. Twoja lokalizacja pozostaje na urządzeniu. Powiadomienia o adhanie również działają lokalnie – bez usługi push i bez konta.",
+          "Aplikacja wysyła przez internet tylko tekst wpisany w wyszukiwarce miast. Trafia on do api.openathar.org, aby można było znaleźć miejscowość. Aplikacja nie wysyła twoich współrzędnych. Nie zawiera narzędzi analitycznych, reklamowych ani służących do zgłaszania awarii.",
+          "Aplikacja zapisuje twoje ustawienia tylko na urządzeniu: metodę obliczeń, język, motyw, informacje o włączonych alarmach i listę ostatnio wybranych miast.",
+          "Uprawnienia: dostęp do lokalizacji podczas korzystania z aplikacji (żeby obliczyć czasy modlitw dla miejsca, w którym jesteś; możesz też wybrać miasto), wyświetlanie powiadomień o adhanie, a na Androidzie także ustawianie dokładnych alarmów, które dzwonią o wyznaczonej minucie.",
         ],
       },
       {
@@ -258,17 +258,17 @@ export const privacyCopy: Record<Locale, PrivacyCopy> = {
         h: "Publiczne API (api.openathar.org)",
         p: [
           "To, co wysyłasz (współrzędne, daty, wyszukiwany tekst), służy do udzielenia odpowiedzi na twoje zapytanie. Nie tworzymy na tej podstawie profili użytkowników.",
-          "Aby egzekwować limit zapytań, liczymy je dla każdego adresu IP albo dla klucza API, jeśli go wysyłasz, w oknie jednej minuty, w pamięci tymczasowej.",
-          "Klucz API to losowa wartość oraz opcjonalna etykieta, którą wybierasz (do 64 znaków), czas utworzenia i licznik zapytań. Bez imienia i nazwiska, bez adresu e-mail. Klucze przechowujemy do chwili, gdy poprosisz nas o ich usunięcie.",
+          "Żeby przestrzegać limitu, zliczamy zapytania w jednominutowych przedziałach. Licznik przechowujemy w pamięci tymczasowej osobno dla każdego adresu IP lub, jeśli wysyłasz klucz API, dla danego klucza.",
+          "Klucz API ma losową wartość. Zapisujemy przy nim czas utworzenia i licznik zapytań. Możesz też nadać mu własną etykietę (do 64 znaków). Nie potrzebujemy imienia, nazwiska ani adresu e-mail. Klucze przechowujemy, dopóki nie poprosisz o ich usunięcie.",
         ],
       },
       {
         id: "logs",
         h: "Logi techniczne",
         p: [
-          "Jak w przypadku każdej usługi internetowej, Cloudflare, przez które przechodzi ruch do strony i API, przetwarza dane techniczne, takie jak twój adres IP, żądany adres i czas, aby dostarczać strony i chronić przed nadużyciami.",
-          "W przypadku strony internetowej nasz własny serwer prowadzi dziennik dostępu: czas, żądany adres i status odpowiedzi. Nie zawiera on twojego adresu IP, ponieważ zapytania docierają do naszego serwera przez Cloudflare. Wpisy są usuwane po 30 dniach. Używamy ich wyłącznie do działania i zabezpieczenia strony – nie do analityki, reklam ani profilowania.",
-          "API (api.openathar.org), z którego aplikacja korzysta przy wyszukiwaniu miast, w ogóle nie prowadzi dziennika dostępu: to, czego szukasz, służy tylko do udzielenia odpowiedzi na zapytanie i nie jest zapisywane.",
+          "Ruch do strony i API przechodzi przez usługę Cloudflare. Jak inne usługi internetowe, Cloudflare przetwarza dane techniczne, takie jak twój adres IP, adres żądanego zasobu i czas zapytania. Dzięki temu może dostarczać strony i chronić je przed nadużyciami.",
+          "Nasz serwer prowadzi dziennik dostępu do strony. Zapisuje w nim czas zapytania, adres żądanego zasobu i status odpowiedzi. W dzienniku nie ma twojego adresu IP, ponieważ zapytania docierają do serwera przez Cloudflare. Wpisy usuwamy po 30 dniach. Korzystamy z nich wyłącznie po to, żeby utrzymać i zabezpieczyć stronę. Nie służą do analizy ruchu, reklam ani profilowania.",
+          "API (api.openathar.org), z którego aplikacja korzysta przy wyszukiwaniu miast, nie prowadzi dziennika dostępu. Wpisany tekst służy tylko do obsługi zapytania. Nie zapisujemy go.",
         ],
       },
       {
@@ -276,7 +276,7 @@ export const privacyCopy: Record<Locale, PrivacyCopy> = {
         h: "Twoje prawa i kontakt",
         p: [
           "Możesz zapytać, jakie dane o tobie przechowujemy, zażądać ich sprostowania lub usunięcia (na przykład utworzonego przez ciebie klucza API) oraz wnieść skargę do organu ochrony danych. Ponieważ nie prowadzimy kont, zwykle nie ma nic, co byłoby z tobą powiązane – ale zapytaj, a sprawdzimy.",
-          "Administrator danych: Ahmad Al Zoubi (projekt openathar). Kontakt: otwórz zgłoszenie (issue) na github.com/openathar.",
+          "Administrator danych: Ahmad Al Zoubi (projekt openathar). Aby się skontaktować, utwórz zgłoszenie na github.com/openathar.",
         ],
       },
     ],

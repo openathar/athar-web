@@ -564,7 +564,7 @@ export const dictionaries: Record<Locale, Dict> = {
     meta: {
       title: "Athar – darmowa platforma islamska bez reklam",
       description:
-        "Czasy modlitw, kibla, Koran i azkary. W 100% za darmo, bez reklam, bez śledzenia. Otwarty kod, zbudowane jako sadaka dżarija.",
+        "Czasy modlitw, kierunek modlitwy, Koran i azkary. W 100% za darmo, bez reklam i bez śledzenia. Platforma ma otwarty kod źródłowy i powstaje jako sadaka dżarija.",
     },
     ayah: {
       text: "I zapisujemy, co oni przygotowali pierwej i co pozostawili (ich athar).",
@@ -574,7 +574,7 @@ export const dictionaries: Record<Locale, Dict> = {
       name: "Athar",
       meaning: "ślad · odcisk stopy · to, co zostaje",
       cta: "Znajdź swój athar",
-      ctaSecondary: "Zobacz architekturę",
+      ctaSecondary: "Zobacz, jak zbudowana jest platforma",
     },
     map: {
       useLocation: "Użyj mojej lokalizacji",
@@ -591,7 +591,7 @@ export const dictionaries: Record<Locale, Dict> = {
       label: "słońce i księżyc",
       heading: "Dwa światła, jeden zegar",
       intro:
-        "Czasy modlitw wyznacza położenie słońca, a miesiące – księżyc. Te dwa światła odmierzały czas na długo przed nami. Obróć globus, przybliż go i zobacz, jak księżyc krąży po swojej orbicie.",
+        "Czasy modlitw wyznacza położenie słońca, a miesiące – fazy księżyca. Te dwa światła odmierzały czas na długo przed nami. Obróć globus, przybliż widok i zobacz, jak księżyc porusza się po orbicie.",
       tabs: { earth: "Ziemia", moon: "Księżyc", map: "Mapa" },
       moonView: {
         phase: "Faza",
@@ -599,22 +599,22 @@ export const dictionaries: Record<Locale, Dict> = {
         age: "Wiek księżyca",
         nextNew: "Do nowiu",
         nextFull: "Do pełni",
-        hint: "Oświetlona część odpowiada prawdziwej fazie z dzisiejszego nieba. Przeciągnij, aby obrócić, przewiń, aby przybliżyć.",
+        hint: "Tak wygląda oświetlona część tarczy księżyca dzisiejszej nocy. Przeciągnij, aby obrócić widok, lub przewiń, aby zmienić powiększenie.",
         days: "dnia",
       },
     },
     status: {
       badge: "Pre-Alpha",
-      text: "Budujemy na oczach wszystkich. Rdzeń obliczeń jest opublikowany, publiczne API działa, następna w kolejce jest aplikacja mobilna.",
+      text: "Otwarcie pracujemy nad projektem. Udostępniliśmy już bibliotekę obliczeniową, działa też publiczne API. Następny krok to aplikacja mobilna.",
     },
     what: {
       heading: "Co powstaje",
       items: [
-        { title: "Dokładne czasy modlitw", body: "Obliczenia astronomiczne bez internetu (MWL, ISNA, Umm al-Kura i inne). Wystarczy raz ustalić miejsce, potem połączenie nie jest potrzebne." },
-        { title: "Kompas kibli", body: "Czujniki urządzenia i obliczenia na miejscu. Działa bez sieci." },
+        { title: "Dokładne czasy modlitw", body: "Wystarczy raz ustalić lokalizację. Potem czasy modlitw są wyliczane bez internetu za pomocą metod astronomicznych (MWL, ISNA, Umm al-Kura i inne)." },
+        { title: "Kompas wskazujący kierunek modlitwy", body: "Kompas korzysta z czujników urządzenia i sam oblicza kierunek. Nie potrzebuje połączenia z internetem." },
         { title: "Koran i azkary", body: "Mushaf bez internetu w kilku językach i krojach pisma, Hisn al-Muslim, rukja i codzienne azkary." },
-        { title: "Postępy bez podglądania", body: "Cele chatmy, cyfrowy tasbih i panel na ramadan. Twoje dane zostają u ciebie." },
-        { title: "Publiczne API", body: "Darmowe API z limitem zapytań: czasy modlitw, kibla, kalendarz hidżry, księżyc i wyszukiwanie miast. Każdy może na nim budować." },
+        { title: "Twoje postępy bez śledzenia", body: "Możesz wyznaczyć sobie cel przeczytania całego Koranu, korzystać z cyfrowego tasbihu i panelu na ramadan. Twoje dane zostają u ciebie." },
+        { title: "Publiczne API", body: "Bezpłatne API z limitem zapytań pozwala sprawdzać czasy modlitw, kierunek modlitwy, daty w kalendarzu hidżry i dane o księżycu oraz wyszukiwać miasta. Możesz je wykorzystać we własnej aplikacji." },
       ],
     },
     promise: {
@@ -628,10 +628,10 @@ export const dictionaries: Record<Locale, Dict> = {
     },
     earth: {
       pickHint: "Kliknij dowolne miejsce na Ziemi, aby zobaczyć tamtejsze czasy modlitw.",
-      currentLocation: "Bieżące miejsce:",
+      currentLocation: "Aktualna lokalizacja:",
       timesFor: "Czasy modlitw:",
       names: { fajr: "Fadżr", dhuhr: "Zuhr", asr: "Asr", maghrib: "Maghrib", isha: "Isza" },
-      dayNight: "Dzień i noc obliczone z położenia słońca",
+      dayNight: "Zasięg dnia i nocy wyznacza położenie słońca",
       moonPhase: "Księżyc",
       phaseNames: {
         "new": "Nów",
@@ -648,23 +648,23 @@ export const dictionaries: Record<Locale, Dict> = {
     signs: {
       heading: "Księga zapisana i księga widzialna",
       intro:
-        "Tradycja islamska nazywa Koran „księgą zapisaną”, a stworzenie „księgą widzialną”: jedna prawda, dwie księgi. Arabskie słowo aja znaczy zarazem „werset” i „znak”. Żadna z tych ksiąg nie ma tu dowodzić drugiej.",
+        "Tradycja islamska nazywa Koran „księgą zapisaną”, a stworzenie „księgą widzialną”: jedna prawda, dwie księgi. Arabskie słowo aja znaczy zarazem „werset” i „znak”. Żadna z tych ksiąg nie ma tu służyć jako dowód prawdziwości drugiej.",
       revealed: "Objawienie",
       observed: "Obserwacja",
-      draft: "szkic: {model}, uruchomiony lokalnie · sprawdzone przez redakcję",
+      draft: "szkic powstał przy użyciu lokalnie działającego modelu {model} · po weryfikacji redakcyjnej",
       next: "Kolejny znak",
     },
     dates: {
       label: "kalendarz islamski",
       heading: "Co przed nami",
-      intro: "Daty są liczone na miejscu od dzisiejszego dnia. To nie sztywna lista: zawsze widzisz najbliższe terminy.",
+      intro: "Twoje urządzenie wylicza najbliższe terminy na podstawie dzisiejszej daty. Nie korzysta z gotowej listy.",
       hijriYear: "r. H.",
       today: "Dziś",
     },
     sky: {
       label: "dziś na niebie",
       heading: "Niebo tej nocy",
-      intro: "Obliczone na miejscu dla dzisiejszej daty: prawdziwa faza księżyca i najbliższe zjawiska.",
+      intro: "Na podstawie dzisiejszej daty twoje urządzenie wylicza fazę księżyca i terminy najbliższych zjawisk.",
       moon: "Księżyc",
       illuminated: "oświetlenia",
       nextFull: "Następna pełnia",
@@ -675,7 +675,7 @@ export const dictionaries: Record<Locale, Dict> = {
       label: "pytanie, od którego się zaczęło",
       heading: "Kod przeżywa swoich autorów",
       body: [
-        "Programy napisane w latach dziewięćdziesiątych działają do dziś. Ich autorzy dawno zajmują się czymś innym, ich nazwisk nigdzie nie widać, a kod pracuje dalej.",
+        "Programy napisane w latach dziewięćdziesiątych działają do dziś. Ich autorów już tu nie ma, ich nazwisk nigdzie nie widać, a kod wciąż działa.",
         "Ta platforma wyrasta z tego samego pytania: co z niej będzie działać, gdy nikt się już nią nie zajmie?",
       ],
     },
@@ -684,9 +684,9 @@ export const dictionaries: Record<Locale, Dict> = {
       heading: "Mój athar",
       meta: ["commit  athar", "autor   ahmad al zoubi", "data    2026 —"],
       body: [
-        "Buduję tę platformę, żeby została: za darmo, bez reklam, bez śledzenia.",
-        "A dopóki ktoś się z nią modli, nagroda trwa.",
-        "Mój athar to inspirować innych. Twoim może być linijka kodu, drzewo albo ślad w sercu dziecka, które widziało, jak żyjesz.",
+        "Buduję tę platformę, żeby służyła dalej: za darmo, bez reklam i bez śledzenia.",
+        "A dopóki komuś pomaga w modlitwie, dopóty ten dobry czyn przynosi nagrodę.",
+        "Chcę inspirować innych. To mój athar. Twoim może być linijka kodu, drzewo albo ślad w sercu dziecka, które widziało, jak żyjesz.",
       ],
       closing: "Znajdź swój athar.",
       cta: "Śledź projekt",
@@ -694,25 +694,25 @@ export const dictionaries: Record<Locale, Dict> = {
     roadmap: {
       heading: "Plan",
       phases: [
-        { title: "Narzędzia w przeglądarce", body: "Czasy modlitw (na żywo, dla twojego miejsca), kompas kibli i kalendarz hidżry działają już w twojej przeglądarce.", state: "Działa" },
-        { title: "Rdzeń obliczeń", body: "Jedna wspólna biblioteka do czasów modlitw, kibli i przeliczania dat hidżry, opublikowana w Maven Central. Strona liczy na miejscu dzięki wersji w TypeScripcie, której zgodności pilnują testy referencyjne; publiczne API korzysta z biblioteki bezpośrednio.", state: "Działa" },
-        { title: "Publiczne API", body: "Darmowe, z limitem zapytań. Pod adresem api.openathar.org działa 21 punktów końcowych: czasy modlitw (dzień, zakres dat, wiele miejsc naraz, następna modlitwa, kanał kalendarza), godziny postu na ramadan (także jako kanał kalendarza), tekst Koranu i przekłady, kibla, kalendarz hidżry, ważne daty, księżyc i wyszukiwanie miast, z trwałym buforowaniem tam, gdzie odpowiedź nie może się zmienić. Są też darmowe klucze API, które tworzysz bez pośredników, i portal dla programistów, w którym wypróbujesz zapytania na żywo. Azkary dopiero dojdą.", state: "Działa" },
+        { title: "Narzędzia w przeglądarce", body: "Już w przeglądarce sprawdzisz aktualne czasy modlitw dla swojej lokalizacji, skorzystasz z kompasu wskazującego kierunek modlitwy i zajrzysz do kalendarza hidżry.", state: "Działa" },
+        { title: "Biblioteka obliczeniowa", body: "W Maven Central udostępniliśmy wspólną bibliotekę do wyznaczania czasów modlitw i kierunku modlitwy oraz przeliczania dat kalendarza hidżry. Przeglądarka wykonuje obliczenia lokalnie za pomocą wersji w TypeScripcie. Testy referencyjne sprawdzają zgodność wyników, a publiczne API korzysta bezpośrednio z biblioteki.", state: "Działa" },
+        { title: "Publiczne API", body: "API jest bezpłatne i ma limit zapytań. Pod adresem api.openathar.org działa 21 punktów końcowych. Możesz sprawdzić czasy modlitw na dany dzień, na wybrany okres lub dla wielu miejsc naraz, a także godzinę następnej modlitwy. Czasy modlitw i rozkład postu na ramadan są też dostępne w formie subskrypcji kalendarza. API udostępnia tekst Koranu i przekłady, wskazuje kierunek modlitwy, podaje daty z kalendarza hidżry, ważne daty islamskie i dane o księżycu oraz pozwala wyszukiwać miasta. Odpowiedzi, które nie mogą się zmienić, można przechowywać w pamięci podręcznej. Możesz też samodzielnie utworzyć bezpłatny klucz API i wypróbować zapytania w portalu dla programistów. Azkary pojawią się później.", state: "Działa" },
         { title: "Aplikacje mobilne", body: "Android i iOS: praca bez internetu, niezawodne powiadomienia o adhanie, widżety i Live Activities. Pierwsza wersja jest gotowa, teraz pora na publikację w sklepach.", state: "W toku" },
         { title: "AI objaśnia Koran", body: "AI, która objaśnia Koran w świetle nauki i łączy go z tekstem, filmem i obrazami, jakich dotąd nie było.", state: "Wizja" },
       ],
     },
-    theme: { light: "Przełącz na jasny", dark: "Przełącz na ciemny" },
+    theme: { light: "Włącz jasny motyw", dark: "Włącz ciemny motyw" },
     nav: { language: "Język", developers: "API" },
     footer: {
-      madeAs: "Zbudowane jako sadaka dżarija.",
+      madeAs: "Projekt powstał jako sadaka dżarija.",
       source: "Kod źródłowy",
       imprint: "Nota prawna",
     },
     devs: {
       meta: {
-        title: "Athar API – darmowe czasy modlitw, kibla, kalendarz hidżry i księżyc dla programistów",
+        title: "Athar API dla programistów – bezpłatny dostęp do czasów modlitw, kierunku modlitwy, kalendarza hidżry i danych o księżycu",
         description:
-          "Darmowe REST API z limitem zapytań: czasy modlitw (dzień, zakres dat, wiele miejsc naraz, kanał kalendarza), kibla, kalendarz hidżry, daty islamskie, faza księżyca i wyszukiwanie miast. Bez konta, bez e-maila, z kluczem API na wyższy limit, który tworzysz bez pośredników.",
+          "Bezpłatne API REST z limitem zapytań: czasy modlitw (na dany dzień, na wybrany okres, dla wielu miejsc naraz lub w formie subskrypcji kalendarza), kierunek modlitwy, kalendarz hidżry, ważne daty islamskie, faza księżyca i wyszukiwanie miast. Nie potrzebujesz konta ani adresu e-mail. Jeśli potrzebujesz wyższego limitu, możesz samodzielnie utworzyć klucz API.",
       },
       backHome: "← Wróć do Athar",
     },
