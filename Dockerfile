@@ -9,7 +9,7 @@ FROM node:22-alpine AS builder
 WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
-# next/font laedt Schriften zur Bauzeit; die Gebetszeiten/Verse werden zur
+# Schriften liegen in public/fonts; die Gebetszeiten/Verse werden zur
 # Laufzeit revalidiert, ein fehlgeschlagener Abruf bricht den Build nicht.
 RUN npm run build
 
